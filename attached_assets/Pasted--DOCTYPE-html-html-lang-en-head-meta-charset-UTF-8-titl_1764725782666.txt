@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fairy Daily Tasks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #fbe8ff 0%, #3c2b63 70%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .tasks-shell {
+      width: 100%;
+      max-width: 420px;
+      min-height: 90vh;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #7d4bb3, #4b2c74);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      padding: 18px 16px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tasks-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tasks-header img {
+      width: 42%;
+      max-width: 180px;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .tasks-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .tasks-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .tasks-card {
+      margin-top: 12px;
+      background: rgba(18, 5, 40, 0.55);
+      border-radius: 18px;
+      padding: 12px 12px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tasks-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* --- Add Task Form --- */
+
+    .add-task-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .add-task-main {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-task-main input[type="text"] {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      outline: none;
+      color: #1f1235;
+    }
+
+    .add-task-main button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f6c1ff, #f79ad8);
+      color: #321539;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .add-task-main button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .add-task-main button:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.4);
+    }
+
+    .priority-select {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .priority-select select {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      color: #1f1235;
+      outline: none;
+    }
+
+    /* --- Task List --- */
+
+    .task-list {
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+
+    .task-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #f9d8ff;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .task-dot.done {
+      background: #f9d8ff;
+      transform: scale(1.05);
+    }
+
+    .task-dot.done::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: #a23adf;
+    }
+
+    .task-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-text {
+      font-size: 0.95rem;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+
+    .priority-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .priority-low {
+      background: rgba(173, 255, 201, 0.2);
+      color: #c7ffd6;
+      border: 1px solid rgba(173, 255, 201, 0.6);
+    }
+
+    .priority-medium {
+      background: rgba(255, 220, 170, 0.2);
+      color: #ffe0b5;
+      border: 1px solid rgba(255, 220, 170, 0.7);
+    }
+
+    .priority-high {
+      background: rgba(255, 160, 180, 0.2);
+      color: #ffc4d0;
+      border: 1px solid rgba(255, 160, 180, 0.8);
+    }
+
+    .task-delete {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 4px 6px;
+      flex-shrink: 0;
+      transition: color 0.12s ease, transform 0.1s ease;
+    }
+
+    .task-delete:hover {
+      color: #ffb6ce;
+      transform: translateY(-1px);
+    }
+
+    /* small sparkle bits in the background */
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #ffe9ff;
+      box-shadow: 0 0 8px #ffe9ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="tasks-shell">
+    <!-- Decorative sparkles -->
+    <div class="sparkles">
+      <span style="top: 10%; left: 12%;"></span>
+      <span style="top: 18%; right: 18%;"></span>
+      <span style="top: 44%; left: 6%;"></span>
+      <span style="top: 70%; right: 8%;"></span>
+    </div>
+
+    <!-- Header with fairy -->
+    <div class="tasks-header">
+      <img src="images/fairy-purple.png" alt="Purple Fairy" />
+      <div class="tasks-title">Daily Tasks</div>
+      <div class="tasks-subtitle">A little fairy help for your to-dos ✨</div>
+    </div>
+
+    <!-- Main card -->
+    <div class="tasks-card">
+      <div class="tasks-card-title">Today</div>
+
+      <!-- Add Task Form -->
+      <div class="add-task-row">
+        <div class="add-task-main">
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Add a new task..."
+          />
+          <button id="addTaskButton">Add</button>
+        </div>
+
+        <div class="priority-select">
+          Priority:
+          <select id="prioritySelect">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div class="task-list" id="taskList"></div>
+    </div>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const prioritySelect = document.getElementById("prioritySelect");
+    const addTaskButton = document.getElementById("addTaskButton");
+    const taskList = document.getElementById("taskList");
+
+    let tasks = [];
+
+    function renderTasks() {
+      taskList.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+        const item = document.createElement("div");
+        item.className = "task-item";
+
+        // Dot
+        const dot = document.createElement("button");
+        dot.className = "task-dot" + (task.done ? " done" : "");
+        dot.addEventListener("click", () => toggleDone(index));
+
+        // Content
+        const content = document.createElement("div");
+        content.className = "task-content";
+
+        const text = document.createElement("div");
+        text.className = "task-text" + (task.done ? " done" : "");
+        text.textContent = task.text;
+
+        const priority = document.createElement("span");
+        priority.classList.add("priority-pill");
+        if (task.priority === "low") {
+          priority.classList.add("priority-low");
+          priority.textContent = "Low";
+        } else if (task.priority === "medium") {
+          priority.classList.add("priority-medium");
+          priority.textContent = "Medium";
+        } else {
+          priority.classList.add("priority-high");
+          priority.textContent = "High";
+        }
+
+        content.appendChild(text);
+        content.appendChild(priority);
+
+        // Delete button
+        const del = document.createElement("button");
+        del.className = "task-delete";
+        del.innerHTML = "&times;";
+        del.addEventListener("click", () => deleteTask(index));
+
+        item.appendChild(dot);
+        item.appendChild(content);
+        item.appendChild(del);
+
+        taskList.appendChild(item);
+      });
+    }
+
+    function addTask() {
+      const text = taskInput.value.trim();
+      if (!text) return;
+
+      const priority = prioritySelect.value;
+      tasks.push({ text, priority, done: false });
+      taskInput.value = "";
+      renderTasks();
+    }
+
+    function toggleDone(index) {
+      tasks[index].done = !tasks[index].done;
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+    }
+
+    addTaskButton.addEventListener("click", addTask);
+    taskInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addTask();
+    });
+
+    // initial render
+    renderTasks();
+  </script>
+</body>
+</html>

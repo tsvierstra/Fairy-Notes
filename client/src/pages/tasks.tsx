@@ -1,0 +1,228 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Trash2, Check, Sparkles } from "lucide-react";
+import fairyImage from "@assets/generated_images/cute_purple_fairy_illustration.png";
+import { cn } from "@/lib/utils";
+
+type Priority = "low" | "medium" | "high";
+
+interface Task {
+  id: string;
+  text: string;
+  priority: Priority;
+  done: boolean;
+}
+
+export default function Tasks() {
+  const [tasks, setTasks] = useState<Task[]>([
+    { id: "1", text: "Morning meditation", priority: "high", done: true },
+    { id: "2", text: "Drink water", priority: "medium", done: false },
+    { id: "3", text: "Read 10 pages", priority: "low", done: false },
+  ]);
+  const [newTask, setNewTask] = useState("");
+  const [priority, setPriority] = useState<Priority>("medium");
+
+  const addTask = () => {
+    if (!newTask.trim()) return;
+    const task: Task = {
+      id: Date.now().toString(),
+      text: newTask,
+      priority,
+      done: false,
+    };
+    setTasks([...tasks, task]);
+    setNewTask("");
+  };
+
+  const toggleTask = (id: string) => {
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  };
+
+  const deleteTask = (id: string) => {
+    setTasks(tasks.filter((t) => t.id !== id));
+  };
+
+  const getPriorityColor = (p: Priority) => {
+    switch (p) {
+      case "low":
+        return "bg-emerald-500/20 text-emerald-200 border-emerald-500/50";
+      case "medium":
+        return "bg-amber-500/20 text-amber-200 border-amber-500/50";
+      case "high":
+        return "bg-rose-500/20 text-rose-200 border-rose-500/50";
+    }
+  };
+
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#2D1B4E] to-[#1A0B2E] p-4 font-sans relative overflow-hidden">
+      
+      {/* Background Ambient Light */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-pink-600/20 rounded-full blur-[120px]" />
+      </div>
+
+      {/* Phone Frame */}
+      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#4B2C74] to-[#2D1B4E] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#3C2B63] ring-1 ring-white/10">
+        
+        {/* Decorative Sparkles */}
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0.2, scale: 0.5 }}
+              animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.5, 1, 0.5] }}
+              transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_8px_white]"
+              style={{
+                top: `${Math.random() * 80 + 10}%`,
+                left: `${Math.random() * 80 + 10}%`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="relative z-10 flex flex-col items-center p-6 h-full">
+          
+          {/* Header Section */}
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center mt-8 mb-8"
+          >
+            <div className="relative w-32 h-32 mb-4">
+              <div className="absolute inset-0 bg-purple-500/30 rounded-full blur-2xl" />
+              <img 
+                src={fairyImage} 
+                alt="Fairy" 
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)]"
+              />
+            </div>
+            <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Daily Tasks</h1>
+            <p className="text-purple-200/80 text-sm font-medium flex items-center gap-2 mt-1">
+              <Sparkles className="w-3 h-3" />
+              A little fairy help for your to-dos
+              <Sparkles className="w-3 h-3" />
+            </p>
+          </motion.div>
+
+          {/* Task Card */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="w-full bg-[#120528]/60 backdrop-blur-md border border-white/10 rounded-3xl p-5 flex flex-col gap-4 flex-1 mb-8"
+          >
+            <h2 className="text-white/90 text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
+
+            {/* Add Task Input */}
+            <div className="flex flex-col gap-3">
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={newTask}
+                  onChange={(e) => setNewTask(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && addTask()}
+                  placeholder="Add a new task..."
+                  className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-purple-400/50 focus:bg-white/10 transition-all"
+                />
+                <button
+                  onClick={addTask}
+                  className="bg-gradient-to-br from-pink-300 to-purple-400 text-[#2D1B4E] rounded-full p-2.5 shadow-lg hover:scale-105 active:scale-95 transition-all font-bold"
+                >
+                  <Plus className="w-5 h-5" />
+                </button>
+              </div>
+              
+              {/* Priority Selector */}
+              <div className="flex items-center gap-3 pl-2">
+                <span className="text-xs text-purple-200/60 font-medium">Priority:</span>
+                <div className="flex bg-white/5 rounded-full p-1 gap-1">
+                  {(['low', 'medium', 'high'] as Priority[]).map((p) => (
+                    <button
+                      key={p}
+                      onClick={() => setPriority(p)}
+                      className={cn(
+                        "px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-wide transition-all",
+                        priority === p 
+                          ? getPriorityColor(p).replace("bg-", "bg-opacity-100 bg-").replace("border-", "border-opacity-0 ")
+                          : "text-white/40 hover:text-white/70"
+                      )}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Task List */}
+            <div className="flex-1 overflow-y-auto pr-1 mt-2 space-y-2 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+              <AnimatePresence mode="popLayout">
+                {tasks.length === 0 ? (
+                  <motion.div 
+                    initial={{ opacity: 0 }} 
+                    animate={{ opacity: 1 }}
+                    className="text-center text-white/30 text-sm py-8 italic"
+                  >
+                    No tasks yet. Time to rest? 🌙
+                  </motion.div>
+                ) : (
+                  tasks.map((task) => (
+                    <motion.div
+                      key={task.id}
+                      layout
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 20 }}
+                      className="group flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl p-3 transition-all"
+                    >
+                      <button
+                        onClick={() => toggleTask(task.id)}
+                        className={cn(
+                          "w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-300",
+                          task.done 
+                            ? "bg-purple-400 border-purple-400 scale-110" 
+                            : "border-purple-300/50 hover:border-purple-300"
+                        )}
+                      >
+                        {task.done && <Check className="w-3.5 h-3.5 text-[#2D1B4E] stroke-[3]" />}
+                      </button>
+                      
+                      <div className="flex-1 min-w-0">
+                        <p className={cn(
+                          "text-sm font-medium transition-all duration-300 truncate",
+                          task.done ? "text-white/30 line-through" : "text-white"
+                        )}>
+                          {task.text}
+                        </p>
+                      </div>
+
+                      <div className={cn(
+                        "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border",
+                        getPriorityColor(task.priority)
+                      )}>
+                        {task.priority}
+                      </div>
+
+                      <button
+                        onClick={() => deleteTask(task.id)}
+                        className="text-white/20 hover:text-rose-300 transition-colors p-1 opacity-0 group-hover:opacity-100"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </motion.div>
+                  ))
+                )}
+              </AnimatePresence>
+            </div>
+
+          </motion.div>
+
+          {/* Bottom Navigation Mock */}
+          <div className="w-full h-1 bg-white/10 rounded-full max-w-[120px] mb-2" />
+        </div>
+      </div>
+    </div>
+  );
+}
