@@ -249,12 +249,6 @@ export default function Journal() {
                 <Palette className="w-4 h-4 text-pink-600" />
               </button>
             </div>
-            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Journal</h1>
-            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
-              <Sparkles className="w-3 h-3" />
-              A cozy place for your thoughts
-              <Sparkles className="w-3 h-3" />
-            </p>
           </motion.div>
 
           {/* Journal Card */}
@@ -262,7 +256,7 @@ export default function Journal() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="flex-1 bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-16"
+            className="flex-1 bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-20"
           >
             {/* Header */}
             <div className="flex justify-between items-baseline">
