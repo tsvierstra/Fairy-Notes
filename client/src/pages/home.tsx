@@ -167,9 +167,9 @@ export default function Home() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
-                    className="bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl text-center"
+                    className="bg-white/95 backdrop-blur-xl p-7 rounded-2xl shadow-xl text-center"
                   >
-                    <p className="text-teal-800 text-xl leading-relaxed" style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontWeight: 500 }}>
+                    <p className="text-teal-800 text-2xl leading-relaxed" style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontWeight: 500 }}>
                       "{currentAffirmation}"
                     </p>
                   </motion.div>
@@ -193,12 +193,12 @@ export default function Home() {
               onMouseEnter={() => setIsButtonHovered(true)}
               onMouseLeave={() => setIsButtonHovered(false)}
               whileTap={{ scale: 0.95 }}
-              className="group relative w-full max-w-[280px] py-4 rounded-full bg-gradient-to-br from-teal-100 to-teal-300 text-teal-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02]"
+              className="group relative w-full max-w-[240px] py-3 rounded-full bg-gradient-to-br from-teal-100 to-teal-300 text-teal-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02]"
               data-testid="button-affirmation"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />
-              <Sparkles className={`w-5 h-5 mr-2 transition-transform duration-500 ${isButtonHovered ? 'rotate-12 scale-110' : ''}`} />
-              <span className="text-lg font-bold uppercase tracking-wide">Tap for Peace</span>
+              <Sparkles className={`w-4 h-4 mr-2 transition-transform duration-500 ${isButtonHovered ? 'rotate-12 scale-110' : ''}`} />
+              <span className="text-sm font-bold uppercase tracking-wide">Tap for Peace</span>
             </motion.button>
           </motion.div>
         </div>
