@@ -95,11 +95,11 @@ export default function Tips() {
                     key={i}
                     className="absolute"
                     style={{
-                      top: `${50 + Math.sin(i * 0.8) * 49}%`,
-                      left: `${50 + Math.cos(i * 0.8) * 49}%`,
+                      top: `${50 + Math.sin(i * 0.8) * 42}%`,
+                      left: `${50 + Math.cos(i * 0.8) * 42}%`,
                       backgroundColor: customization?.wingColor || "#fde047",
-                      width: wingStyle === "sparkle" ? 10 : 8,
-                      height: wingStyle === "sparkle" ? 10 : 8,
+                      width: wingStyle === "sparkle" ? 6 : 4,
+                      height: wingStyle === "sparkle" ? 6 : 4,
                       borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
                     }}
                     animate={{

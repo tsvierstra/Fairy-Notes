@@ -256,11 +256,11 @@ export default function Calendar() {
                     key={i}
                     className="absolute"
                     style={{
-                      top: `${50 + Math.sin(i * 0.8) * 49}%`,
-                      left: `${50 + Math.cos(i * 0.8) * 49}%`,
+                      top: `${50 + Math.sin(i * 0.8) * 42}%`,
+                      left: `${50 + Math.cos(i * 0.8) * 42}%`,
                       backgroundColor: customization?.wingColor || "#67e8f9",
-                      width: wingStyle === "sparkle" ? 8 : 6,
-                      height: wingStyle === "sparkle" ? 8 : 6,
+                      width: wingStyle === "sparkle" ? 5 : 3,
+                      height: wingStyle === "sparkle" ? 5 : 3,
                       borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
                     }}
                     animate={{
