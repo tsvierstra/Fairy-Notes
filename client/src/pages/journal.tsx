@@ -191,7 +191,7 @@ export default function Journal() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-2 mb-2"
+            className="flex flex-col items-center mt-8 mb-2"
           >
             <div className="relative w-28 h-28 mb-1">
               <div 
@@ -256,7 +256,7 @@ export default function Journal() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-24 h-[45%]"
+            className="bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-24 h-[50%]"
           >
             {/* Header */}
             <div className="flex justify-between items-baseline">
