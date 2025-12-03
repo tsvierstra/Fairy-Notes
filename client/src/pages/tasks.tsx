@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, Check, Sparkles } from "lucide-react";
-import fairyImage from "@assets/generated_images/cute_purple_fairy_with_transparent_background.png";
+import fairyImage from "@assets/generated_images/cute_purple_fairy_on_black_background.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 
@@ -91,12 +91,12 @@ export default function Tasks() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-8 mb-8"
           >
-            <div className="relative w-32 h-32 mb-4">
-              <div className="absolute inset-0 bg-purple-500/30 rounded-full blur-2xl" />
+            <div className="relative w-48 h-48 mb-2">
+              <div className="absolute inset-0 bg-purple-500/20 rounded-full blur-3xl" />
               <img 
                 src={fairyImage} 
                 alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)]"
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)] mix-blend-screen"
               />
             </div>
             <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Daily Tasks</h1>

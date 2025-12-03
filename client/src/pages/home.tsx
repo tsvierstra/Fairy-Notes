@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import lotusImage from "@assets/generated_images/serene_lotus_flower_on_calm_water_illustration.png";
-import tealFairyImage from "@assets/generated_images/cute_teal_fairy_with_transparent_background.png";
+import tealFairyImage from "@assets/generated_images/cute_teal_fairy_on_black_background.png";
 import BottomMenu from "@/components/BottomMenu";
 
 const affirmations = [
@@ -54,13 +54,13 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="w-32 h-32 mb-4 relative"
+            className="w-48 h-48 mb-4 relative"
           >
-             <div className="absolute inset-0 bg-teal-400/30 rounded-full blur-2xl" />
+             <div className="absolute inset-0 bg-teal-400/20 rounded-full blur-3xl" />
              <img 
                src={tealFairyImage} 
                alt="Teal Fairy" 
-               className="w-full h-full object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.4)]" 
+               className="w-full h-full object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.4)] mix-blend-screen" 
              />
           </motion.div>
 
