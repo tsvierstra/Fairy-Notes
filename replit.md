@@ -1,10 +1,13 @@
 # Overview
 
-This is a daily affirmations and task management web application built with a modern full-stack architecture. The app provides users with random affirmations for mindfulness and a task manager with priority levels. It features a mobile-first design with a teal/purple gradient aesthetic and fairy-themed imagery.
+This is a mobile-first planner application with five main features: daily affirmations, task management, journal entries, calendar events, and self-help tips. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for tasks, pink for journal, cyan for calendar, yellow for tips). Design is optimized for 390px width with compact layout.
 
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+Black font color across all pages for better contrast.
+Custom fairy images with transparent backgrounds.
+Mobile-first design with 720px minimum height.
 
 # System Architecture
 
@@ -12,9 +15,12 @@ Preferred communication style: Simple, everyday language.
 
 **Framework**: React with TypeScript running on Vite as the build tool and dev server.
 
-**Routing**: Uses Wouter for client-side routing. Two main routes:
-- `/` - Home page with affirmations
-- `/tasks` - Task management page
+**Routing**: Uses Wouter for client-side routing. Five main routes:
+- `/` - Home page with affirmations (teal theme)
+- `/tasks` - Task management page (purple theme)
+- `/journal` - Journal entries page (pink theme)
+- `/calendar` - Calendar events page (cyan theme)
+- `/tips` - Self-help tips page (yellow theme)
 
 **UI Component Library**: Shadcn UI with Radix UI primitives. Components follow the "new-york" style variant with neutral base colors and extensive use of Tailwind CSS with custom CSS variables for theming.
 
@@ -56,8 +62,23 @@ Preferred communication style: Simple, everyday language.
 **Schema Design**:
 - `users` table: Basic user authentication structure (id, username, password)
 - `tasks` table: Task management with fields for text, priority (low/medium/high enum), and completion status
+- `journalEntries` table: Journal entries with title, content, and mood
+- `calendarEvents` table: Calendar events with title, date, time, and color
+- `tips` table: Self-help tips with category and tip text
+- `fairyCustomizations` table: Per-page fairy customization settings (glowColor, dressColor, wingColor, wingStyle)
 
 **Migration Strategy**: Schema defined in `shared/schema.ts` with migrations stored in `/migrations` directory. Uses `drizzle-kit push` for schema synchronization.
+
+## Fairy Customization Feature
+
+Each page features a fairy character with customizable visual effects. Users can tap the palette icon to open the customizer:
+- **Glow Color**: Controls the blur background effect behind the fairy
+- **Dress Color**: Applied as an animated ring effect around the fairy
+- **Wing Color**: Controls the sparkle effect colors around the fairy
+- **Wing Style**: Changes sparkle animation behavior:
+  - Butterfly: Round sparkles with normal pulsing
+  - Dragonfly: Square sparkles that rotate
+  - Sparkle: Larger sparkles with dramatic pulsing
 
 ## External Dependencies
 
