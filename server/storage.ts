@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -26,10 +26,15 @@ export interface IStorage {
   createCalendarEvent(event: InsertCalendarEvent): Promise<CalendarEvent>;
   updateCalendarEvent(id: string, updates: Partial<InsertCalendarEvent>): Promise<CalendarEvent | undefined>;
   deleteCalendarEvent(id: string): Promise<boolean>;
+  
+  // Fairy customization operations
+  getFairyCustomization(page: string): Promise<FairyCustomization | undefined>;
+  getAllFairyCustomizations(): Promise<FairyCustomization[]>;
+  saveFairyCustomization(customization: InsertFairyCustomization): Promise<FairyCustomization>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries, calendarEvents } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents, fairyCustomizations } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -134,6 +139,32 @@ export class DatabaseStorage implements IStorage {
       .where(eq(calendarEvents.id, id))
       .returning();
     return result.length > 0;
+  }
+
+  async getFairyCustomization(page: string): Promise<FairyCustomization | undefined> {
+    const [customization] = await db.select().from(fairyCustomizations).where(eq(fairyCustomizations.page, page as any));
+    return customization || undefined;
+  }
+
+  async getAllFairyCustomizations(): Promise<FairyCustomization[]> {
+    return db.select().from(fairyCustomizations);
+  }
+
+  async saveFairyCustomization(customization: InsertFairyCustomization): Promise<FairyCustomization> {
+    const [result] = await db
+      .insert(fairyCustomizations)
+      .values(customization)
+      .onConflictDoUpdate({
+        target: fairyCustomizations.page,
+        set: {
+          dressColor: customization.dressColor,
+          wingColor: customization.wingColor,
+          wingStyle: customization.wingStyle,
+          glowColor: customization.glowColor,
+        },
+      })
+      .returning();
+    return result;
   }
 }
 
