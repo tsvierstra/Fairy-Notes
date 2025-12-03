@@ -215,29 +215,16 @@ export default function Calendar() {
         </div>
 
         <div className="relative z-10 flex flex-col p-3 h-full">
-          
-          {/* Header Text */}
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex justify-center mt-1"
-          >
-            <p className="text-black/70 text-[10px] font-medium flex items-center gap-1">
-              <Sparkles className="w-2 h-2" />
-              Keep track of your magical days
-              <Sparkles className="w-2 h-2" />
-            </p>
-          </motion.div>
 
           {/* Calendar Card with Fairy sitting on top */}
-          <div className="relative flex-1 mt-8 mb-14">
+          <div className="relative flex-1 mt-12 mb-14">
             {/* Fairy sitting on the card */}
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute -top-10 left-1/2 -translate-x-1/2 z-20"
+              className="absolute -top-14 left-1/2 -translate-x-1/2 z-20"
             >
-              <div className="relative w-20 h-20">
+              <div className="relative w-28 h-28">
                 <div 
                   className="absolute inset-0 rounded-full blur-3xl opacity-30"
                   style={{ backgroundColor: customization?.glowColor || "#cffafe" }}
