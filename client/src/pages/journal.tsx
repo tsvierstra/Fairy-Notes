@@ -200,7 +200,7 @@ export default function Journal() {
               />
               {/* Dress color ring effect */}
               <motion.div
-                className="absolute inset-5 rounded-full opacity-40"
+                className="absolute inset-7 rounded-full opacity-40"
                 style={{ backgroundColor: customization?.dressColor || "#ec4899" }}
                 animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -213,11 +213,11 @@ export default function Journal() {
                     key={i}
                     className="absolute"
                     style={{
-                      top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 45}%`,
-                      left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 45}%`,
+                      top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 50}%`,
+                      left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 50}%`,
                       backgroundColor: customization?.wingColor || "#f9a8d4",
-                      width: wingStyle === "sparkle" ? 6 : 4,
-                      height: wingStyle === "sparkle" ? 6 : 4,
+                      width: wingStyle === "sparkle" ? 7 : 5,
+                      height: wingStyle === "sparkle" ? 7 : 5,
                       borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
                     }}
                     animate={{
