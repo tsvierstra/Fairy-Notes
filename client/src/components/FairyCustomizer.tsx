@@ -138,10 +138,10 @@ export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomiz
             </div>
           </div>
 
-          {/* Dress Color */}
+          {/* Aura Color */}
           <div className="mb-4">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-medium text-gray-700">Dress Color</h3>
+              <h3 className="text-sm font-medium text-gray-700">Aura Color</h3>
               <div 
                 className="w-6 h-6 rounded-full border-2 border-gray-200"
                 style={{ backgroundColor: dressColor }}
@@ -168,10 +168,10 @@ export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomiz
             </div>
           </div>
 
-          {/* Wing Color */}
+          {/* Halo Color */}
           <div className="mb-4">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-medium text-gray-700">Wing Color</h3>
+              <h3 className="text-sm font-medium text-gray-700">Halo Color</h3>
               <div 
                 className="w-6 h-6 rounded-full border-2 border-gray-200"
                 style={{ backgroundColor: wingColor }}
