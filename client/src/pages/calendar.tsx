@@ -198,7 +198,7 @@ export default function Calendar() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#b2ebf2] to-[#4dd0e1] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#80deea] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#b2ebf2] to-[#4dd0e1] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#80deea] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -217,15 +217,15 @@ export default function Calendar() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col p-5 h-full min-h-[784px]">
+        <div className="relative z-10 flex flex-col p-3 h-full">
           
           {/* Header Section */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-4 mb-4"
+            className="flex flex-col items-center mt-1 mb-1"
           >
-            <div className="relative w-40 h-40 mb-2">
+            <div className="relative w-20 h-20 mb-1">
               <div className="absolute inset-0 bg-cyan-300/30 rounded-full blur-3xl" />
               {/* Animated Sparkles around fairy */}
               {[...Array(8)].map((_, i) => (
@@ -255,11 +255,11 @@ export default function Calendar() {
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
               />
             </div>
-            <h1 className="text-2xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Calendar</h1>
-            <p className="text-black/70 text-sm font-medium flex items-center gap-2 mt-1">
-              <Sparkles className="w-3 h-3" />
+            <h1 className="text-lg font-bold text-black tracking-wider uppercase drop-shadow-sm">Calendar</h1>
+            <p className="text-black/70 text-[10px] font-medium flex items-center gap-1">
+              <Sparkles className="w-2 h-2" />
               Keep track of your magical days
-              <Sparkles className="w-3 h-3" />
+              <Sparkles className="w-2 h-2" />
             </p>
           </motion.div>
 
@@ -268,39 +268,39 @@ export default function Calendar() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="flex-1 bg-[#0097a7]/40 backdrop-blur-md border border-white/20 rounded-3xl p-4 flex flex-col gap-3 mb-20"
+            className="flex-1 bg-[#0097a7]/40 backdrop-blur-md border border-white/20 rounded-2xl p-2 flex flex-col gap-2 mb-14 overflow-hidden"
           >
             {/* Month Navigation */}
             <div className="flex items-center justify-between">
               <button
                 onClick={handlePrevMonth}
-                className="bg-white/15 hover:bg-white/25 text-white rounded-full p-2 transition-colors"
+                className="bg-white/15 hover:bg-white/25 text-white rounded-full p-1.5 transition-colors"
                 data-testid="button-prev-month"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-3 h-3" />
               </button>
-              <span className="text-white font-semibold tracking-wide uppercase text-sm">
+              <span className="text-white font-semibold tracking-wide uppercase text-xs">
                 {MONTHS[currentMonth]} {currentYear}
               </span>
               <button
                 onClick={handleNextMonth}
-                className="bg-white/15 hover:bg-white/25 text-white rounded-full p-2 transition-colors"
+                className="bg-white/15 hover:bg-white/25 text-white rounded-full p-1.5 transition-colors"
                 data-testid="button-next-month"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-3 h-3" />
               </button>
             </div>
 
             {/* Calendar Grid */}
-            <div className="bg-white/5 rounded-xl p-2">
-              <div className="grid grid-cols-7 gap-1 mb-1">
+            <div className="bg-white/5 rounded-lg p-1">
+              <div className="grid grid-cols-7 gap-0.5 mb-0.5">
                 {WEEKDAYS.map(day => (
-                  <div key={day} className="text-center text-xs text-white/70 font-semibold py-1">
+                  <div key={day} className="text-center text-[10px] text-white/70 font-semibold py-0.5">
                     {day}
                   </div>
                 ))}
               </div>
-              <div className="grid grid-cols-7 gap-1">
+              <div className="grid grid-cols-7 gap-0.5">
                 {calendarDays.map(({ date, isCurrentMonth }, index) => {
                   const dateKey = formatDateKey(date.getFullYear(), date.getMonth(), date.getDate());
                   const isSelected = dateKey === selectedDateKey;
@@ -312,7 +312,7 @@ export default function Calendar() {
                       key={index}
                       onClick={() => setSelectedDate(date)}
                       className={cn(
-                        "h-9 rounded-lg relative flex items-start justify-end p-1 text-xs transition-all",
+                        "h-7 rounded-md relative flex items-center justify-center text-[10px] transition-all",
                         isCurrentMonth ? "text-cyan-50" : "text-white/30",
                         isSelected && "bg-white/20 ring-1 ring-white/60",
                         !isSelected && "hover:bg-white/10",
@@ -322,7 +322,7 @@ export default function Calendar() {
                     >
                       <span className="z-10">{date.getDate()}</span>
                       {hasEvents && (
-                        <div className="absolute left-1 bottom-1 w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-[0_0_6px_rgba(255,234,167,0.9)]" />
+                        <div className="absolute bottom-0.5 w-1 h-1 rounded-full bg-yellow-300 shadow-[0_0_4px_rgba(255,234,167,0.9)]" />
                       )}
                     </button>
                   );
@@ -331,41 +331,41 @@ export default function Calendar() {
             </div>
 
             {/* Events Panel */}
-            <div className="bg-[#00838f]/50 rounded-xl p-3 flex flex-col gap-2">
+            <div className="bg-[#00838f]/50 rounded-lg p-2 flex flex-col gap-1.5 flex-1 overflow-hidden">
               <div className="flex justify-between items-baseline">
-                <span className="text-black text-xs font-bold uppercase tracking-widest">Events</span>
-                <span className="text-black/70 text-xs">{formatDateLabel(selectedDate)}</span>
+                <span className="text-black text-[10px] font-bold uppercase tracking-widest">Events</span>
+                <span className="text-black/70 text-[10px]">{formatDateLabel(selectedDate)}</span>
               </div>
 
               {/* Add Event */}
-              <div className="flex gap-2">
+              <div className="flex gap-1">
                 <input
                   type="text"
                   value={newEventTitle}
                   onChange={(e) => setNewEventTitle(e.target.value)}
                   placeholder="New event..."
-                  className="flex-1 rounded-full border-none px-3 py-2 text-sm outline-none text-cyan-900 bg-white/95"
+                  className="flex-1 rounded-full border-none px-2 py-1.5 text-xs outline-none text-cyan-900 bg-white/95"
                   data-testid="input-event-title"
                 />
                 <input
                   type="time"
                   value={newEventTime}
                   onChange={(e) => setNewEventTime(e.target.value)}
-                  className="w-20 rounded-full border-none px-2 py-2 text-xs outline-none text-cyan-900 bg-white/95"
+                  className="w-16 rounded-full border-none px-1 py-1.5 text-[10px] outline-none text-cyan-900 bg-white/95"
                   data-testid="input-event-time"
                 />
                 <button
                   onClick={handleAddEvent}
                   disabled={createEventMutation.isPending}
-                  className="bg-gradient-to-br from-cyan-100 to-cyan-300 text-cyan-900 rounded-full px-3 py-2 text-xs font-semibold shadow-lg hover:brightness-105 transition-all disabled:opacity-50"
+                  className="bg-gradient-to-br from-cyan-100 to-cyan-300 text-cyan-900 rounded-full px-2 py-1.5 text-xs font-semibold shadow-lg hover:brightness-105 transition-all disabled:opacity-50"
                   data-testid="button-add-event"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-3 h-3" />
                 </button>
               </div>
 
               {/* Events List */}
-              <div className="max-h-32 overflow-y-auto flex flex-col gap-1">
+              <div className="flex-1 overflow-y-auto flex flex-col gap-1">
                 {selectedDateEvents.length === 0 ? (
                   <p className="text-white/50 text-xs text-center py-2">No events for this day</p>
                 ) : (

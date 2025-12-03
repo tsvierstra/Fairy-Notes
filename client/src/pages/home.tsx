@@ -39,7 +39,7 @@ export default function Home() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#b2dfdb] to-[#4db6ac] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#80cbc4] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#b2dfdb] to-[#4db6ac] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#80cbc4] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -58,15 +58,15 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col items-center p-5 h-full min-h-[784px]">
+        <div className="relative z-10 flex flex-col items-center p-4 h-full">
           
           {/* Header Section */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-4 mb-4"
+            className="flex flex-col items-center mt-2 mb-2"
           >
-            <div className="relative w-40 h-40 mb-2">
+            <div className="relative w-28 h-28 mb-1">
               <div className="absolute inset-0 bg-teal-300/30 rounded-full blur-3xl" />
               {/* Animated Sparkles around fairy */}
               {[...Array(8)].map((_, i) => (
@@ -96,8 +96,8 @@ export default function Home() {
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
               />
             </div>
-            <h1 className="text-2xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Affirmations</h1>
-            <p className="text-black/70 text-sm font-medium flex items-center gap-2 mt-1">
+            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Affirmations</h1>
+            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
               <Sparkles className="w-3 h-3" />
               Tap below to receive your message
               <Sparkles className="w-3 h-3" />
@@ -109,12 +109,12 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="w-full bg-[#00897b]/40 backdrop-blur-md border border-white/20 rounded-3xl p-5 flex flex-col items-center justify-center flex-1 mb-20"
+            className="w-full bg-[#00897b]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mb-16"
           >
-            <h2 className="text-black text-xs font-bold uppercase tracking-widest mb-6">Today's Peace</h2>
+            <h2 className="text-black text-xs font-bold uppercase tracking-widest mb-3">Today's Peace</h2>
 
             {/* Affirmation Display Area */}
-            <div className="w-full min-h-[150px] flex items-center justify-center mb-6">
+            <div className="w-full min-h-[100px] flex items-center justify-center mb-4">
               <AnimatePresence mode="wait">
                 {currentAffirmation ? (
                   <motion.div

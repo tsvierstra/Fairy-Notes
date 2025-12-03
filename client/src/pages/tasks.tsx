@@ -113,7 +113,7 @@ export default function Tasks() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#c9a8e9] to-[#8b6bb5] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#a785d0] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#c9a8e9] to-[#8b6bb5] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#a785d0] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -132,15 +132,15 @@ export default function Tasks() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col items-center p-5 h-full min-h-[784px]">
+        <div className="relative z-10 flex flex-col items-center p-4 h-full">
           
           {/* Header Section */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-4 mb-4"
+            className="flex flex-col items-center mt-2 mb-2"
           >
-            <div className="relative w-40 h-40 mb-2">
+            <div className="relative w-28 h-28 mb-1">
               <div className="absolute inset-0 bg-purple-300/30 rounded-full blur-3xl" />
               {/* Animated Sparkles around fairy */}
               {[...Array(8)].map((_, i) => (
@@ -170,8 +170,8 @@ export default function Tasks() {
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
               />
             </div>
-            <h1 className="text-2xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Tasks</h1>
-            <p className="text-black/70 text-sm font-medium flex items-center gap-2 mt-1">
+            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Tasks</h1>
+            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
               <Sparkles className="w-3 h-3" />
               A little fairy help for your to-dos
               <Sparkles className="w-3 h-3" />
@@ -183,7 +183,7 @@ export default function Tasks() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-3xl p-5 flex flex-col gap-4 flex-1 mb-20"
+            className="w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 overflow-hidden"
           >
             <h2 className="text-black text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
 
