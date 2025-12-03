@@ -199,7 +199,7 @@ export default function Calendar() {
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
-          {[...Array(6)].map((_, i) => (
+          {[...Array(15)].map((_, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0.2, scale: 0.5 }}
@@ -231,9 +231,9 @@ export default function Calendar() {
                 />
                 {/* Dress color ring effect */}
                 <motion.div
-                  className="absolute inset-7 rounded-full opacity-20"
+                  className="absolute inset-7 rounded-full opacity-40"
                   style={{ backgroundColor: customization?.dressColor || "#06b6d4" }}
-                  animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.25, 0.15] }}
+                  animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 />
                 {/* Animated Sparkles around fairy */}
