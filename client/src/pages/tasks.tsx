@@ -171,8 +171,8 @@ export default function Tasks() {
                     key={i}
                     className="absolute"
                     style={{
-                      top: `${20 + Math.sin(i * 0.8) * 35}%`,
-                      left: `${20 + Math.cos(i * 0.8) * 35}%`,
+                      top: `${50 + Math.sin(i * 0.8) * 37}%`,
+                      left: `${50 + Math.cos(i * 0.8) * 37}%`,
                       backgroundColor: customization?.wingColor || "#c4b5fd",
                       width: wingStyle === "sparkle" ? 10 : 8,
                       height: wingStyle === "sparkle" ? 10 : 8,
