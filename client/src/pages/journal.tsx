@@ -272,23 +272,25 @@ export default function Journal() {
             {/* Textarea with vertical mood slider */}
             <div className="flex-1 flex gap-2 min-h-0 overflow-hidden">
               {/* Vertical Mood Slider */}
-              <div className="flex flex-col gap-0.5 bg-white/30 rounded-xl p-1.5 justify-between">
-                {MOOD_OPTIONS.map((mood) => (
-                  <button
-                    key={mood.value}
-                    onClick={() => handleMoodSelect(mood.value)}
-                    disabled={moodMutation.isPending}
-                    className={`flex items-center justify-center w-7 h-7 rounded-lg transition-all ${
-                      moodEntry?.mood === mood.value
-                        ? "bg-white shadow-md scale-110 ring-2 ring-pink-300"
-                        : "hover:bg-white/50 hover:scale-105"
-                    }`}
-                    data-testid={`mood-${mood.value}`}
-                    title={mood.label}
-                  >
-                    <span className="text-sm">{mood.emoji}</span>
-                  </button>
-                ))}
+              <div className="bg-white/30 rounded-xl p-1.5 overflow-y-auto scrollbar-thin scrollbar-thumb-pink-300 scrollbar-track-transparent">
+                <div className="flex flex-col gap-0.5">
+                  {MOOD_OPTIONS.map((mood) => (
+                    <button
+                      key={mood.value}
+                      onClick={() => handleMoodSelect(mood.value)}
+                      disabled={moodMutation.isPending}
+                      className={`flex items-center justify-center w-7 h-7 rounded-lg transition-all ${
+                        moodEntry?.mood === mood.value
+                          ? "bg-white shadow-md scale-110 ring-2 ring-pink-300"
+                          : "hover:bg-white/50 hover:scale-105"
+                      }`}
+                      data-testid={`mood-${mood.value}`}
+                      title={mood.label}
+                    >
+                      <span className="text-sm">{mood.emoji}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* Textarea */}
