@@ -256,7 +256,7 @@ export default function Journal() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="flex-1 bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-20"
+            className="flex-1 bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-24"
           >
             {/* Header */}
             <div className="flex justify-between items-baseline">
