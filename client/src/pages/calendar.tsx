@@ -205,9 +205,6 @@ export default function Calendar() {
       {/* Phone Frame */}
       <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#d4f4f8] to-[#8be5ef] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b8eff5] ring-1 ring-white/20">
         
-        {/* Seasonal Particles */}
-        <SeasonalParticles particleCount={10} />
-        
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(15)].map((_, i) => (
@@ -298,8 +295,11 @@ export default function Calendar() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="h-full bg-[#22b8c9]/30 backdrop-blur-md border border-white/20 rounded-2xl p-2 pt-12 flex flex-col gap-2 overflow-hidden"
+              className="relative h-full bg-[#22b8c9]/30 backdrop-blur-md border border-white/20 rounded-2xl p-2 pt-12 flex flex-col gap-2 overflow-hidden"
             >
+            {/* Seasonal Particles on Card */}
+            <SeasonalParticles particleCount={8} />
+            
             {/* Month Navigation */}
             <div className="flex items-center justify-between">
               <button

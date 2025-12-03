@@ -127,9 +127,6 @@ export default function Tasks() {
       {/* Phone Frame */}
       <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#d4b9ee] to-[#a288c4] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b99bdb] ring-1 ring-white/20">
         
-        {/* Seasonal Particles */}
-        <SeasonalParticles particleCount={10} />
-        
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(15)].map((_, i) => (
@@ -224,8 +221,11 @@ export default function Tasks() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 overflow-hidden"
+            className="relative w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 overflow-hidden"
           >
+            {/* Seasonal Particles on Card */}
+            <SeasonalParticles particleCount={8} />
+            
             <h2 className="text-black text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
 
             {/* Add Task Input */}
