@@ -224,7 +224,7 @@ export default function Calendar() {
               animate={{ opacity: 1, y: 0 }}
               className="absolute -top-14 left-1/2 -translate-x-1/2 z-20"
             >
-              <div className="relative w-28 h-28">
+              <div className="relative w-[7.7rem] h-[7.7rem]">
                 <div 
                   className="absolute inset-0 rounded-full blur-2xl opacity-30"
                   style={{ backgroundColor: customization?.glowColor || "#cffafe" }}

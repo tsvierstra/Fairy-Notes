@@ -75,7 +75,7 @@ export default function Tips() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-2 mb-2"
           >
-            <div className="relative w-28 h-28 mb-1">
+            <div className="relative w-[7.7rem] h-[7.7rem] mb-1">
               <div 
                 className="absolute inset-0 rounded-full blur-2xl opacity-30"
                 style={{ backgroundColor: customization?.glowColor || "#fef9c3" }}
