@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import lotusImage from "@assets/generated_images/serene_lotus_flower_on_calm_water_illustration.png";
-import tealFairyImage from "@assets/generated_images/cute_teal_fairy_on_black_background.png";
+import tealFairyImage from "@assets/FEBCA86C-5DFD-4467-99A8-A09260BDFC44_1764727971813.png";
 import BottomMenu from "@/components/BottomMenu";
 
 const affirmations = [

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, Check, Sparkles } from "lucide-react";
-import fairyImage from "@assets/generated_images/cute_purple_fairy_on_black_background.png";
+import fairyImage from "@assets/BE1E0D61-DA00-444A-A13D-0B6E0836C136_1764727971813.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
