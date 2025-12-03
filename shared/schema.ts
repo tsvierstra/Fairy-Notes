@@ -73,3 +73,17 @@ export const insertFairyCustomizationSchema = createInsertSchema(fairyCustomizat
 
 export type InsertFairyCustomization = z.infer<typeof insertFairyCustomizationSchema>;
 export type FairyCustomization = typeof fairyCustomizations.$inferSelect;
+
+export const moodEntries = pgTable("mood_entries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  date: text("date").notNull().unique(),
+  mood: text("mood", { enum: ["happy", "sad", "neutral", "stressed", "excited", "calm", "tired"] }).notNull(),
+  note: text("note"),
+});
+
+export const insertMoodEntrySchema = createInsertSchema(moodEntries).omit({
+  id: true,
+});
+
+export type InsertMoodEntry = z.infer<typeof insertMoodEntrySchema>;
+export type MoodEntry = typeof moodEntries.$inferSelect;

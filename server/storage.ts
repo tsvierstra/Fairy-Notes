@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -31,12 +31,17 @@ export interface IStorage {
   getFairyCustomization(page: string): Promise<FairyCustomization | undefined>;
   getAllFairyCustomizations(): Promise<FairyCustomization[]>;
   saveFairyCustomization(customization: InsertFairyCustomization): Promise<FairyCustomization>;
+  
+  // Mood entry operations
+  getMoodEntry(date: string): Promise<MoodEntry | undefined>;
+  getMoodEntries(): Promise<MoodEntry[]>;
+  saveMoodEntry(entry: InsertMoodEntry): Promise<MoodEntry>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries, calendarEvents, fairyCustomizations } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 
 export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
@@ -162,6 +167,27 @@ export class DatabaseStorage implements IStorage {
           wingStyle: customization.wingStyle,
           glowColor: customization.glowColor,
         },
+      })
+      .returning();
+    return result;
+  }
+
+  async getMoodEntry(date: string): Promise<MoodEntry | undefined> {
+    const [entry] = await db.select().from(moodEntries).where(eq(moodEntries.date, date));
+    return entry || undefined;
+  }
+
+  async getMoodEntries(): Promise<MoodEntry[]> {
+    return db.select().from(moodEntries).orderBy(desc(moodEntries.date));
+  }
+
+  async saveMoodEntry(entry: InsertMoodEntry): Promise<MoodEntry> {
+    const [result] = await db
+      .insert(moodEntries)
+      .values(entry)
+      .onConflictDoUpdate({
+        target: moodEntries.date,
+        set: { mood: entry.mood, note: entry.note },
       })
       .returning();
     return result;
