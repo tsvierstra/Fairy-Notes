@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -19,10 +19,17 @@ export interface IStorage {
   getJournalEntry(date: string): Promise<JournalEntry | undefined>;
   saveJournalEntry(entry: InsertJournalEntry): Promise<JournalEntry>;
   deleteJournalEntry(date: string): Promise<boolean>;
+  
+  // Calendar operations
+  getCalendarEvents(date: string): Promise<CalendarEvent[]>;
+  getAllCalendarEvents(): Promise<CalendarEvent[]>;
+  createCalendarEvent(event: InsertCalendarEvent): Promise<CalendarEvent>;
+  updateCalendarEvent(id: string, updates: Partial<InsertCalendarEvent>): Promise<CalendarEvent | undefined>;
+  deleteCalendarEvent(id: string): Promise<boolean>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -95,6 +102,36 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(journalEntries)
       .where(eq(journalEntries.date, date))
+      .returning();
+    return result.length > 0;
+  }
+
+  async getCalendarEvents(date: string): Promise<CalendarEvent[]> {
+    return db.select().from(calendarEvents).where(eq(calendarEvents.date, date));
+  }
+
+  async getAllCalendarEvents(): Promise<CalendarEvent[]> {
+    return db.select().from(calendarEvents);
+  }
+
+  async createCalendarEvent(event: InsertCalendarEvent): Promise<CalendarEvent> {
+    const [result] = await db.insert(calendarEvents).values(event).returning();
+    return result;
+  }
+
+  async updateCalendarEvent(id: string, updates: Partial<InsertCalendarEvent>): Promise<CalendarEvent | undefined> {
+    const [event] = await db
+      .update(calendarEvents)
+      .set(updates)
+      .where(eq(calendarEvents.id, id))
+      .returning();
+    return event || undefined;
+  }
+
+  async deleteCalendarEvent(id: string): Promise<boolean> {
+    const result = await db
+      .delete(calendarEvents)
+      .where(eq(calendarEvents.id, id))
       .returning();
     return result.length > 0;
   }

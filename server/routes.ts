@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertJournalEntrySchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -114,6 +114,79 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error deleting journal entry:", error);
       res.status(500).json({ error: "Failed to delete journal entry" });
+    }
+  });
+
+  // Calendar routes
+  
+  // Get all calendar events
+  app.get("/api/calendar", async (req, res) => {
+    try {
+      const events = await storage.getAllCalendarEvents();
+      res.json(events);
+    } catch (error) {
+      console.error("Error fetching calendar events:", error);
+      res.status(500).json({ error: "Failed to fetch calendar events" });
+    }
+  });
+
+  // Get events for a specific date
+  app.get("/api/calendar/:date", async (req, res) => {
+    try {
+      const { date } = req.params;
+      const events = await storage.getCalendarEvents(date);
+      res.json(events);
+    } catch (error) {
+      console.error("Error fetching calendar events:", error);
+      res.status(500).json({ error: "Failed to fetch calendar events" });
+    }
+  });
+
+  // Create a calendar event
+  app.post("/api/calendar", async (req, res) => {
+    try {
+      const validatedEvent = insertCalendarEventSchema.parse(req.body);
+      const event = await storage.createCalendarEvent(validatedEvent);
+      res.status(201).json(event);
+    } catch (error) {
+      console.error("Error creating calendar event:", error);
+      res.status(400).json({ error: "Invalid calendar event data" });
+    }
+  });
+
+  // Update a calendar event
+  app.patch("/api/calendar/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const event = await storage.updateCalendarEvent(id, req.body);
+      
+      if (!event) {
+        res.status(404).json({ error: "Calendar event not found" });
+        return;
+      }
+      
+      res.json(event);
+    } catch (error) {
+      console.error("Error updating calendar event:", error);
+      res.status(400).json({ error: "Failed to update calendar event" });
+    }
+  });
+
+  // Delete a calendar event
+  app.delete("/api/calendar/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const success = await storage.deleteCalendarEvent(id);
+      
+      if (!success) {
+        res.status(404).json({ error: "Calendar event not found" });
+        return;
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting calendar event:", error);
+      res.status(500).json({ error: "Failed to delete calendar event" });
     }
   });
 

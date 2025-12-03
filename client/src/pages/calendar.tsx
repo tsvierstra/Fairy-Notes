@@ -1,0 +1,410 @@
+import { useState, useMemo } from "react";
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Plus, Trash2, Pencil, Sparkles } from "lucide-react";
+import fairyImage from "@assets/2F10D1D6-80EC-4C3C-B92C-A6E4E09AF50A_1764729356450.png";
+import BottomMenu from "@/components/BottomMenu";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import type { CalendarEvent, InsertCalendarEvent } from "@shared/schema";
+import { cn } from "@/lib/utils";
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+function formatDateKey(year: number, month: number, day: number) {
+  const mm = String(month + 1).padStart(2, "0");
+  const dd = String(day).padStart(2, "0");
+  return `${year}-${mm}-${dd}`;
+}
+
+function formatDateLabel(date: Date) {
+  return date.toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+export default function Calendar() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+  
+  const today = new Date();
+  const [currentYear, setCurrentYear] = useState(today.getFullYear());
+  const [currentMonth, setCurrentMonth] = useState(today.getMonth());
+  const [selectedDate, setSelectedDate] = useState(today);
+  const [newEventTitle, setNewEventTitle] = useState("");
+  const [newEventTime, setNewEventTime] = useState("");
+  const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
+
+  const selectedDateKey = formatDateKey(
+    selectedDate.getFullYear(),
+    selectedDate.getMonth(),
+    selectedDate.getDate()
+  );
+
+  // Fetch all events
+  const { data: allEvents = [] } = useQuery<CalendarEvent[]>({
+    queryKey: ["calendar"],
+    queryFn: async () => {
+      const res = await fetch("/api/calendar");
+      if (!res.ok) throw new Error("Failed to fetch events");
+      return res.json();
+    },
+  });
+
+  // Create event mutation
+  const createEventMutation = useMutation({
+    mutationFn: async (event: InsertCalendarEvent) => {
+      const res = await fetch("/api/calendar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(event),
+      });
+      if (!res.ok) throw new Error("Failed to create event");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["calendar"] });
+      setNewEventTitle("");
+      setNewEventTime("");
+      toast({ title: "Event added" });
+    },
+  });
+
+  // Update event mutation
+  const updateEventMutation = useMutation({
+    mutationFn: async ({ id, updates }: { id: string; updates: Partial<InsertCalendarEvent> }) => {
+      const res = await fetch(`/api/calendar/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updates),
+      });
+      if (!res.ok) throw new Error("Failed to update event");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["calendar"] });
+      setEditingEvent(null);
+      toast({ title: "Event updated" });
+    },
+  });
+
+  // Delete event mutation
+  const deleteEventMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(`/api/calendar/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("Failed to delete event");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["calendar"] });
+      toast({ title: "Event deleted" });
+    },
+  });
+
+  // Build calendar grid
+  const calendarDays = useMemo(() => {
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    const lastDay = new Date(currentYear, currentMonth + 1, 0);
+    const startDayOfWeek = firstDay.getDay();
+    const daysInMonth = lastDay.getDate();
+    
+    const prevMonthLastDay = new Date(currentYear, currentMonth, 0).getDate();
+    
+    const days: { date: Date; isCurrentMonth: boolean }[] = [];
+    
+    // Previous month days
+    for (let i = startDayOfWeek - 1; i >= 0; i--) {
+      days.push({
+        date: new Date(currentYear, currentMonth - 1, prevMonthLastDay - i),
+        isCurrentMonth: false,
+      });
+    }
+    
+    // Current month days
+    for (let i = 1; i <= daysInMonth; i++) {
+      days.push({
+        date: new Date(currentYear, currentMonth, i),
+        isCurrentMonth: true,
+      });
+    }
+    
+    // Next month days
+    const remaining = 42 - days.length;
+    for (let i = 1; i <= remaining; i++) {
+      days.push({
+        date: new Date(currentYear, currentMonth + 1, i),
+        isCurrentMonth: false,
+      });
+    }
+    
+    return days;
+  }, [currentYear, currentMonth]);
+
+  // Events for selected date
+  const selectedDateEvents = allEvents.filter(e => e.date === selectedDateKey);
+
+  // Event dates for dots
+  const eventDates = new Set(allEvents.map(e => e.date));
+
+  const handlePrevMonth = () => {
+    if (currentMonth === 0) {
+      setCurrentMonth(11);
+      setCurrentYear(currentYear - 1);
+    } else {
+      setCurrentMonth(currentMonth - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (currentMonth === 11) {
+      setCurrentMonth(0);
+      setCurrentYear(currentYear + 1);
+    } else {
+      setCurrentMonth(currentMonth + 1);
+    }
+  };
+
+  const handleAddEvent = () => {
+    if (!newEventTitle.trim()) return;
+    createEventMutation.mutate({
+      date: selectedDateKey,
+      title: newEventTitle.trim(),
+      time: newEventTime || null,
+    });
+  };
+
+  const handleUpdateEvent = () => {
+    if (!editingEvent) return;
+    updateEventMutation.mutate({
+      id: editingEvent.id,
+      updates: {
+        title: editingEvent.title,
+        time: editingEvent.time,
+      },
+    });
+  };
+
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e4f7ff] to-[#1c445c] p-4 font-sans relative overflow-hidden">
+      
+      {/* Background Ambient Light */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-cyan-400/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-teal-500/20 rounded-full blur-[120px]" />
+      </div>
+
+      {/* Phone Frame */}
+      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#7ec7e6] to-[#2b5b79] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#1c445c] ring-1 ring-white/10">
+        
+        {/* Decorative Sparkles */}
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0.2, scale: 0.5 }}
+              animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.5, 1, 0.5] }}
+              transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_8px_white]"
+              style={{
+                top: `${Math.random() * 80 + 10}%`,
+                left: `${Math.random() * 80 + 10}%`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="relative z-10 flex flex-col p-4 h-full min-h-[784px]">
+          
+          {/* Header Section */}
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center mt-2 mb-4"
+          >
+            <div className="relative w-36 h-36 mb-1">
+              <div className="absolute inset-0 bg-cyan-400/20 rounded-full blur-3xl" />
+              <img 
+                src={fairyImage} 
+                alt="Fairy" 
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)] mix-blend-screen"
+              />
+            </div>
+            <h1 className="text-xl font-bold text-white tracking-wider uppercase drop-shadow-md">Calendar</h1>
+            <p className="text-cyan-100/80 text-xs font-medium flex items-center gap-2 mt-1">
+              <Sparkles className="w-3 h-3" />
+              Keep track of your magical days
+              <Sparkles className="w-3 h-3" />
+            </p>
+          </motion.div>
+
+          {/* Calendar Card */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="flex-1 bg-[#04192c]/55 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-3 mb-6"
+          >
+            {/* Month Navigation */}
+            <div className="flex items-center justify-between">
+              <button
+                onClick={handlePrevMonth}
+                className="bg-white/15 hover:bg-white/25 text-white rounded-full p-2 transition-colors"
+                data-testid="button-prev-month"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="text-white font-semibold tracking-wide uppercase text-sm">
+                {MONTHS[currentMonth]} {currentYear}
+              </span>
+              <button
+                onClick={handleNextMonth}
+                className="bg-white/15 hover:bg-white/25 text-white rounded-full p-2 transition-colors"
+                data-testid="button-next-month"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Calendar Grid */}
+            <div className="bg-white/5 rounded-xl p-2">
+              <div className="grid grid-cols-7 gap-1 mb-1">
+                {WEEKDAYS.map(day => (
+                  <div key={day} className="text-center text-xs text-white/70 font-semibold py-1">
+                    {day}
+                  </div>
+                ))}
+              </div>
+              <div className="grid grid-cols-7 gap-1">
+                {calendarDays.map(({ date, isCurrentMonth }, index) => {
+                  const dateKey = formatDateKey(date.getFullYear(), date.getMonth(), date.getDate());
+                  const isSelected = dateKey === selectedDateKey;
+                  const hasEvents = eventDates.has(dateKey);
+                  const isToday = dateKey === formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+                  
+                  return (
+                    <button
+                      key={index}
+                      onClick={() => setSelectedDate(date)}
+                      className={cn(
+                        "h-9 rounded-lg relative flex items-start justify-end p-1 text-xs transition-all",
+                        isCurrentMonth ? "text-cyan-50" : "text-white/30",
+                        isSelected && "bg-white/20 ring-1 ring-white/60",
+                        !isSelected && "hover:bg-white/10",
+                        isToday && !isSelected && "bg-cyan-500/20"
+                      )}
+                      data-testid={`day-${dateKey}`}
+                    >
+                      <span className="z-10">{date.getDate()}</span>
+                      {hasEvents && (
+                        <div className="absolute left-1 bottom-1 w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-[0_0_6px_rgba(255,234,167,0.9)]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Events Panel */}
+            <div className="bg-[#071e2e]/65 rounded-xl p-3 flex flex-col gap-2">
+              <div className="flex justify-between items-baseline">
+                <span className="text-white/90 text-xs font-bold uppercase tracking-widest">Events</span>
+                <span className="text-cyan-200/70 text-xs">{formatDateLabel(selectedDate)}</span>
+              </div>
+
+              {/* Add Event */}
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={newEventTitle}
+                  onChange={(e) => setNewEventTitle(e.target.value)}
+                  placeholder="New event..."
+                  className="flex-1 rounded-full border-none px-3 py-2 text-sm outline-none text-[#173247] bg-white"
+                  data-testid="input-event-title"
+                />
+                <input
+                  type="time"
+                  value={newEventTime}
+                  onChange={(e) => setNewEventTime(e.target.value)}
+                  className="w-20 rounded-full border-none px-2 py-2 text-xs outline-none text-[#173247] bg-white"
+                  data-testid="input-event-time"
+                />
+                <button
+                  onClick={handleAddEvent}
+                  disabled={createEventMutation.isPending}
+                  className="bg-gradient-to-br from-[#e4f4ff] to-[#b4e2ff] text-[#1c3b4f] rounded-full px-3 py-2 text-xs font-semibold shadow-lg hover:brightness-105 transition-all disabled:opacity-50"
+                  data-testid="button-add-event"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Events List */}
+              <div className="max-h-32 overflow-y-auto flex flex-col gap-1">
+                {selectedDateEvents.length === 0 ? (
+                  <p className="text-white/50 text-xs text-center py-2">No events for this day</p>
+                ) : (
+                  selectedDateEvents.map(event => (
+                    <div
+                      key={event.id}
+                      className="flex items-center gap-2 bg-white/5 rounded-xl px-3 py-2 text-sm"
+                      data-testid={`event-${event.id}`}
+                    >
+                      {editingEvent?.id === event.id ? (
+                        <>
+                          <input
+                            type="text"
+                            value={editingEvent.title}
+                            onChange={(e) => setEditingEvent({ ...editingEvent, title: e.target.value })}
+                            className="flex-1 bg-white rounded px-2 py-1 text-xs text-[#173247] outline-none"
+                          />
+                          <button
+                            onClick={handleUpdateEvent}
+                            className="bg-[#e4f6ff] text-[#062438] rounded-full px-2 py-1 text-xs"
+                          >
+                            Save
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex-1 flex flex-col">
+                            <span className="text-white font-medium text-xs">{event.title}</span>
+                            {event.time && (
+                              <span className="text-white/70 text-xs">{event.time}</span>
+                            )}
+                          </div>
+                          <button
+                            onClick={() => setEditingEvent(event)}
+                            className="bg-[#e4f6ff] text-[#062438] rounded-full p-1"
+                            data-testid={`button-edit-event-${event.id}`}
+                          >
+                            <Pencil className="w-3 h-3" />
+                          </button>
+                          <button
+                            onClick={() => deleteEventMutation.mutate(event.id)}
+                            className="bg-[#ffd4d4] text-[#062438] rounded-full p-1"
+                            data-testid={`button-delete-event-${event.id}`}
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Spacer for menu */}
+          <div className="w-full h-16" />
+        </div>
+        
+        <BottomMenu />
+      </div>
+    </div>
+  );
+}

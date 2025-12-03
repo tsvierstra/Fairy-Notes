@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fairy Calendar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #e4f7ff 0%, #1c445c 70%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .calendar-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 92vh;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #7ec7e6, #2b5b79);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      padding: 16px 14px 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #ecfaff;
+      box-shadow: 0 0 8px #ecfaff;
+    }
+
+    .top-row-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-link {
+      color: #e8f9ff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .calendar-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .calendar-header img {
+      width: 38%;
+      max-width: 170px;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .calendar-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .calendar-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .calendar-card {
+      margin-top: 4px;
+      background: rgba(4, 25, 44, 0.55);
+      border-radius: 18px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .month-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .month-label {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .month-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .month-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.15);
+      color: #eaf8ff;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .month-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .calendar-grid {
+      margin-top: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      font-size: 0.75rem;
+    }
+
+    .weekday {
+      text-align: center;
+      opacity: 0.8;
+      font-weight: 600;
+    }
+
+    .day-cell {
+      height: 38px;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 4px 4px 2px 2px;
+      font-size: 0.8rem;
+      color: #e9fbff;
+    }
+
+    .day-cell.other-month {
+      opacity: 0.35;
+    }
+
+    .day-cell:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .day-number {
+      z-index: 1;
+    }
+
+    .day-dot {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffeaa7;
+      box-shadow: 0 0 6px rgba(255, 234, 167, 0.9);
+    }
+
+    .day-selected {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Events panel */
+
+    .events-panel {
+      margin-top: 6px;
+      background: rgba(7, 30, 46, 0.65);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .events-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .events-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .events-date-label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .add-event-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .add-event-main {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-event-main input[type="text"] {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      outline: none;
+      color: #173247;
+    }
+
+    .time-input {
+      width: 84px;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 8px;
+      font-size: 0.8rem;
+      outline: none;
+      color: #173247;
+    }
+
+    .add-event-main button {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, #e4f4ff, #b4e2ff);
+      color: #1c3b4f;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .add-event-main button:hover {
+      filter: brightness(1.05);
+    }
+
+    .events-list {
+      max-height: 170px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 2px;
+    }
+
+    .event-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+
+    .event-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .event-title {
+      font-weight: 500;
+    }
+
+    .event-time {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .event-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: #062438;
+    }
+
+    .event-edit {
+      background: #e4f6ff;
+    }
+
+    .event-delete {
+      background: #ffd4d4;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #f0fbff;
+      color: #1a3147;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="calendar-shell">
+    <!-- soft sparkles -->
+    <div class="sparkles">
+      <span style="top: 8%; left: 12%;"></span>
+      <span style="top: 18%; right: 18%;"></span>
+      <span style="top: 56%; left: 6%;"></span>
+      <span style="top: 80%; right: 10%;"></span>
+    </div>
+
+    <!-- nav row -->
+    <div class="top-row-nav">
+      <a href="affirmations.html" class="nav-link">&larr; Affirmations</a>
+      <a href="tasks.html" class="nav-link">Tasks</a>
+      <a href="journal.html" class="nav-link">Journal &rarr;</a>
+    </div>
+
+    <!-- header with optional fairy -->
+    <div class="calendar-header">
+      <!-- change src to your blue fairy file path -->
+      <img src="images/fairy-blue.png" alt="Blue Fairy" />
+      <div class="calendar-title">Calendar</div>
+      <div class="calendar-subtitle">Keep track of your magical days ✨</div>
+    </div>
+
+    <!-- main card -->
+    <div class="calendar-card">
+      <div class="month-row">
+        <button class="month-btn" id="prevMonth">&larr;</button>
+        <div class="month-label" id="monthLabel"></div>
+        <button class="month-btn" id="nextMonth">&rarr;</button>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid">
+        <!-- JS fills this -->
+      </div>
+
+      <!-- events panel -->
+      <div class="events-panel">
+        <div class="events-header">
+          <div class="events-title">Events</div>
+          <div class="events-date-label" id="eventsDateLabel"></div>
+        </div>
+
+        <div class="add-event-row">
+          <div class="add-event-main">
+            <input
+              type="text"
+              id="eventTitleInput"
+              placeholder="New event..."
+            />
+            <input
+              type="time"
+              id="eventTimeInput"
+              class="time-input"
+            />
+            <button id="addEventButton">Add</button>
+          </div>
+        </div>
+
+        <div class="events-list" id="eventsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved ✨</div>
+
+  <script>
+    const STORAGE_KEY = "fairyCalendarEvents";
+
+    const monthLabel = document.getElementById("monthLabel");
+    const calendarGrid = document.getElementById("calendarGrid");
+    const prevMonthBtn = document.getElementById("prevMonth");
+    const nextMonthBtn = document.getElementById("nextMonth");
+
+    const eventsDateLabel = document.getElementById("eventsDateLabel");
+    const eventsList = document.getElementById("eventsList");
+    const eventTitleInput = document.getElementById("eventTitleInput");
+    const eventTimeInput = document.getElementById("eventTimeInput");
+    const addEventButton = document.getElementById("addEventButton");
+    const toast = document.getElementById("toast");
+
+    let currentYear, currentMonth; // month: 0-11
+    let selectedDate;              // Date object
+    let eventsMap = {};            // { "YYYY-MM-DD": [ { id, title, time } ] }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function loadEvents() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            eventsMap = parsed;
+          }
+        }
+      } catch (e) {
+        console.error("Error loading events:", e);
+        eventsMap = {};
+      }
+    }
+
+    function saveEvents() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(eventsMap));
+      } catch (e) {
+        console.error("Error saving events:", e);
+      }
+    }
+
+    function formatKey(year, monthIndex, day) {
+      const mm = String(monthIndex + 1).padStart(2, "0");
+      const dd = String(day).padStart(2, "0");
+      return `${year}-${mm}-${dd}`;
+    }
+
+    function formatDateLabel(date) {
+      const options = { weekday: "long", month: "long", day: "numeric" };
+      return date.toLocaleDateString(undefined, options);
+    }
+
+    function renderCalendar() {
+      const firstOfMonth = new Date(currentYear, currentMonth, 1);
+      const firstDayIndex = firstOfMonth.getDay(); // 0 Sunday
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const daysInPrev = new Date(currentYear, currentMonth, 0).getDate();
+
+      monthLabel.textContent = firstOfMonth.toLocaleDateString(undefined, {
+        month: "long",
+        year: "numeric",
+      });
+
+      const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
+      calendarGrid.innerHTML = "";
+
+      // weekdays header
+      weekdays.forEach((wd) => {
+        const el = document.createElement("div");
+        el.className = "weekday";
+        el.textContent = wd;
+        calendarGrid.appendChild(el);
+      });
+
+      // calculate cells
+      const totalCells = 42; // 6 weeks * 7 days
+
+      for (let i = 0; i < totalCells; i++) {
+        const cell = document.createElement("div");
+        cell.className = "day-cell";
+
+        const dayNumber = document.createElement("div");
+        dayNumber.className = "day-number";
+
+        let day;
+        let isCurrentMonth = true;
+
+        if (i < firstDayIndex) {
+          // previous month
+          day = daysInPrev - firstDayIndex + 1 + i;
+          isCurrentMonth = false;
+          cell.classList.add("other-month");
+        } else if (i >= firstDayIndex + daysInMonth) {
+          // next month
+          day = i - (firstDayIndex + daysInMonth) + 1;
+          isCurrentMonth = false;
+          cell.classList.add("other-month");
+        } else {
+          // current month
+          day = i - firstDayIndex + 1;
+        }
+
+        dayNumber.textContent = day;
+        cell.appendChild(dayNumber);
+
+        // figure out the date represented by this cell
+        let cellYear = currentYear;
+        let cellMonth = currentMonth;
+        if (!isCurrentMonth) {
+          if (i < firstDayIndex) {
+            // previous month
+            cellMonth = currentMonth - 1;
+            if (cellMonth < 0) {
+              cellMonth = 11;
+              cellYear--;
+            }
+          } else {
+            // next month
+            cellMonth = currentMonth + 1;
+            if (cellMonth > 11) {
+              cellMonth = 0;
+              cellYear++;
+            }
+          }
+        }
+
+        const key = formatKey(cellYear, cellMonth, day);
+        const events = eventsMap[key] || [];
+
+        if (events.length > 0) {
+          const dot = document.createElement("div");
+          dot.className = "day-dot";
+          cell.appendChild(dot);
+        }
+
+        // mark selected
+        if (
+          selectedDate &&
+          cellYear === selectedDate.getFullYear() &&
+          cellMonth === selectedDate.getMonth() &&
+          day === selectedDate.getDate()
+        ) {
+          cell.classList.add("day-selected");
+        }
+
+        cell.addEventListener("click", () => {
+          selectedDate = new Date(cellYear, cellMonth, day);
+          renderCalendar();
+          renderEvents();
+        });
+
+        calendarGrid.appendChild(cell);
+      }
+    }
+
+    function renderEvents() {
+      eventsList.innerHTML = "";
+      if (!selectedDate) return;
+
+      eventsDateLabel.textContent = formatDateLabel(selectedDate);
+
+      const key = formatKey(
+        selectedDate.getFullYear(),
+        selectedDate.getMonth(),
+        selectedDate.getDate()
+      );
+      const events = eventsMap[key] || [];
+
+      if (events.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.opacity = "0.8";
+        empty.style.fontSize = "0.8rem";
+        empty.textContent = "No events yet. Add something gentle 💙";
+        eventsList.appendChild(empty);
+        return;
+      }
+
+      events.forEach((event, index) => {
+        const item = document.createElement("div");
+        item.className = "event-item";
+
+        const textWrap = document.createElement("div");
+        textWrap.className = "event-text";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "event-title";
+        titleEl.textContent = event.title;
+
+        textWrap.appendChild(titleEl);
+
+        if (event.time) {
+          const timeEl = document.createElement("div");
+          timeEl.className = "event-time";
+          timeEl.textContent = event.time;
+          textWrap.appendChild(timeEl);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "event-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "event-btn event-edit";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () =>
+          editEvent(key, index, event)
+        );
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "event-btn event-delete";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () =>
+          deleteEvent(key, index)
+        );
+
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+
+        item.appendChild(textWrap);
+        item.appendChild(actions);
+
+        eventsList.appendChild(item);
+      });
+    }
+
+    function addEvent() {
+      if (!selectedDate) {
+        showToast("Tap a day first");
+        return;
+      }
+      const title = eventTitleInput.value.trim();
+      const time = eventTimeInput.value.trim();
+
+      if (!title) return;
+
+      const key = formatKey(
+        selectedDate.getFullYear(),
+        selectedDate.getMonth(),
+        selectedDate.getDate()
+      );
+      if (!eventsMap[key]) eventsMap[key] = [];
+
+      eventsMap[key].push({
+        id: Date.now(),
+        title,
+        time,
+      });
+
+      eventTitleInput.value = "";
+      eventTimeInput.value = "";
+      saveEvents();
+      renderCalendar();
+      renderEvents();
+      showToast("Event added ✨");
+    }
+
+    function editEvent(key, index, event) {
+      const newTitle = prompt("Edit event title:", event.title);
+      if (newTitle === null) return;
+
+      const newTrimmed = newTitle.trim();
+      if (!newTrimmed) return;
+
+      let newTime = event.time || "";
+      const askTime = prompt(
+        "Edit time (HH:MM) or leave blank:",
+        event.time || ""
+      );
+      if (askTime !== null) newTime = askTime.trim();
+
+      eventsMap[key][index].title = newTrimmed;
+      eventsMap[key][index].time = newTime;
+      saveEvents();
+      renderCalendar();
+      renderEvents();
+      showToast("Event updated ✨");
+    }
+
+    function deleteEvent(key, index) {
+      if (!confirm("Delete this event?")) return;
+      eventsMap[key].splice(index, 1);
+      if (eventsMap[key].length === 0) {
+        delete eventsMap[key];
+      }
+      saveEvents();
+      renderCalendar();
+      renderEvents();
+      showToast("Event deleted");
+    }
+
+    addEventButton.addEventListener("click", addEvent);
+    eventTitleInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addEvent();
+    });
+
+    prevMonthBtn.addEventListener("click", () => {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderCalendar();
+      renderEvents();
+    });
+
+    nextMonthBtn.addEventListener("click", () => {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderCalendar();
+      renderEvents();
+    });
+
+    // init
+    (function init() {
+      const today = new Date();
+      currentYear = today.getFullYear();
+      currentMonth = today.getMonth();
+      selectedDate = today;
+
+      loadEvents();
+      renderCalendar();
+      renderEvents();
+    })();
+  </script>
+</body>
+</html>
