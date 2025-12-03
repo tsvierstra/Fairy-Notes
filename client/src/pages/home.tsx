@@ -34,14 +34,12 @@ export default function Home() {
   });
 
   const showAffirmation = () => {
-    if (currentAffirmation) {
-      // If already showing, hide it
-      setCurrentAffirmation(null);
-    } else {
-      // Pick a random affirmation
-      const random = affirmations[Math.floor(Math.random() * affirmations.length)];
-      setCurrentAffirmation(random);
+    // Pick a random affirmation different from current one
+    let random = affirmations[Math.floor(Math.random() * affirmations.length)];
+    while (random === currentAffirmation && affirmations.length > 1) {
+      random = affirmations[Math.floor(Math.random() * affirmations.length)];
     }
+    setCurrentAffirmation(random);
   };
 
   return (
