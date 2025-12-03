@@ -276,7 +276,7 @@ export default function Calendar() {
                 <img 
                   src={fairyImage} 
                   alt="Fairy" 
-                  className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
+                  className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
                 />
                 {/* Edit button */}
                 <button
