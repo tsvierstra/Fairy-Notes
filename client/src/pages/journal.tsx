@@ -270,15 +270,15 @@ export default function Journal() {
             </p>
 
             {/* Textarea with vertical mood slider */}
-            <div className="flex-1 flex gap-3">
+            <div className="flex-1 flex gap-2 min-h-0 overflow-hidden">
               {/* Vertical Mood Slider */}
-              <div className="flex flex-col gap-1 bg-white/30 rounded-2xl p-2 justify-between">
+              <div className="flex flex-col gap-0.5 bg-white/30 rounded-xl p-1.5 justify-between">
                 {MOOD_OPTIONS.map((mood) => (
                   <button
                     key={mood.value}
                     onClick={() => handleMoodSelect(mood.value)}
                     disabled={moodMutation.isPending}
-                    className={`flex items-center justify-center w-9 h-9 rounded-xl transition-all ${
+                    className={`flex items-center justify-center w-7 h-7 rounded-lg transition-all ${
                       moodEntry?.mood === mood.value
                         ? "bg-white shadow-md scale-110 ring-2 ring-pink-300"
                         : "hover:bg-white/50 hover:scale-105"
@@ -286,15 +286,15 @@ export default function Journal() {
                     data-testid={`mood-${mood.value}`}
                     title={mood.label}
                   >
-                    <span className="text-lg">{mood.emoji}</span>
+                    <span className="text-sm">{mood.emoji}</span>
                   </button>
                 ))}
               </div>
 
               {/* Textarea */}
-              <div className="flex-1 relative">
+              <div className="flex-1 relative min-h-0">
                 {isLoading ? (
-                  <div className="w-full h-full bg-white/95 rounded-2xl flex items-center justify-center text-pink-600/50">
+                  <div className="w-full h-full bg-white/95 rounded-xl flex items-center justify-center text-pink-600/50">
                     Loading...
                   </div>
                 ) : (
@@ -302,7 +302,7 @@ export default function Journal() {
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     placeholder="Type your thoughts here..."
-                    className="w-full h-full min-h-[200px] bg-white/95 rounded-2xl p-4 text-pink-900 placeholder:text-pink-400/60 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300/50 shadow-inner text-sm leading-relaxed"
+                    className="w-full h-full bg-white/95 rounded-xl p-3 text-pink-900 placeholder:text-pink-400/60 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300/50 shadow-inner text-sm leading-relaxed"
                     data-testid="journal-textarea"
                   />
                 )}
@@ -310,23 +310,23 @@ export default function Journal() {
             </div>
 
             {/* Actions */}
-            <div className="flex gap-3 mt-2">
+            <div className="flex gap-2">
               <button
                 onClick={handleSave}
                 disabled={saveMutation.isPending}
-                className="flex-1 bg-gradient-to-br from-pink-100 to-pink-300 text-pink-900 rounded-full py-3 px-4 font-bold uppercase text-xs tracking-wide shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 bg-gradient-to-br from-pink-100 to-pink-300 text-pink-900 rounded-full py-2 px-3 font-bold uppercase text-[10px] tracking-wide shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
                 data-testid="button-save-journal"
               >
-                <Save className="w-4 h-4" />
+                <Save className="w-3 h-3" />
                 {saveMutation.isPending ? "Saving..." : "Save"}
               </button>
               <button
                 onClick={handleClear}
                 disabled={deleteMutation.isPending}
-                className="bg-white/20 border border-white/30 text-white rounded-full py-3 px-4 font-bold uppercase text-xs tracking-wide hover:bg-white/30 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="bg-white/20 border border-white/30 text-white rounded-full py-2 px-3 font-bold uppercase text-[10px] tracking-wide hover:bg-white/30 active:scale-95 transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
                 data-testid="button-clear-journal"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-3 h-3" />
                 Clear
               </button>
             </div>
