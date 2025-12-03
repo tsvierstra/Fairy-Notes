@@ -1,0 +1,210 @@
+import { motion } from "framer-motion";
+import { useMemo } from "react";
+import { getCurrentSeason, type Season } from "@/lib/seasonal";
+
+interface Particle {
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+  delay: number;
+  duration: number;
+  rotation: number;
+}
+
+function generateParticles(count: number): Particle[] {
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    y: Math.random() * -20 - 10,
+    size: Math.random() * 8 + 6,
+    delay: Math.random() * 5,
+    duration: Math.random() * 8 + 8,
+    rotation: Math.random() * 360,
+  }));
+}
+
+function CherryBlossom({ particle }: { particle: Particle }) {
+  return (
+    <motion.div
+      key={particle.id}
+      className="absolute pointer-events-none"
+      style={{
+        left: `${particle.x}%`,
+        top: `${particle.y}%`,
+        width: particle.size,
+        height: particle.size,
+      }}
+      initial={{ y: 0, rotate: 0, opacity: 0 }}
+      animate={{
+        y: ["0vh", "110vh"],
+        x: [0, Math.sin(particle.id) * 30, 0],
+        rotate: [0, 360, 720],
+        opacity: [0, 1, 1, 0],
+      }}
+      transition={{
+        duration: particle.duration,
+        delay: particle.delay,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+    >
+      <svg viewBox="0 0 24 24" className="w-full h-full">
+        <path
+          d="M12 2C12 2 8 6 8 10C8 12 10 14 12 14C14 14 16 12 16 10C16 6 12 2 12 2Z"
+          fill="#fda4af"
+          opacity={0.8}
+        />
+        <path
+          d="M12 2C12 2 16 6 20 6C22 6 22 8 20 10C16 10 12 14 12 14C12 14 8 10 4 10C2 10 2 8 4 6C8 6 12 2 12 2Z"
+          fill="#fecdd3"
+          opacity={0.6}
+        />
+      </svg>
+    </motion.div>
+  );
+}
+
+function FallingLeaf({ particle }: { particle: Particle }) {
+  const leafColors = ["#fb923c", "#f97316", "#ea580c", "#c2410c", "#fbbf24"];
+  const color = leafColors[particle.id % leafColors.length];
+  
+  return (
+    <motion.div
+      key={particle.id}
+      className="absolute pointer-events-none"
+      style={{
+        left: `${particle.x}%`,
+        top: `${particle.y}%`,
+        width: particle.size * 1.5,
+        height: particle.size * 1.5,
+      }}
+      initial={{ y: 0, rotate: particle.rotation, opacity: 0 }}
+      animate={{
+        y: ["0vh", "110vh"],
+        x: [0, Math.sin(particle.id) * 50, Math.cos(particle.id) * 30, 0],
+        rotate: [particle.rotation, particle.rotation + 180, particle.rotation + 360],
+        opacity: [0, 1, 1, 0],
+      }}
+      transition={{
+        duration: particle.duration * 1.2,
+        delay: particle.delay,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    >
+      <svg viewBox="0 0 24 24" className="w-full h-full">
+        <path
+          d="M12 2C12 2 6 8 6 14C6 18 9 22 12 22C15 22 18 18 18 14C18 8 12 2 12 2Z"
+          fill={color}
+          opacity={0.85}
+        />
+        <path
+          d="M12 6V18M9 10L12 12L15 10M9 14L12 16L15 14"
+          stroke={color}
+          strokeWidth="0.5"
+          fill="none"
+          opacity={0.3}
+        />
+      </svg>
+    </motion.div>
+  );
+}
+
+function Snowflake({ particle }: { particle: Particle }) {
+  return (
+    <motion.div
+      key={particle.id}
+      className="absolute pointer-events-none"
+      style={{
+        left: `${particle.x}%`,
+        top: `${particle.y}%`,
+        width: particle.size,
+        height: particle.size,
+      }}
+      initial={{ y: 0, opacity: 0 }}
+      animate={{
+        y: ["0vh", "110vh"],
+        x: [0, Math.sin(particle.id * 0.5) * 20, 0],
+        rotate: [0, 180, 360],
+        opacity: [0, 0.9, 0.9, 0],
+      }}
+      transition={{
+        duration: particle.duration * 1.5,
+        delay: particle.delay,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+    >
+      <svg viewBox="0 0 24 24" className="w-full h-full">
+        <path
+          d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19"
+          stroke="#bae6fd"
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity={0.8}
+        />
+        <circle cx="12" cy="12" r="2" fill="#e0f2fe" />
+      </svg>
+    </motion.div>
+  );
+}
+
+function SunRay({ particle }: { particle: Particle }) {
+  return (
+    <motion.div
+      key={particle.id}
+      className="absolute pointer-events-none rounded-full"
+      style={{
+        left: `${particle.x}%`,
+        top: `${20 + Math.random() * 60}%`,
+        width: particle.size * 0.5,
+        height: particle.size * 0.5,
+        backgroundColor: "#fde047",
+      }}
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{
+        scale: [0.5, 1.5, 0.5],
+        opacity: [0.2, 0.6, 0.2],
+      }}
+      transition={{
+        duration: particle.duration * 0.5,
+        delay: particle.delay,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    />
+  );
+}
+
+interface SeasonalParticlesProps {
+  particleCount?: number;
+  season?: Season;
+}
+
+export default function SeasonalParticles({ 
+  particleCount = 12,
+  season: overrideSeason 
+}: SeasonalParticlesProps) {
+  const season = overrideSeason || getCurrentSeason();
+  const particles = useMemo(() => generateParticles(particleCount), [particleCount]);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-20">
+      {particles.map((particle) => {
+        switch (season) {
+          case "spring":
+            return <CherryBlossom key={particle.id} particle={particle} />;
+          case "autumn":
+            return <FallingLeaf key={particle.id} particle={particle} />;
+          case "winter":
+            return <Snowflake key={particle.id} particle={particle} />;
+          case "summer":
+            return <SunRay key={particle.id} particle={particle} />;
+          default:
+            return null;
+        }
+      })}
+    </div>
+  );
+}
