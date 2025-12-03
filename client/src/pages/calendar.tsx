@@ -278,7 +278,6 @@ export default function Calendar() {
                 <Palette className="w-3 h-3 text-cyan-600" />
               </button>
             </div>
-            <h1 className="text-lg font-bold text-black tracking-wider uppercase drop-shadow-sm">Calendar</h1>
             <p className="text-black/70 text-[10px] font-medium flex items-center gap-1">
               <Sparkles className="w-2 h-2" />
               Keep track of your magical days
