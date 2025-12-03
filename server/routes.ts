@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -275,6 +275,31 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error saving mood entry:", error);
       res.status(400).json({ error: "Invalid mood entry data" });
+    }
+  });
+
+  // Wish routes
+  
+  // Get all wishes
+  app.get("/api/wishes", async (req, res) => {
+    try {
+      const wishes = await storage.getWishes();
+      res.json(wishes);
+    } catch (error) {
+      console.error("Error fetching wishes:", error);
+      res.status(500).json({ error: "Failed to fetch wishes" });
+    }
+  });
+
+  // Create a new wish
+  app.post("/api/wishes", async (req, res) => {
+    try {
+      const validatedWish = insertWishSchema.parse(req.body);
+      const wish = await storage.createWish(validatedWish);
+      res.status(201).json(wish);
+    } catch (error) {
+      console.error("Error creating wish:", error);
+      res.status(400).json({ error: "Invalid wish data" });
     }
   });
 
