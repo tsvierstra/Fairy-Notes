@@ -34,12 +34,14 @@ export default function Home() {
   });
 
   const showAffirmation = () => {
-    // Pick a random affirmation
-    const random = affirmations[Math.floor(Math.random() * affirmations.length)];
-    setCurrentAffirmation(random);
-    
-    // Auto hide after 6 seconds for longer viewing
-    setTimeout(() => setCurrentAffirmation(null), 6000);
+    if (currentAffirmation) {
+      // If already showing, hide it
+      setCurrentAffirmation(null);
+    } else {
+      // Pick a random affirmation
+      const random = affirmations[Math.floor(Math.random() * affirmations.length)];
+      setCurrentAffirmation(random);
+    }
   };
 
   return (
