@@ -250,8 +250,8 @@ export default function Calendar() {
                         top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 45}%`,
                         left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 45}%`,
                         backgroundColor: customization?.wingColor || "#67e8f9",
-                        width: wingStyle === "sparkle" ? 5 : 3,
-                        height: wingStyle === "sparkle" ? 5 : 3,
+                        width: wingStyle === "sparkle" ? 8 : 6,
+                        height: wingStyle === "sparkle" ? 8 : 6,
                         borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
                       }}
                       animate={{

@@ -105,8 +105,8 @@ export default function Home() {
                       top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 52}%`,
                       left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 52}%`,
                       backgroundColor: customization?.wingColor || "#67e8f9",
-                      width: wingStyle === "sparkle" ? 6 : 4,
-                      height: wingStyle === "sparkle" ? 6 : 4,
+                      width: wingStyle === "sparkle" ? 8 : 6,
+                      height: wingStyle === "sparkle" ? 8 : 6,
                       borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
                     }}
                     animate={{
