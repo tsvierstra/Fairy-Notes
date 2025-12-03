@@ -274,7 +274,7 @@ export default function Calendar() {
                 {/* Edit button */}
                 <button
                   onClick={() => setIsCustomizerOpen(true)}
-                  className="absolute bottom-2 -right-3 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
+                  className="absolute bottom-1 -right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
                   data-testid="button-customize-fairy-calendar"
                 >
                   <Palette className="w-3 h-3 text-cyan-600" />
