@@ -57,3 +57,19 @@ export const insertCalendarEventSchema = createInsertSchema(calendarEvents).omit
 
 export type InsertCalendarEvent = z.infer<typeof insertCalendarEventSchema>;
 export type CalendarEvent = typeof calendarEvents.$inferSelect;
+
+export const fairyCustomizations = pgTable("fairy_customizations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  page: text("page", { enum: ["affirmations", "tasks", "journal", "calendar", "tips"] }).notNull().unique(),
+  dressColor: text("dress_color").notNull().default("#8b5cf6"),
+  wingColor: text("wing_color").notNull().default("#f0abfc"),
+  wingStyle: text("wing_style", { enum: ["butterfly", "dragonfly", "sparkle"] }).notNull().default("butterfly"),
+  glowColor: text("glow_color").notNull().default("#ffffff"),
+});
+
+export const insertFairyCustomizationSchema = createInsertSchema(fairyCustomizations).omit({
+  id: true,
+});
+
+export type InsertFairyCustomization = z.infer<typeof insertFairyCustomizationSchema>;
+export type FairyCustomization = typeof fairyCustomizations.$inferSelect;
