@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Plus, Trash2, Pencil, Sparkles, Palette } fr
 import fairyImage from "@assets/2F10D1D6-80EC-4C3C-B92C-A6E4E09AF50A_1764729356450.png";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
+import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import type { CalendarEvent, InsertCalendarEvent, FairyCustomization } from "@shared/schema";
@@ -203,6 +204,9 @@ export default function Calendar() {
 
       {/* Phone Frame */}
       <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#d4f4f8] to-[#8be5ef] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b8eff5] ring-1 ring-white/20">
+        
+        {/* Seasonal Particles */}
+        <SeasonalParticles particleCount={10} />
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">

@@ -4,6 +4,7 @@ import { Save, Trash2, Sparkles, Palette } from "lucide-react";
 import fairyImage from "@assets/IMG_9356_1764727971812.png";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
+import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import type { FairyCustomization, MoodEntry } from "@shared/schema";
@@ -167,6 +168,9 @@ export default function Journal() {
 
       {/* Phone Frame */}
       <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fac9e1] to-[#ed9dc2] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7a5c1] ring-1 ring-white/20">
+        
+        {/* Seasonal Particles */}
+        <SeasonalParticles particleCount={10} />
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">

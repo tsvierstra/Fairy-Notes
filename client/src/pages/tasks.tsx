@@ -5,6 +5,7 @@ import fairyImage from "@assets/BE1E0D61-DA00-444A-A13D-0B6E0836C136_17647279718
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
+import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Task, InsertTask, FairyCustomization } from "@shared/schema";
 
@@ -125,6 +126,9 @@ export default function Tasks() {
 
       {/* Phone Frame */}
       <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#d4b9ee] to-[#a288c4] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b99bdb] ring-1 ring-white/20">
+        
+        {/* Seasonal Particles */}
+        <SeasonalParticles particleCount={10} />
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">

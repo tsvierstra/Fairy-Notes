@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import tealFairyImage from "@assets/FEBCA86C-5DFD-4467-99A8-A09260BDFC44_1764727971813.png";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
+import SeasonalParticles from "@/components/SeasonalParticles";
 import type { FairyCustomization } from "@shared/schema";
 
 const affirmations = [
@@ -53,6 +54,9 @@ export default function Home() {
 
       {/* Phone Frame */}
       <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#c1e6e3] to-[#6dc4ba] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99d6d0] ring-1 ring-white/20">
+        
+        {/* Seasonal Particles */}
+        <SeasonalParticles particleCount={10} />
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">

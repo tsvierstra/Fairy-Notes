@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import fairyImage from "@assets/E3A495AB-96AF-4961-BC5F-FCF401D4F23C_1764730896550.png";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
+import SeasonalParticles from "@/components/SeasonalParticles";
 import type { FairyCustomization } from "@shared/schema";
 
 const tips = [
@@ -49,6 +50,9 @@ export default function Tips() {
 
       {/* Phone Frame */}
       <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fff3c4] to-[#fad485] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7d998] ring-1 ring-white/20">
+        
+        {/* Seasonal Particles */}
+        <SeasonalParticles particleCount={10} />
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
