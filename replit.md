@@ -66,6 +66,7 @@ Mobile-first design with 720px minimum height.
 - `calendarEvents` table: Calendar events with title, date, time, and color
 - `tips` table: Self-help tips with category and tip text
 - `fairyCustomizations` table: Per-page fairy customization settings (glowColor, dressColor, wingColor, wingStyle)
+- `moodEntries` table: Daily mood tracking with date (unique), mood (emoji-based enum), and optional note
 
 **Migration Strategy**: Schema defined in `shared/schema.ts` with migrations stored in `/migrations` directory. Uses `drizzle-kit push` for schema synchronization.
 

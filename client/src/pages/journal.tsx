@@ -257,41 +257,6 @@ export default function Journal() {
             </p>
           </motion.div>
 
-          {/* Mood Tracker */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 mb-2"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="text-black text-xs font-bold uppercase tracking-widest">How are you feeling?</h2>
-              {moodEntry?.mood && (
-                <span className="text-lg" data-testid="text-current-mood">
-                  {MOOD_OPTIONS.find(m => m.value === moodEntry.mood)?.emoji}
-                </span>
-              )}
-            </div>
-            <div className="flex justify-between gap-1">
-              {MOOD_OPTIONS.map((mood) => (
-                <button
-                  key={mood.value}
-                  onClick={() => handleMoodSelect(mood.value)}
-                  disabled={moodMutation.isPending}
-                  className={`flex flex-col items-center p-2 rounded-xl transition-all ${
-                    moodEntry?.mood === mood.value
-                      ? "bg-white/40 shadow-md scale-110"
-                      : "hover:bg-white/20 hover:scale-105"
-                  }`}
-                  data-testid={`mood-${mood.value}`}
-                  title={mood.label}
-                >
-                  <span className="text-xl">{mood.emoji}</span>
-                </button>
-              ))}
-            </div>
-          </motion.div>
-
           {/* Journal Card */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -310,21 +275,44 @@ export default function Journal() {
               What do I want to remember from this moment?
             </p>
 
-            {/* Textarea */}
-            <div className="flex-1 relative">
-              {isLoading ? (
-                <div className="w-full h-full bg-white/95 rounded-2xl flex items-center justify-center text-pink-600/50">
-                  Loading...
-                </div>
-              ) : (
-                <textarea
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  placeholder="Type your thoughts here..."
-                  className="w-full h-full min-h-[200px] bg-white/95 rounded-2xl p-4 text-pink-900 placeholder:text-pink-400/60 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300/50 shadow-inner text-sm leading-relaxed"
-                  data-testid="journal-textarea"
-                />
-              )}
+            {/* Textarea with vertical mood slider */}
+            <div className="flex-1 flex gap-3">
+              {/* Vertical Mood Slider */}
+              <div className="flex flex-col gap-1 bg-white/30 rounded-2xl p-2 justify-between">
+                {MOOD_OPTIONS.map((mood) => (
+                  <button
+                    key={mood.value}
+                    onClick={() => handleMoodSelect(mood.value)}
+                    disabled={moodMutation.isPending}
+                    className={`flex items-center justify-center w-9 h-9 rounded-xl transition-all ${
+                      moodEntry?.mood === mood.value
+                        ? "bg-white shadow-md scale-110 ring-2 ring-pink-300"
+                        : "hover:bg-white/50 hover:scale-105"
+                    }`}
+                    data-testid={`mood-${mood.value}`}
+                    title={mood.label}
+                  >
+                    <span className="text-lg">{mood.emoji}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Textarea */}
+              <div className="flex-1 relative">
+                {isLoading ? (
+                  <div className="w-full h-full bg-white/95 rounded-2xl flex items-center justify-center text-pink-600/50">
+                    Loading...
+                  </div>
+                ) : (
+                  <textarea
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
+                    placeholder="Type your thoughts here..."
+                    className="w-full h-full min-h-[200px] bg-white/95 rounded-2xl p-4 text-pink-900 placeholder:text-pink-400/60 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300/50 shadow-inner text-sm leading-relaxed"
+                    data-testid="journal-textarea"
+                  />
+                )}
+              </div>
             </div>
 
             {/* Actions */}
