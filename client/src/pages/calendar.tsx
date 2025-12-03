@@ -256,8 +256,8 @@ export default function Calendar() {
                     key={i}
                     className="absolute"
                     style={{
-                      top: `${50 + Math.sin(i * 0.8) * 37}%`,
-                      left: `${50 + Math.cos(i * 0.8) * 37}%`,
+                      top: `${50 + Math.sin(i * 0.8) * 49}%`,
+                      left: `${50 + Math.cos(i * 0.8) * 49}%`,
                       backgroundColor: customization?.wingColor || "#67e8f9",
                       width: wingStyle === "sparkle" ? 8 : 6,
                       height: wingStyle === "sparkle" ? 8 : 6,

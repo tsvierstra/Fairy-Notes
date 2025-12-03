@@ -213,8 +213,8 @@ export default function Journal() {
                     key={i}
                     className="absolute"
                     style={{
-                      top: `${50 + Math.sin(i * 0.8) * 37}%`,
-                      left: `${50 + Math.cos(i * 0.8) * 37}%`,
+                      top: `${50 + Math.sin(i * 0.8) * 49}%`,
+                      left: `${50 + Math.cos(i * 0.8) * 49}%`,
                       backgroundColor: customization?.wingColor || "#f9a8d4",
                       width: wingStyle === "sparkle" ? 10 : 8,
                       height: wingStyle === "sparkle" ? 10 : 8,

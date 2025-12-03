@@ -101,8 +101,8 @@ export default function Home() {
                     key={i}
                     className={`absolute w-${sparkleSize} h-${sparkleSize} ${sparkleShape}`}
                     style={{
-                      top: `${50 + Math.sin(i * 0.8) * 37}%`,
-                      left: `${50 + Math.cos(i * 0.8) * 37}%`,
+                      top: `${50 + Math.sin(i * 0.8) * 49}%`,
+                      left: `${50 + Math.cos(i * 0.8) * 49}%`,
                       backgroundColor: customization?.wingColor || "#67e8f9",
                       width: wingStyle === "sparkle" ? 10 : 8,
                       height: wingStyle === "sparkle" ? 10 : 8,
