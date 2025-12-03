@@ -18,25 +18,10 @@ const defaultColors: Record<string, { dress: string; wing: string; glow: string 
   tips: { dress: "#eab308", wing: "#fde047", glow: "#fef9c3" },
 };
 
-const wingStyles = [
-  { id: "butterfly", name: "Butterfly", icon: "🦋" },
-  { id: "dragonfly", name: "Dragonfly", icon: "🪽" },
-  { id: "sparkle", name: "Sparkle", icon: "✨" },
-];
-
 const colorPresets = {
-  dress: [
-    "#0fa5b8", "#8b5cf6", "#ec4899", "#06b6d4", "#eab308",
-    "#f97316", "#10b981", "#ef4444", "#3b82f6", "#84cc16",
-  ],
-  wing: [
-    "#67e8f9", "#c4b5fd", "#f9a8d4", "#a7f3d0", "#fde047",
-    "#fed7aa", "#a5f3fc", "#fecaca", "#bfdbfe", "#d9f99d",
-  ],
-  glow: [
-    "#ffffff", "#b2f5ea", "#ede9fe", "#fce7f3", "#cffafe",
-    "#fef9c3", "#ffedd5", "#dcfce7", "#fee2e2", "#dbeafe",
-  ],
+  dress: ["#0fa5b8", "#8b5cf6", "#ec4899", "#10b981"],
+  wing: ["#67e8f9", "#c4b5fd", "#f9a8d4", "#fde047"],
+  glow: ["#ffffff", "#b2f5ea", "#fce7f3", "#cffafe"],
 };
 
 export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomizerProps) {
@@ -46,8 +31,6 @@ export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomiz
   const [dressColor, setDressColor] = useState(defaults.dress);
   const [wingColor, setWingColor] = useState(defaults.wing);
   const [glowColor, setGlowColor] = useState(defaults.glow);
-  const [wingStyle, setWingStyle] = useState<"butterfly" | "dragonfly" | "sparkle">("butterfly");
-  const [activeTab, setActiveTab] = useState<"dress" | "wing" | "glow">("dress");
 
   const { data: customization } = useQuery<FairyCustomization>({
     queryKey: ["fairy-customization", page],
@@ -63,7 +46,6 @@ export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomiz
       setDressColor(customization.dressColor);
       setWingColor(customization.wingColor);
       setGlowColor(customization.glowColor);
-      setWingStyle(customization.wingStyle as "butterfly" | "dragonfly" | "sparkle");
     }
   }, [customization]);
 
@@ -89,7 +71,7 @@ export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomiz
       page,
       dressColor,
       wingColor,
-      wingStyle,
+      wingStyle: "butterfly",
       glowColor,
     });
   };
@@ -109,7 +91,7 @@ export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomiz
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="bg-white rounded-3xl p-5 w-full max-w-[340px] shadow-2xl"
+          className="bg-white rounded-3xl p-5 w-full max-w-[340px] shadow-2xl max-h-[90vh] overflow-y-auto"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between mb-4">
@@ -126,46 +108,59 @@ export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomiz
             </button>
           </div>
 
-          <div className="flex gap-2 mb-4">
-            {(["dress", "wing", "glow"] as const).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`flex-1 py-2 px-3 rounded-xl text-sm font-medium transition-all ${
-                  activeTab === tab
-                    ? "bg-purple-100 text-purple-700"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                }`}
-                data-testid={`tab-${tab}`}
-              >
-                {tab.charAt(0).toUpperCase() + tab.slice(1)}
-              </button>
-            ))}
-          </div>
-
+          {/* Glow Color */}
           <div className="mb-4">
-            <div className="grid grid-cols-5 gap-2">
-              {colorPresets[activeTab].map((color) => (
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-sm font-medium text-gray-700">Glow Color</h3>
+              <div 
+                className="w-6 h-6 rounded-full border-2 border-gray-200 shadow-inner"
+                style={{ backgroundColor: glowColor }}
+              />
+            </div>
+            <div className="grid grid-cols-4 gap-2">
+              {colorPresets.glow.map((color) => (
                 <button
                   key={color}
-                  onClick={() => {
-                    if (activeTab === "dress") setDressColor(color);
-                    else if (activeTab === "wing") setWingColor(color);
-                    else setGlowColor(color);
-                  }}
-                  className={`w-10 h-10 rounded-xl border-2 transition-all ${
-                    (activeTab === "dress" && dressColor === color) ||
-                    (activeTab === "wing" && wingColor === color) ||
-                    (activeTab === "glow" && glowColor === color)
+                  onClick={() => setGlowColor(color)}
+                  className={`w-12 h-12 rounded-xl border-2 transition-all ${
+                    glowColor === color
                       ? "border-purple-500 scale-110 shadow-lg"
-                      : "border-transparent hover:scale-105"
+                      : "border-gray-200 hover:scale-105"
                   }`}
                   style={{ backgroundColor: color }}
-                  data-testid={`color-${activeTab}-${color.replace("#", "")}`}
+                  data-testid={`color-glow-${color.replace("#", "")}`}
                 >
-                  {((activeTab === "dress" && dressColor === color) ||
-                    (activeTab === "wing" && wingColor === color) ||
-                    (activeTab === "glow" && glowColor === color)) && (
+                  {glowColor === color && (
+                    <Check className="w-4 h-4 text-purple-600 mx-auto drop-shadow-md" />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Dress Color */}
+          <div className="mb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-sm font-medium text-gray-700">Dress Color</h3>
+              <div 
+                className="w-6 h-6 rounded-full border-2 border-gray-200"
+                style={{ backgroundColor: dressColor }}
+              />
+            </div>
+            <div className="grid grid-cols-4 gap-2">
+              {colorPresets.dress.map((color) => (
+                <button
+                  key={color}
+                  onClick={() => setDressColor(color)}
+                  className={`w-12 h-12 rounded-xl border-2 transition-all ${
+                    dressColor === color
+                      ? "border-purple-500 scale-110 shadow-lg"
+                      : "border-gray-200 hover:scale-105"
+                  }`}
+                  style={{ backgroundColor: color }}
+                  data-testid={`color-dress-${color.replace("#", "")}`}
+                >
+                  {dressColor === color && (
                     <Check className="w-4 h-4 text-white mx-auto drop-shadow-md" />
                   )}
                 </button>
@@ -173,58 +168,70 @@ export default function FairyCustomizer({ page, isOpen, onClose }: FairyCustomiz
             </div>
           </div>
 
+          {/* Wing Color */}
           <div className="mb-4">
-            <h3 className="text-sm font-medium text-gray-700 mb-2">Wing Style</h3>
-            <div className="flex gap-2">
-              {wingStyles.map((style) => (
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-sm font-medium text-gray-700">Wing Color</h3>
+              <div 
+                className="w-6 h-6 rounded-full border-2 border-gray-200"
+                style={{ backgroundColor: wingColor }}
+              />
+            </div>
+            <div className="grid grid-cols-4 gap-2">
+              {colorPresets.wing.map((color) => (
                 <button
-                  key={style.id}
-                  onClick={() => setWingStyle(style.id as "butterfly" | "dragonfly" | "sparkle")}
-                  className={`flex-1 py-2 px-3 rounded-xl flex flex-col items-center gap-1 transition-all ${
-                    wingStyle === style.id
-                      ? "bg-purple-100 border-2 border-purple-400"
-                      : "bg-gray-100 border-2 border-transparent hover:bg-gray-200"
+                  key={color}
+                  onClick={() => setWingColor(color)}
+                  className={`w-12 h-12 rounded-xl border-2 transition-all ${
+                    wingColor === color
+                      ? "border-purple-500 scale-110 shadow-lg"
+                      : "border-gray-200 hover:scale-105"
                   }`}
-                  data-testid={`wing-style-${style.id}`}
+                  style={{ backgroundColor: color }}
+                  data-testid={`color-wing-${color.replace("#", "")}`}
                 >
-                  <span className="text-lg">{style.icon}</span>
-                  <span className="text-xs font-medium">{style.name}</span>
+                  {wingColor === color && (
+                    <Check className="w-4 h-4 text-white mx-auto drop-shadow-md" />
+                  )}
                 </button>
               ))}
             </div>
           </div>
 
+          {/* Preview Section */}
           <div className="bg-gray-50 rounded-2xl p-4 mb-4">
-            <h3 className="text-sm font-medium text-gray-700 mb-2 text-center">Preview</h3>
-            <div className="relative w-20 h-20 mx-auto">
-              <div
-                className="absolute inset-0 rounded-full blur-xl opacity-50"
+            <h3 className="text-sm font-medium text-gray-700 mb-3 text-center">Preview</h3>
+            <div className="relative w-24 h-24 mx-auto">
+              <motion.div
+                className="absolute inset-0 rounded-full blur-xl"
                 style={{ backgroundColor: glowColor }}
+                animate={{ opacity: [0.4, 0.6, 0.4] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+              <motion.div
+                className="absolute inset-3 rounded-full"
+                style={{ backgroundColor: wingColor, opacity: 0.7 }}
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
               />
               <div
-                className="absolute inset-2 rounded-full"
-                style={{ backgroundColor: wingColor, opacity: 0.6 }}
-              />
-              <div
-                className="absolute inset-4 rounded-full"
+                className="absolute inset-6 rounded-full shadow-lg"
                 style={{ backgroundColor: dressColor }}
               />
-              {wingStyle === "sparkle" && (
-                <>
-                  {[...Array(4)].map((_, i) => (
-                    <motion.div
-                      key={i}
-                      className="absolute w-2 h-2 bg-yellow-300 rounded-full"
-                      style={{
-                        top: `${10 + Math.sin(i * 1.5) * 30}%`,
-                        left: `${10 + Math.cos(i * 1.5) * 30}%`,
-                      }}
-                      animate={{ scale: [0.5, 1, 0.5], opacity: [0.3, 1, 0.3] }}
-                      transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}
-                    />
-                  ))}
-                </>
-              )}
+              {[...Array(6)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 rounded-full"
+                  style={{
+                    backgroundColor: wingColor,
+                    top: `${50 + Math.sin(i * (2 * Math.PI / 6)) * 45}%`,
+                    left: `${50 + Math.cos(i * (2 * Math.PI / 6)) * 45}%`,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                  animate={{ scale: [0.5, 1, 0.5], opacity: [0.3, 1, 0.3] }}
+                  transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}
+                />
+              ))}
             </div>
           </div>
 
