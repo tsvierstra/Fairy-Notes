@@ -82,7 +82,7 @@ export default function Tips() {
               />
               {/* Dress color ring effect */}
               <motion.div
-                className="absolute inset-2 rounded-full opacity-20"
+                className="absolute inset-5 rounded-full opacity-20"
                 style={{ backgroundColor: customization?.dressColor || "#eab308" }}
                 animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.25, 0.15] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
