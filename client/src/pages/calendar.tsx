@@ -216,68 +216,12 @@ export default function Calendar() {
 
         <div className="relative z-10 flex flex-col p-3 h-full">
           
-          {/* Header Section */}
+          {/* Header Text */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-1 mb-1"
+            className="flex justify-center mt-1"
           >
-            <div className="relative w-20 h-20 mb-1">
-              <div 
-                className="absolute inset-0 rounded-full blur-3xl opacity-30"
-                style={{ backgroundColor: customization?.glowColor || "#cffafe" }}
-              />
-              {/* Dress color ring effect */}
-              <motion.div
-                className="absolute inset-2 rounded-full opacity-20"
-                style={{ backgroundColor: customization?.dressColor || "#06b6d4" }}
-                animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.25, 0.15] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-              {/* Animated Sparkles around fairy */}
-              {[...Array(8)].map((_, i) => {
-                const wingStyle = customization?.wingStyle || "butterfly";
-                return (
-                  <motion.div
-                    key={i}
-                    className="absolute"
-                    style={{
-                      top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 45}%`,
-                      left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 45}%`,
-                      backgroundColor: customization?.wingColor || "#67e8f9",
-                      width: wingStyle === "sparkle" ? 5 : 3,
-                      height: wingStyle === "sparkle" ? 5 : 3,
-                      borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
-                    }}
-                    animate={{
-                      opacity: [0.3, 1, 0.3],
-                      scale: wingStyle === "sparkle" ? [0.3, 1.5, 0.3] : [0.5, 1.2, 0.5],
-                      rotate: wingStyle === "dragonfly" ? [0, 180, 360] : 0,
-                      boxShadow: [`0 0 4px ${customization?.wingColor || "#67e8f9"}`, `0 0 12px ${customization?.wingColor || "#67e8f9"}`, `0 0 4px ${customization?.wingColor || "#67e8f9"}`],
-                    }}
-                    transition={{
-                      duration: wingStyle === "sparkle" ? 1.5 : 2,
-                      repeat: Infinity,
-                      delay: i * 0.25,
-                      ease: "easeInOut",
-                    }}
-                  />
-                );
-              })}
-              <img 
-                src={fairyImage} 
-                alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
-              />
-              {/* Edit button */}
-              <button
-                onClick={() => setIsCustomizerOpen(true)}
-                className="absolute -bottom-1 -right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
-                data-testid="button-customize-fairy-calendar"
-              >
-                <Palette className="w-3 h-3 text-cyan-600" />
-              </button>
-            </div>
             <p className="text-black/70 text-[10px] font-medium flex items-center gap-1">
               <Sparkles className="w-2 h-2" />
               Keep track of your magical days
@@ -285,13 +229,79 @@ export default function Calendar() {
             </p>
           </motion.div>
 
-          {/* Calendar Card */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex-1 bg-[#0097a7]/40 backdrop-blur-md border border-white/20 rounded-2xl p-2 flex flex-col gap-2 mb-14 overflow-hidden"
-          >
+          {/* Calendar Card with Fairy sitting on top */}
+          <div className="relative flex-1 mt-8 mb-14">
+            {/* Fairy sitting on the card */}
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute -top-10 left-1/2 -translate-x-1/2 z-20"
+            >
+              <div className="relative w-20 h-20">
+                <div 
+                  className="absolute inset-0 rounded-full blur-3xl opacity-30"
+                  style={{ backgroundColor: customization?.glowColor || "#cffafe" }}
+                />
+                {/* Dress color ring effect */}
+                <motion.div
+                  className="absolute inset-2 rounded-full opacity-20"
+                  style={{ backgroundColor: customization?.dressColor || "#06b6d4" }}
+                  animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.25, 0.15] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                />
+                {/* Animated Sparkles around fairy */}
+                {[...Array(8)].map((_, i) => {
+                  const wingStyle = customization?.wingStyle || "butterfly";
+                  return (
+                    <motion.div
+                      key={i}
+                      className="absolute"
+                      style={{
+                        top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 45}%`,
+                        left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 45}%`,
+                        backgroundColor: customization?.wingColor || "#67e8f9",
+                        width: wingStyle === "sparkle" ? 5 : 3,
+                        height: wingStyle === "sparkle" ? 5 : 3,
+                        borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
+                      }}
+                      animate={{
+                        opacity: [0.3, 1, 0.3],
+                        scale: wingStyle === "sparkle" ? [0.3, 1.5, 0.3] : [0.5, 1.2, 0.5],
+                        rotate: wingStyle === "dragonfly" ? [0, 180, 360] : 0,
+                        boxShadow: [`0 0 4px ${customization?.wingColor || "#67e8f9"}`, `0 0 12px ${customization?.wingColor || "#67e8f9"}`, `0 0 4px ${customization?.wingColor || "#67e8f9"}`],
+                      }}
+                      transition={{
+                        duration: wingStyle === "sparkle" ? 1.5 : 2,
+                        repeat: Infinity,
+                        delay: i * 0.25,
+                        ease: "easeInOut",
+                      }}
+                    />
+                  );
+                })}
+                <img 
+                  src={fairyImage} 
+                  alt="Fairy" 
+                  className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
+                />
+                {/* Edit button */}
+                <button
+                  onClick={() => setIsCustomizerOpen(true)}
+                  className="absolute -bottom-1 -right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
+                  data-testid="button-customize-fairy-calendar"
+                >
+                  <Palette className="w-3 h-3 text-cyan-600" />
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Calendar Card */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="h-full bg-[#0097a7]/40 backdrop-blur-md border border-white/20 rounded-2xl p-2 pt-12 flex flex-col gap-2 overflow-hidden"
+            >
             {/* Month Navigation */}
             <div className="flex items-center justify-between">
               <button
@@ -444,6 +454,7 @@ export default function Calendar() {
               </div>
             </div>
           </motion.div>
+          </div>
         </div>
         
         <BottomMenu />
