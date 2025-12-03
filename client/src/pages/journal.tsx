@@ -200,7 +200,7 @@ export default function Journal() {
               />
               {/* Dress color ring effect */}
               <motion.div
-                className="absolute inset-7 rounded-full opacity-40"
+                className="absolute inset-5 rounded-full opacity-40"
                 style={{ backgroundColor: customization?.dressColor || "#ec4899" }}
                 animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
