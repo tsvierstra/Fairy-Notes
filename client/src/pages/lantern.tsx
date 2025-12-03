@@ -226,6 +226,7 @@ export default function Lantern() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     className="text-center text-amber-800 text-sm mb-3 bg-amber-100/80 py-2 rounded-lg"
+                    data-testid="status-wish-success"
                   >
                     Your wish has been released to the sky!
                   </motion.div>
@@ -249,7 +250,7 @@ export default function Lantern() {
 
             {wishes.length > 0 && (
               <div className="w-full mt-4 pt-3 border-t border-white/20">
-                <p className="text-black/60 text-xs text-center">
+                <p className="text-black/60 text-xs text-center" data-testid="text-wish-count">
                   {wishes.length} wish{wishes.length !== 1 ? "es" : ""} floating in the sky
                 </p>
               </div>

@@ -1,6 +1,6 @@
 # Overview
 
-This is a mobile-first planner application with five main features: daily affirmations, task management, journal entries, calendar events, and self-help tips. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for tasks, pink for journal, cyan for calendar, yellow for tips). Design is optimized for 390px width with compact layout.
+This is a mobile-first planner application with six main features: daily affirmations, task management, journal entries, calendar events, self-help tips, and floating lantern wishes. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for tasks, pink for journal, cyan for calendar, yellow for tips, amber for wishes). Design is optimized for 390px width with compact layout.
 
 # User Preferences
 
@@ -8,7 +8,7 @@ Preferred communication style: Simple, everyday language.
 Black font color across all pages for better contrast.
 Custom fairy images with transparent backgrounds.
 Mobile-first design with 720px minimum height.
-Navigation order: Calendar, Tasks, Journal, Affirm, Tips.
+Navigation order: Calendar, Tasks, Journal, Affirm, Wishes, Tips.
 Lighter gradient colors at the top of each page (20% lighter).
 
 # System Architecture
@@ -17,12 +17,13 @@ Lighter gradient colors at the top of each page (20% lighter).
 
 **Framework**: React with TypeScript running on Vite as the build tool and dev server.
 
-**Routing**: Uses Wouter for client-side routing. Five main routes:
+**Routing**: Uses Wouter for client-side routing. Six main routes:
 - `/` - Home page with affirmations (teal theme)
 - `/tasks` - Task management page (purple theme)
 - `/journal` - Journal entries page (pink theme)
 - `/calendar` - Calendar events page (cyan theme)
 - `/tips` - Self-help tips page (yellow theme)
+- `/lantern` - Floating lantern wishes page (amber theme)
 
 **UI Component Library**: Shadcn UI with Radix UI primitives. Components follow the "new-york" style variant with neutral base colors and extensive use of Tailwind CSS with custom CSS variables for theming.
 
@@ -37,7 +38,7 @@ Lighter gradient colors at the top of each page (20% lighter).
 - Custom fonts: 'Outfit' for sans-serif, 'Caveat' for handwriting effects
 - Framer Motion for animations and transitions
 
-**Design Pattern**: Mobile-first responsive design with a phone frame aesthetic. Bottom navigation menu for switching between all five pages (Calendar, Tasks, Journal, Affirm, Tips).
+**Design Pattern**: Mobile-first responsive design with a phone frame aesthetic. Bottom navigation menu for switching between all six pages (Calendar, Tasks, Journal, Affirm, Wishes, Tips).
 
 ## Backend Architecture
 
@@ -69,6 +70,7 @@ Lighter gradient colors at the top of each page (20% lighter).
 - `tips` table: Self-help tips with category and tip text
 - `fairyCustomizations` table: Per-page fairy customization settings (glowColor, dressColor, wingColor, wingStyle)
 - `moodEntries` table: Daily mood tracking with date (unique), mood (emoji-based enum), and optional note
+- `wishes` table: Floating lantern wishes with text and createdAt timestamp
 
 **Migration Strategy**: Schema defined in `shared/schema.ts` with migrations stored in `/migrations` directory. Uses `drizzle-kit push` for schema synchronization.
 
