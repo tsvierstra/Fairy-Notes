@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Floating Lantern Wish</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #243b64 0%, #060817 70%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f9fbff;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 92vh;
+      border-radius: 24px;
+      background: radial-gradient(circle at top, #27446b 0%, #050716 75%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      padding: 16px 14px 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    .stars span {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 999px;
+      background: #fdf5c7;
+      box-shadow: 0 0 8px #fdf5c7;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-link {
+      color: #f5f7ff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wish-card {
+      background: rgba(7, 18, 40, 0.7);
+      border-radius: 18px;
+      padding: 12px 12px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wish-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .wish-input {
+      margin-top: 4px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(243, 248, 255, 0.98);
+      color: #1a2538;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+      min-height: 70px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.4;
+    }
+
+    .wish-input::placeholder {
+      color: rgba(9, 25, 44, 0.55);
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    .release-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #132322;
+      background: linear-gradient(135deg, #fdf5c8, #f0d870);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .release-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.65);
+      filter: brightness(1.05);
+    }
+
+    .release-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .scene {
+      flex: 1;
+      margin-top: 4px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, #314f7a 0%, #050716 70%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fairy {
+      position: absolute;
+      bottom: 0;
+      left: 6%;
+      width: 42%;
+      max-width: 170px;
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.8));
+      pointer-events: none;
+    }
+
+    .lantern {
+      position: absolute;
+      bottom: 12px;
+      right: 16%;
+      width: 54px;
+      height: 80px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 10%, #fffbe3 0%, #f7d66a 55%, #e0a743 100%);
+      box-shadow: 0 0 18px rgba(250, 222, 140, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .lantern-inner {
+      width: 60%;
+      height: 65%;
+      border-radius: 12px;
+      border: 2px solid rgba(171, 108, 40, 0.8);
+      background: radial-gradient(circle at 50% 0%, #fffef1 0%, #f5d27b 70%);
+    }
+
+    .lantern-string {
+      position: absolute;
+      bottom: -16px;
+      height: 18px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .lantern-fire {
+      position: absolute;
+      bottom: 10px;
+      width: 12px;
+      height: 14px;
+      background: radial-gradient(circle at 50% 0%, #fff7d9 0%, #f28f3b 70%);
+      border-radius: 50% 50% 50% 50%;
+      filter: blur(0.3px);
+      box-shadow: 0 0 10px rgba(255, 201, 120, 0.9);
+    }
+
+    .lantern-floating {
+      animation: floatLantern 6s ease-in forwards;
+    }
+
+    @keyframes floatLantern {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      60% {
+        transform: translateY(-60vh) scale(0.7);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-90vh) scale(0.4);
+        opacity: 0;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fdf5c8;
+      color: #3a3015;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- little stars -->
+    <div class="stars">
+      <span style="top: 10%; left: 18%;"></span>
+      <span style="top: 18%; right: 20%;"></span>
+      <span style="top: 36%; left: 8%;"></span>
+      <span style="top: 52%; right: 16%;"></span>
+      <span style="top: 70%; left: 26%;"></span>
+      <span style="top: 80%; right: 10%;"></span>
+    </div>
+
+    <div class="top-row">
+      <!-- update hrefs to match your other page filenames if needed -->
+      <a href="affirmations.html" class="nav-link">&larr; Affirmations</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+    </div>
+
+    <div class="header">
+      <div class="title">Floating Lantern Wish</div>
+      <div class="subtitle">Type a wish and release it into the night sky ✨</div>
+    </div>
+
+    <div class="content">
+      <div class="wish-card">
+        <div class="wish-label">Your Wish</div>
+        <textarea
+          id="wishInput"
+          class="wish-input"
+          placeholder="What are you hoping for right now?"
+        ></textarea>
+
+        <div class="controls-row">
+          <div class="hint">Your wish will float away but stay in your heart (and your app 💛).</div>
+          <button id="releaseButton" class="release-btn">Release</button>
+        </div>
+      </div>
+
+      <div class="scene" id="scene">
+        <!-- Use your lantern fairy artwork here -->
+        <img src="images/fairy-lantern.png" alt="Fairy with Lantern" class="fairy" />
+
+        <!-- Lantern template -->
+        <div class="lantern" id="lanternTemplate">
+          <div class="lantern-inner"></div>
+          <div class="lantern-string"></div>
+          <div class="lantern-fire"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Your wish has been released ✨</div>
+
+  <script>
+    const STORAGE_KEY = "floatingLanternWishes";
+    const wishInput = document.getElementById("wishInput");
+    const releaseButton = document.getElementById("releaseButton");
+    const scene = document.getElementById("scene");
+    const lanternTemplate = document.getElementById("lanternTemplate");
+    const toast = document.getElementById("toast");
+
+    let wishes = [];
+
+    function loadWishes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            wishes = parsed;
+          }
+        }
+      } catch (e) {
+        console.error("Error loading wishes:", e);
+      }
+    }
+
+    function saveWishes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+      } catch (e) {
+        console.error("Error saving wishes:", e);
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function releaseWish() {
+      const text = wishInput.value.trim();
+      if (!text) {
+        showToast("Write a wish first 💛");
+        return;
+      }
+
+      // Save wish with timestamp
+      const entry = {
+        id: Date.now(),
+        text,
+        createdAt: new Date().toISOString(),
+      };
+      wishes.push(entry);
+      saveWishes();
+
+      // Clear text box
+      wishInput.value = "";
+
+      // Create floating lantern
+      const lantern = lanternTemplate.cloneNode(true);
+      lantern.removeAttribute("id");
+      lantern.style.right = "16%"; // start position
+      lantern.classList.add("lantern-floating");
+
+      // Ensure it's on top of original
+      scene.appendChild(lantern);
+
+      // Remove from DOM after animation completes
+      setTimeout(() => {
+        lantern.remove();
+      }, 6200);
+
+      showToast("Your wish has been released ✨");
+    }
+
+    releaseButton.addEventListener("click", releaseWish);
+
+    wishInput.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === "Return") && !e.shiftKey) {
+        e.preventDefault();
+        releaseWish();
+      }
+    });
+
+    loadWishes();
+  </script>
+</body>
+</html>
