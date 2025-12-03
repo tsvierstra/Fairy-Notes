@@ -169,7 +169,7 @@ export default function Journal() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fde9f0] to-[#f7a5c1] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fef3f6] to-[#f7a5c1] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -178,7 +178,7 @@ export default function Journal() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fac9e1] to-[#ed9dc2] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7a5c1] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fcdcec] to-[#ed9dc2] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7a5c1] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">

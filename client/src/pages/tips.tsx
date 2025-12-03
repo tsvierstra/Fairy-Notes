@@ -40,7 +40,7 @@ export default function Tips() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fffbe8] to-[#f7d998] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fffdf2] to-[#f7d998] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -49,7 +49,7 @@ export default function Tips() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fff3c4] to-[#fad485] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7d998] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fff8db] to-[#fad485] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7d998] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
