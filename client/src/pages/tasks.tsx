@@ -237,7 +237,9 @@ export default function Tasks() {
                 />
                 <button
                   onClick={addTask}
-                  className="bg-gradient-to-br from-purple-200 to-purple-400 text-purple-900 rounded-full p-2.5 shadow-lg hover:scale-105 active:scale-95 transition-all font-bold"
+                  disabled={createTaskMutation.isPending}
+                  className="bg-gradient-to-br from-purple-200 to-purple-400 text-purple-900 rounded-full p-2.5 shadow-lg hover:scale-105 active:scale-95 transition-all font-bold disabled:opacity-50"
+                  data-testid="button-add-task"
                 >
                   <Plus className="w-5 h-5" />
                 </button>

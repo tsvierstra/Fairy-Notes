@@ -38,8 +38,8 @@ export default function Home() {
     const random = affirmations[Math.floor(Math.random() * affirmations.length)];
     setCurrentAffirmation(random);
     
-    // Auto hide after 3 seconds like the original code
-    setTimeout(() => setCurrentAffirmation(null), 3000);
+    // Auto hide after 6 seconds for longer viewing
+    setTimeout(() => setCurrentAffirmation(null), 6000);
   };
 
   return (
@@ -165,7 +165,7 @@ export default function Home() {
                     exit={{ opacity: 0, scale: 0.9 }}
                     className="bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl text-center"
                   >
-                    <p className="text-teal-800 text-xl font-hand font-medium leading-relaxed">
+                    <p className="text-teal-800 text-xl leading-relaxed" style={{ fontFamily: "'Caveat', cursive", fontWeight: 500 }}>
                       "{currentAffirmation}"
                     </p>
                   </motion.div>
