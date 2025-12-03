@@ -39,16 +39,16 @@ export default function Tips() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fff9d6] to-[#f3c37c] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fffbe8] to-[#f7d998] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-yellow-300/40 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-orange-300/40 rounded-full blur-[120px]" />
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-yellow-200/40 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-amber-200/40 rounded-full blur-[120px]" />
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#ffecab] to-[#f8c57d] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f3c37c] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fff3c4] to-[#fad485] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7d998] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -82,7 +82,7 @@ export default function Tips() {
               />
               {/* Dress color ring effect */}
               <motion.div
-                className="absolute inset-7 rounded-full opacity-40"
+                className="absolute inset-10 rounded-full opacity-40"
                 style={{ backgroundColor: customization?.dressColor || "#eab308" }}
                 animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -120,7 +120,7 @@ export default function Tips() {
               <img 
                 src={fairyImage} 
                 alt="Yellow Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
               />
               {/* Edit button */}
               <button
