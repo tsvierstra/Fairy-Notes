@@ -39,14 +39,14 @@ export default function BottomMenu() {
                   className={cn(
                     "w-4 h-4 transition-all duration-300 mb-0.5",
                     isActive 
-                      ? "text-white scale-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]" 
-                      : "text-white/50 group-hover:text-white/80"
+                      ? "text-black scale-110 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]" 
+                      : "text-black/50 group-hover:text-black/80"
                   )} 
                 />
                 
                 <span className={cn(
                   "text-[7px] font-medium tracking-wide transition-colors duration-300",
-                  isActive ? "text-white" : "text-white/50"
+                  isActive ? "text-black" : "text-black/50"
                 )}>
                   {item.label}
                 </span>

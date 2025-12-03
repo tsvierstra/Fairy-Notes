@@ -123,32 +123,18 @@ export default function Calendar() {
     const startDayOfWeek = firstDay.getDay();
     const daysInMonth = lastDay.getDate();
     
-    const prevMonthLastDay = new Date(currentYear, currentMonth, 0).getDate();
+    const days: { date: Date | null; isCurrentMonth: boolean }[] = [];
     
-    const days: { date: Date; isCurrentMonth: boolean }[] = [];
-    
-    // Previous month days
-    for (let i = startDayOfWeek - 1; i >= 0; i--) {
-      days.push({
-        date: new Date(currentYear, currentMonth - 1, prevMonthLastDay - i),
-        isCurrentMonth: false,
-      });
+    // Empty slots for days before the first of the month
+    for (let i = 0; i < startDayOfWeek; i++) {
+      days.push({ date: null, isCurrentMonth: false });
     }
     
-    // Current month days
+    // Current month days only
     for (let i = 1; i <= daysInMonth; i++) {
       days.push({
         date: new Date(currentYear, currentMonth, i),
         isCurrentMonth: true,
-      });
-    }
-    
-    // Next month days
-    const remaining = 42 - days.length;
-    for (let i = 1; i <= remaining; i++) {
-      days.push({
-        date: new Date(currentYear, currentMonth + 1, i),
-        isCurrentMonth: false,
       });
     }
     
@@ -311,17 +297,17 @@ export default function Calendar() {
             <div className="flex items-center justify-between">
               <button
                 onClick={handlePrevMonth}
-                className="bg-white/15 hover:bg-white/25 text-white rounded-full p-1.5 transition-colors"
+                className="bg-white/15 hover:bg-white/25 text-black rounded-full p-1.5 transition-colors"
                 data-testid="button-prev-month"
               >
                 <ChevronLeft className="w-3 h-3" />
               </button>
-              <span className="text-white font-semibold tracking-wide uppercase text-xs">
+              <span className="text-black font-semibold tracking-wide uppercase text-xs">
                 {MONTHS[currentMonth]} {currentYear}
               </span>
               <button
                 onClick={handleNextMonth}
-                className="bg-white/15 hover:bg-white/25 text-white rounded-full p-1.5 transition-colors"
+                className="bg-white/15 hover:bg-white/25 text-black rounded-full p-1.5 transition-colors"
                 data-testid="button-next-month"
               >
                 <ChevronRight className="w-3 h-3" />
@@ -329,16 +315,19 @@ export default function Calendar() {
             </div>
 
             {/* Calendar Grid */}
-            <div className="bg-white/5 rounded-lg p-1">
+            <div className="bg-white/20 rounded-lg p-1">
               <div className="grid grid-cols-7 gap-0.5 mb-0.5">
                 {WEEKDAYS.map(day => (
-                  <div key={day} className="text-center text-[10px] text-white/70 font-semibold py-0.5">
+                  <div key={day} className="text-center text-[10px] text-black font-semibold py-0.5">
                     {day}
                   </div>
                 ))}
               </div>
               <div className="grid grid-cols-7 gap-0.5">
                 {calendarDays.map(({ date, isCurrentMonth }, index) => {
+                  if (!date) {
+                    return <div key={index} className="h-7" />;
+                  }
                   const dateKey = formatDateKey(date.getFullYear(), date.getMonth(), date.getDate());
                   const isSelected = dateKey === selectedDateKey;
                   const hasEvents = eventDates.has(dateKey);
@@ -349,17 +338,16 @@ export default function Calendar() {
                       key={index}
                       onClick={() => setSelectedDate(date)}
                       className={cn(
-                        "h-7 rounded-md relative flex items-center justify-center text-[10px] transition-all",
-                        isCurrentMonth ? "text-cyan-50" : "text-white/30",
-                        isSelected && "bg-white/20 ring-1 ring-white/60",
-                        !isSelected && "hover:bg-white/10",
-                        isToday && !isSelected && "bg-cyan-500/20"
+                        "h-7 rounded-md relative flex items-center justify-center text-[10px] transition-all text-black",
+                        isSelected && "bg-white/40 ring-1 ring-cyan-500",
+                        !isSelected && "hover:bg-white/30",
+                        isToday && !isSelected && "bg-cyan-200/50"
                       )}
                       data-testid={`day-${dateKey}`}
                     >
                       <span className="z-10">{date.getDate()}</span>
                       {hasEvents && (
-                        <div className="absolute bottom-0.5 w-1 h-1 rounded-full bg-yellow-300 shadow-[0_0_4px_rgba(255,234,167,0.9)]" />
+                        <div className="absolute bottom-0.5 w-1 h-1 rounded-full bg-cyan-600 shadow-[0_0_4px_rgba(6,182,212,0.9)]" />
                       )}
                     </button>
                   );
