@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -187,6 +187,53 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error deleting calendar event:", error);
       res.status(500).json({ error: "Failed to delete calendar event" });
+    }
+  });
+
+  // Fairy customization routes
+  
+  // Get all fairy customizations
+  app.get("/api/fairy-customizations", async (req, res) => {
+    try {
+      const customizations = await storage.getAllFairyCustomizations();
+      res.json(customizations);
+    } catch (error) {
+      console.error("Error fetching fairy customizations:", error);
+      res.status(500).json({ error: "Failed to fetch fairy customizations" });
+    }
+  });
+
+  // Get fairy customization for a specific page
+  app.get("/api/fairy-customizations/:page", async (req, res) => {
+    try {
+      const { page } = req.params;
+      const customization = await storage.getFairyCustomization(page);
+      if (!customization) {
+        res.json({
+          page,
+          dressColor: "#8b5cf6",
+          wingColor: "#f0abfc",
+          wingStyle: "butterfly",
+          glowColor: "#ffffff"
+        });
+        return;
+      }
+      res.json(customization);
+    } catch (error) {
+      console.error("Error fetching fairy customization:", error);
+      res.status(500).json({ error: "Failed to fetch fairy customization" });
+    }
+  });
+
+  // Save fairy customization
+  app.post("/api/fairy-customizations", async (req, res) => {
+    try {
+      const validatedCustomization = insertFairyCustomizationSchema.parse(req.body);
+      const customization = await storage.saveFairyCustomization(validatedCustomization);
+      res.status(201).json(customization);
+    } catch (error) {
+      console.error("Error saving fairy customization:", error);
+      res.status(400).json({ error: "Invalid fairy customization data" });
     }
   });
 
