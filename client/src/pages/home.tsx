@@ -68,14 +68,36 @@ export default function Home() {
           >
             <div className="relative w-40 h-40 mb-2">
               <div className="absolute inset-0 bg-teal-300/30 rounded-full blur-3xl" />
+              {/* Animated Sparkles around fairy */}
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 bg-white rounded-full"
+                  style={{
+                    top: `${20 + Math.sin(i * 0.8) * 35}%`,
+                    left: `${20 + Math.cos(i * 0.8) * 35}%`,
+                  }}
+                  animate={{
+                    opacity: [0.3, 1, 0.3],
+                    scale: [0.5, 1.2, 0.5],
+                    boxShadow: ["0 0 4px #fff", "0 0 12px #fff", "0 0 4px #fff"],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    delay: i * 0.25,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
               <img 
                 src={tealFairyImage} 
                 alt="Teal Fairy" 
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
               />
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Affirmations</h1>
-            <p className="text-teal-50/90 text-sm font-medium flex items-center gap-2 mt-1">
+            <h1 className="text-2xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Affirmations</h1>
+            <p className="text-black/70 text-sm font-medium flex items-center gap-2 mt-1">
               <Sparkles className="w-3 h-3" />
               Tap below to receive your message
               <Sparkles className="w-3 h-3" />
@@ -89,7 +111,7 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="w-full bg-[#00897b]/40 backdrop-blur-md border border-white/20 rounded-3xl p-5 flex flex-col items-center justify-center flex-1 mb-20"
           >
-            <h2 className="text-white text-xs font-bold uppercase tracking-widest mb-6">Today's Peace</h2>
+            <h2 className="text-black text-xs font-bold uppercase tracking-widest mb-6">Today's Peace</h2>
 
             {/* Affirmation Display Area */}
             <div className="w-full min-h-[150px] flex items-center justify-center mb-6">
@@ -112,7 +134,7 @@ export default function Home() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="text-white/60 text-center italic"
+                    className="text-black/50 text-center italic"
                   >
                     Your affirmation will appear here
                   </motion.p>

@@ -64,14 +64,36 @@ export default function Tips() {
           >
             <div className="relative w-40 h-40 mb-2">
               <div className="absolute inset-0 bg-yellow-300/30 rounded-full blur-3xl" />
+              {/* Animated Sparkles around fairy */}
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 bg-white rounded-full"
+                  style={{
+                    top: `${20 + Math.sin(i * 0.8) * 35}%`,
+                    left: `${20 + Math.cos(i * 0.8) * 35}%`,
+                  }}
+                  animate={{
+                    opacity: [0.3, 1, 0.3],
+                    scale: [0.5, 1.2, 0.5],
+                    boxShadow: ["0 0 4px #fff", "0 0 12px #fff", "0 0 4px #fff"],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    delay: i * 0.25,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
               <img 
                 src={fairyImage} 
                 alt="Yellow Fairy" 
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
               />
             </div>
-            <h1 className="text-2xl font-bold text-amber-900 tracking-wider uppercase drop-shadow-sm">Self-Help Tips</h1>
-            <p className="text-amber-800/80 text-sm font-medium flex items-center gap-2 mt-1">
+            <h1 className="text-2xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Self-Help Tips</h1>
+            <p className="text-black/70 text-sm font-medium flex items-center gap-2 mt-1">
               <Sun className="w-3 h-3" />
               Little nudges to take care of you
               <Sun className="w-3 h-3" />
@@ -85,7 +107,7 @@ export default function Tips() {
             transition={{ delay: 0.2 }}
             className="w-full bg-[#d97706]/30 backdrop-blur-md border border-white/30 rounded-3xl p-5 flex flex-col items-center justify-center flex-1 mb-20"
           >
-            <h2 className="text-amber-900 text-xs font-bold uppercase tracking-widest mb-6">Today's Tip</h2>
+            <h2 className="text-black text-xs font-bold uppercase tracking-widest mb-6">Today's Tip</h2>
 
             {/* Tip Display Area */}
             <div className="w-full flex-1 flex items-center justify-center mb-6">

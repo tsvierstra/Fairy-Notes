@@ -142,14 +142,36 @@ export default function Tasks() {
           >
             <div className="relative w-40 h-40 mb-2">
               <div className="absolute inset-0 bg-purple-300/30 rounded-full blur-3xl" />
+              {/* Animated Sparkles around fairy */}
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 bg-white rounded-full"
+                  style={{
+                    top: `${20 + Math.sin(i * 0.8) * 35}%`,
+                    left: `${20 + Math.cos(i * 0.8) * 35}%`,
+                  }}
+                  animate={{
+                    opacity: [0.3, 1, 0.3],
+                    scale: [0.5, 1.2, 0.5],
+                    boxShadow: ["0 0 4px #fff", "0 0 12px #fff", "0 0 4px #fff"],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    delay: i * 0.25,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
               <img 
                 src={fairyImage} 
                 alt="Fairy" 
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
               />
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Daily Tasks</h1>
-            <p className="text-purple-100/90 text-sm font-medium flex items-center gap-2 mt-1">
+            <h1 className="text-2xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Tasks</h1>
+            <p className="text-black/70 text-sm font-medium flex items-center gap-2 mt-1">
               <Sparkles className="w-3 h-3" />
               A little fairy help for your to-dos
               <Sparkles className="w-3 h-3" />
@@ -163,7 +185,7 @@ export default function Tasks() {
             transition={{ delay: 0.2 }}
             className="w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-3xl p-5 flex flex-col gap-4 flex-1 mb-20"
           >
-            <h2 className="text-white text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
+            <h2 className="text-black text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
 
             {/* Add Task Input */}
             <div className="flex flex-col gap-3">

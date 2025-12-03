@@ -142,14 +142,36 @@ export default function Journal() {
           >
             <div className="relative w-40 h-40 mb-2">
               <div className="absolute inset-0 bg-pink-300/30 rounded-full blur-3xl" />
+              {/* Animated Sparkles around fairy */}
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 bg-white rounded-full"
+                  style={{
+                    top: `${20 + Math.sin(i * 0.8) * 35}%`,
+                    left: `${20 + Math.cos(i * 0.8) * 35}%`,
+                  }}
+                  animate={{
+                    opacity: [0.3, 1, 0.3],
+                    scale: [0.5, 1.2, 0.5],
+                    boxShadow: ["0 0 4px #fff", "0 0 12px #fff", "0 0 4px #fff"],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    delay: i * 0.25,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
               <img 
                 src={fairyImage} 
                 alt="Fairy" 
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
               />
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Daily Journal</h1>
-            <p className="text-pink-50/90 text-sm font-medium flex items-center gap-2 mt-1">
+            <h1 className="text-2xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Journal</h1>
+            <p className="text-black/70 text-sm font-medium flex items-center gap-2 mt-1">
               <Sparkles className="w-3 h-3" />
               A cozy place for your thoughts
               <Sparkles className="w-3 h-3" />
@@ -165,12 +187,12 @@ export default function Journal() {
           >
             {/* Header */}
             <div className="flex justify-between items-baseline">
-              <h2 className="text-white text-xs font-bold uppercase tracking-widest">Today</h2>
-              <span className="text-pink-100 text-xs">{formatDate(new Date())}</span>
+              <h2 className="text-black text-xs font-bold uppercase tracking-widest">Today</h2>
+              <span className="text-black/70 text-xs">{formatDate(new Date())}</span>
             </div>
 
             {/* Prompt */}
-            <p className="text-pink-50/90 text-sm italic">
+            <p className="text-black/70 text-sm italic">
               How am I feeling today? What do I want to remember from this moment?
             </p>
 
