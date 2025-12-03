@@ -4,43 +4,92 @@ import { Plus, Trash2, Check, Sparkles } from "lucide-react";
 import fairyImage from "@assets/generated_images/cute_purple_fairy_on_black_background.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import type { Task, InsertTask } from "@shared/schema";
 
 type Priority = "low" | "medium" | "high";
 
-interface Task {
-  id: string;
-  text: string;
-  priority: Priority;
-  done: boolean;
-}
-
 export default function Tasks() {
-  const [tasks, setTasks] = useState<Task[]>([
-    { id: "1", text: "Morning meditation", priority: "high", done: true },
-    { id: "2", text: "Drink water", priority: "medium", done: false },
-    { id: "3", text: "Read 10 pages", priority: "low", done: false },
-  ]);
+  const queryClient = useQueryClient();
   const [newTask, setNewTask] = useState("");
   const [priority, setPriority] = useState<Priority>("medium");
 
+  // Fetch tasks
+  const { data: tasks = [], isLoading } = useQuery<Task[]>({
+    queryKey: ["tasks"],
+    queryFn: async () => {
+      const res = await fetch("/api/tasks");
+      if (!res.ok) throw new Error("Failed to fetch tasks");
+      return res.json();
+    },
+  });
+
+  // Create task mutation
+  const createTaskMutation = useMutation({
+    mutationFn: async (task: InsertTask) => {
+      const res = await fetch("/api/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(task),
+      });
+      if (!res.ok) throw new Error("Failed to create task");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+    },
+  });
+
+  // Update task mutation
+  const updateTaskMutation = useMutation({
+    mutationFn: async ({ id, updates }: { id: string; updates: Partial<InsertTask> }) => {
+      const res = await fetch(`/api/tasks/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updates),
+      });
+      if (!res.ok) throw new Error("Failed to update task");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+    },
+  });
+
+  // Delete task mutation
+  const deleteTaskMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(`/api/tasks/${id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error("Failed to delete task");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+    },
+  });
+
   const addTask = () => {
     if (!newTask.trim()) return;
-    const task: Task = {
-      id: Date.now().toString(),
+    createTaskMutation.mutate({
       text: newTask,
       priority,
       done: false,
-    };
-    setTasks([...tasks, task]);
+    });
     setNewTask("");
   };
 
   const toggleTask = (id: string) => {
-    setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+    const task = tasks.find((t) => t.id === id);
+    if (!task) return;
+    updateTaskMutation.mutate({
+      id,
+      updates: { done: !task.done },
+    });
   };
 
   const deleteTask = (id: string) => {
-    setTasks(tasks.filter((t) => t.id !== id));
+    deleteTaskMutation.mutate(id);
   };
 
   const getPriorityColor = (p: Priority) => {
@@ -160,7 +209,15 @@ export default function Tasks() {
             {/* Task List */}
             <div className="flex-1 overflow-y-auto pr-1 mt-2 space-y-2 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
               <AnimatePresence mode="popLayout">
-                {tasks.length === 0 ? (
+                {isLoading ? (
+                  <motion.div 
+                    initial={{ opacity: 0 }} 
+                    animate={{ opacity: 1 }}
+                    className="text-center text-white/30 text-sm py-8"
+                  >
+                    Loading your tasks...
+                  </motion.div>
+                ) : tasks.length === 0 ? (
                   <motion.div 
                     initial={{ opacity: 0 }} 
                     animate={{ opacity: 1 }}
