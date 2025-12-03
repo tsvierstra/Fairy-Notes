@@ -29,6 +29,13 @@ function formatDateLabel(date: Date) {
   });
 }
 
+function formatTime12Hour(time: string) {
+  const [hours, minutes] = time.split(':').map(Number);
+  const period = hours >= 12 ? 'PM' : 'AM';
+  const hour12 = hours % 12 || 12;
+  return `${hour12}:${String(minutes).padStart(2, '0')} ${period}`;
+}
+
 export default function Calendar() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -416,7 +423,7 @@ export default function Calendar() {
                           <div className="flex-1 flex flex-col">
                             <span className="text-white font-medium text-xs">{event.title}</span>
                             {event.time && (
-                              <span className="text-white/70 text-xs">{event.time}</span>
+                              <span className="text-white/70 text-xs">{formatTime12Hour(event.time)}</span>
                             )}
                           </div>
                           <button
