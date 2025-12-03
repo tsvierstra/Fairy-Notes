@@ -8,6 +8,8 @@ Preferred communication style: Simple, everyday language.
 Black font color across all pages for better contrast.
 Custom fairy images with transparent backgrounds.
 Mobile-first design with 720px minimum height.
+Navigation order: Calendar, Tasks, Journal, Affirm, Tips.
+Lighter gradient colors at the top of each page (20% lighter).
 
 # System Architecture
 
@@ -35,7 +37,7 @@ Mobile-first design with 720px minimum height.
 - Custom fonts: 'Outfit' for sans-serif, 'Caveat' for handwriting effects
 - Framer Motion for animations and transitions
 
-**Design Pattern**: Mobile-first responsive design with a phone frame aesthetic. Bottom navigation menu for switching between Affirmations and Tasks pages.
+**Design Pattern**: Mobile-first responsive design with a phone frame aesthetic. Bottom navigation menu for switching between all five pages (Calendar, Tasks, Journal, Affirm, Tips).
 
 ## Backend Architecture
 
@@ -72,14 +74,12 @@ Mobile-first design with 720px minimum height.
 
 ## Fairy Customization Feature
 
-Each page features a fairy character with customizable visual effects. Users can tap the palette icon to open the customizer:
+Each page features a fairy character with customizable visual effects. Users can tap the palette icon to open the customizer with 4 color choices per category:
 - **Glow Color**: Controls the blur background effect behind the fairy
-- **Dress Color**: Applied as an animated ring effect around the fairy
-- **Wing Color**: Controls the sparkle effect colors around the fairy
-- **Wing Style**: Changes sparkle animation behavior:
-  - Butterfly: Round sparkles with normal pulsing
-  - Dragonfly: Square sparkles that rotate
-  - Sparkle: Larger sparkles with dramatic pulsing
+- **Aura Color**: Applied as an animated ring effect around the fairy (formerly "Dress Color")
+- **Halo Color**: Controls the sparkle effect colors around the fairy (formerly "Wing Color")
+
+Star animation dots are uniform size (6px) across all pages. The preview shows all three color effects together with animations.
 
 ## External Dependencies
 
