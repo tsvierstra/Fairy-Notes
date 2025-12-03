@@ -186,16 +186,16 @@ export default function Calendar() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e9f9fb] to-[#99e5ee] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#f0fbfc] to-[#b8eff5] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-cyan-300/40 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-teal-300/40 rounded-full blur-[120px]" />
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-cyan-200/40 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-teal-200/40 rounded-full blur-[120px]" />
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#c1eff4] to-[#6dd9e7] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99e5ee] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#d4f4f8] to-[#8be5ef] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b8eff5] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -231,7 +231,7 @@ export default function Calendar() {
                 />
                 {/* Dress color ring effect */}
                 <motion.div
-                  className="absolute inset-7 rounded-full opacity-40"
+                  className="absolute inset-9 rounded-full opacity-40"
                   style={{ backgroundColor: customization?.dressColor || "#06b6d4" }}
                   animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -274,7 +274,7 @@ export default function Calendar() {
                 {/* Edit button */}
                 <button
                   onClick={() => setIsCustomizerOpen(true)}
-                  className="absolute -bottom-1 -right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
+                  className="absolute -top-1 -right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
                   data-testid="button-customize-fairy-calendar"
                 >
                   <Palette className="w-3 h-3 text-cyan-600" />
@@ -287,7 +287,7 @@ export default function Calendar() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="h-full bg-[#0097a7]/40 backdrop-blur-md border border-white/20 rounded-2xl p-2 pt-12 flex flex-col gap-2 overflow-hidden"
+              className="h-full bg-[#22b8c9]/30 backdrop-blur-md border border-white/20 rounded-2xl p-2 pt-12 flex flex-col gap-2 overflow-hidden"
             >
             {/* Month Navigation */}
             <div className="flex items-center justify-between">
