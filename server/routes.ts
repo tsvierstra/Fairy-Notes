@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -66,6 +66,54 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error deleting task:", error);
       res.status(500).json({ error: "Failed to delete task" });
+    }
+  });
+
+  // Journal routes
+  
+  // Get journal entry by date
+  app.get("/api/journal/:date", async (req, res) => {
+    try {
+      const { date } = req.params;
+      const entry = await storage.getJournalEntry(date);
+      if (!entry) {
+        res.json({ date, content: "" });
+        return;
+      }
+      res.json(entry);
+    } catch (error) {
+      console.error("Error fetching journal entry:", error);
+      res.status(500).json({ error: "Failed to fetch journal entry" });
+    }
+  });
+
+  // Save journal entry
+  app.post("/api/journal", async (req, res) => {
+    try {
+      const validatedEntry = insertJournalEntrySchema.parse(req.body);
+      const entry = await storage.saveJournalEntry(validatedEntry);
+      res.status(201).json(entry);
+    } catch (error) {
+      console.error("Error saving journal entry:", error);
+      res.status(400).json({ error: "Invalid journal entry data" });
+    }
+  });
+
+  // Delete journal entry
+  app.delete("/api/journal/:date", async (req, res) => {
+    try {
+      const { date } = req.params;
+      const success = await storage.deleteJournalEntry(date);
+      
+      if (!success) {
+        res.status(404).json({ error: "Journal entry not found" });
+        return;
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting journal entry:", error);
+      res.status(500).json({ error: "Failed to delete journal entry" });
     }
   });
 

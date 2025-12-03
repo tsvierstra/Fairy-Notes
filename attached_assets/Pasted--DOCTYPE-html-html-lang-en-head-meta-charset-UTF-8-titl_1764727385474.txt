@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fairy Journal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #ffe6f5 0%, #6b2847 70%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .journal-shell {
+      width: 100%;
+      max-width: 420px;
+      min-height: 90vh;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #f59ac6, #b2457b);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      padding: 18px 16px 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #ffeefc;
+      box-shadow: 0 0 8px #ffeefc;
+    }
+
+    .top-row-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-link {
+      color: #ffe9ff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .journal-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .journal-header img {
+      width: 42%;
+      max-width: 180px;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .journal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .journal-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .journal-card {
+      margin-top: 6px;
+      background: rgba(60, 10, 40, 0.55);
+      border-radius: 18px;
+      padding: 12px 12px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .journal-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .journal-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .journal-date {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .journal-prompt {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .journal-textarea {
+      width: 100%;
+      flex: 1;
+      border-radius: 14px;
+      border: none;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      resize: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.96);
+      color: #4a1635;
+      line-height: 1.5;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .journal-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffe0f1, #ffb9d7);
+      color: #4a1635;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffeaf5;
+      border: 1px solid rgba(255, 234, 245, 0.8);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+      opacity: 0.98;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff7fc;
+      color: #5d1c3b;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="journal-shell">
+    <!-- Soft sparkles -->
+    <div class="sparkles">
+      <span style="top: 10%; left: 12%;"></span>
+      <span style="top: 20%; right: 18%;"></span>
+      <span style="top: 52%; left: 6%;"></span>
+      <span style="top: 76%; right: 10%;"></span>
+    </div>
+
+    <!-- Top nav -->
+    <div class="top-row-nav">
+      <!-- Change hrefs if your filenames are different -->
+      <a href="affirmations.html" class="nav-link">&larr; Affirmations</a>
+      <a href="tasks.html" class="nav-link">Tasks &rarr;</a>
+    </div>
+
+    <!-- Header -->
+    <div class="journal-header">
+      <!-- Optional fairy image: replace with your actual file path or remove img if you don’t want it -->
+      <img src="images/fairy-pink.png" alt="Pink Fairy" />
+      <div class="journal-title">Daily Journal</div>
+      <div class="journal-subtitle">A cozy place for your thoughts 🌸</div>
+    </div>
+
+    <!-- Journal Card -->
+    <div class="journal-card">
+      <div class="journal-card-header">
+        <div class="journal-card-title">Today</div>
+        <div class="journal-date" id="journalDate"></div>
+      </div>
+
+      <div class="journal-prompt">
+        How am I feeling today? What do I want to remember from this moment?
+      </div>
+
+      <textarea
+        id="journalText"
+        class="journal-textarea"
+        placeholder="Type your thoughts here..."
+      ></textarea>
+
+      <div class="journal-actions">
+        <button class="btn btn-primary" id="saveButton">Save</button>
+        <button class="btn btn-outline" id="clearButton">Clear Page</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved ✨</div>
+
+  <script>
+    const STORAGE_PREFIX = "fairyJournal:";
+    const textArea = document.getElementById("journalText");
+    const dateLabel = document.getElementById("journalDate");
+    const saveButton = document.getElementById("saveButton");
+    const clearButton = document.getElementById("clearButton");
+    const toast = document.getElementById("toast");
+
+    // Format today’s date
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    const key = STORAGE_PREFIX + `${yyyy}-${mm}-${dd}`;
+
+    const dateOptions = { weekday: "long", month: "long", day: "numeric" };
+    dateLabel.textContent = today.toLocaleDateString(undefined, dateOptions);
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function loadJournal() {
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved) {
+          textArea.value = saved;
+        }
+      } catch (e) {
+        console.error("Error loading journal:", e);
+      }
+    }
+
+    function saveJournal() {
+      try {
+        const content = textArea.value || "";
+        localStorage.setItem(key, content);
+        showToast("Saved ✨");
+      } catch (e) {
+        console.error("Error saving journal:", e);
+        showToast("Could not save");
+      }
+    }
+
+    function clearJournal() {
+      if (!confirm("Clear today’s journal entry?")) return;
+      textArea.value = "";
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {
+        console.error("Error clearing journal:", e);
+      }
+      showToast("Cleared");
+    }
+
+    saveButton.addEventListener("click", saveJournal);
+    clearButton.addEventListener("click", clearJournal);
+
+    // Optional: auto-save on typing (lightweight)
+    let typingTimer;
+    textArea.addEventListener("input", () => {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(key, textArea.value || "");
+        } catch (e) {
+          console.error("Error auto-saving:", e);
+        }
+      }, 800);
+    });
+
+    // Initial load
+    loadJournal();
+  </script>
+</body>
+</html>

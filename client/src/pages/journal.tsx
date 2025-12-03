@@ -1,0 +1,225 @@
+import { useState, useEffect, useCallback } from "react";
+import { motion } from "framer-motion";
+import { Save, Trash2, Sparkles } from "lucide-react";
+import fairyImage from "@assets/generated_images/cute_pink_fairy_on_black_background.png";
+import BottomMenu from "@/components/BottomMenu";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+
+function getTodayDate() {
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const dd = String(today.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+export default function Journal() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+  const todayDate = getTodayDate();
+  const [content, setContent] = useState("");
+
+  // Fetch today's journal entry
+  const { data: entry, isLoading } = useQuery({
+    queryKey: ["journal", todayDate],
+    queryFn: async () => {
+      const res = await fetch(`/api/journal/${todayDate}`);
+      if (!res.ok) throw new Error("Failed to fetch journal entry");
+      return res.json();
+    },
+  });
+
+  // Update local content when entry loads
+  useEffect(() => {
+    if (entry?.content) {
+      setContent(entry.content);
+    }
+  }, [entry]);
+
+  // Save mutation
+  const saveMutation = useMutation({
+    mutationFn: async (content: string) => {
+      const res = await fetch("/api/journal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date: todayDate, content }),
+      });
+      if (!res.ok) throw new Error("Failed to save journal entry");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["journal", todayDate] });
+      toast({ title: "Saved", description: "Your journal entry has been saved." });
+    },
+  });
+
+  // Delete mutation
+  const deleteMutation = useMutation({
+    mutationFn: async () => {
+      const res = await fetch(`/api/journal/${todayDate}`, {
+        method: "DELETE",
+      });
+      if (!res.ok && res.status !== 404) throw new Error("Failed to delete journal entry");
+    },
+    onSuccess: () => {
+      setContent("");
+      queryClient.invalidateQueries({ queryKey: ["journal", todayDate] });
+      toast({ title: "Cleared", description: "Your journal entry has been cleared." });
+    },
+  });
+
+  // Auto-save with debounce
+  const autoSave = useCallback(() => {
+    if (content.trim()) {
+      saveMutation.mutate(content);
+    }
+  }, [content, saveMutation]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (content !== entry?.content && content.trim()) {
+        saveMutation.mutate(content);
+      }
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [content]);
+
+  const handleSave = () => {
+    saveMutation.mutate(content);
+  };
+
+  const handleClear = () => {
+    if (confirm("Clear today's journal entry?")) {
+      deleteMutation.mutate();
+    }
+  };
+
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#6b2847] to-[#3a1528] p-4 font-sans relative overflow-hidden">
+      
+      {/* Background Ambient Light */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-pink-500/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-rose-400/20 rounded-full blur-[120px]" />
+      </div>
+
+      {/* Phone Frame */}
+      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#f59ac6] to-[#b2457b] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#6b2847] ring-1 ring-white/10">
+        
+        {/* Decorative Sparkles */}
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0.2, scale: 0.5 }}
+              animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.5, 1, 0.5] }}
+              transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_8px_white]"
+              style={{
+                top: `${Math.random() * 80 + 10}%`,
+                left: `${Math.random() * 80 + 10}%`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="relative z-10 flex flex-col p-6 h-full min-h-[784px]">
+          
+          {/* Header Section */}
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center mt-4 mb-6"
+          >
+            <div className="relative w-48 h-48 mb-2">
+              <div className="absolute inset-0 bg-pink-400/20 rounded-full blur-3xl" />
+              <img 
+                src={fairyImage} 
+                alt="Fairy" 
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)] mix-blend-screen"
+              />
+            </div>
+            <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Daily Journal</h1>
+            <p className="text-pink-100/80 text-sm font-medium flex items-center gap-2 mt-1">
+              <Sparkles className="w-3 h-3" />
+              A cozy place for your thoughts
+              <Sparkles className="w-3 h-3" />
+            </p>
+          </motion.div>
+
+          {/* Journal Card */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="flex-1 bg-[#3c0a28]/60 backdrop-blur-md border border-white/10 rounded-3xl p-5 flex flex-col gap-4 mb-8"
+          >
+            {/* Header */}
+            <div className="flex justify-between items-baseline">
+              <h2 className="text-white/90 text-xs font-bold uppercase tracking-widest">Today</h2>
+              <span className="text-pink-200/70 text-xs">{formatDate(new Date())}</span>
+            </div>
+
+            {/* Prompt */}
+            <p className="text-pink-100/80 text-sm italic">
+              How am I feeling today? What do I want to remember from this moment?
+            </p>
+
+            {/* Textarea */}
+            <div className="flex-1 relative">
+              {isLoading ? (
+                <div className="w-full h-full bg-white/90 rounded-2xl flex items-center justify-center text-pink-800/50">
+                  Loading...
+                </div>
+              ) : (
+                <textarea
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
+                  placeholder="Type your thoughts here..."
+                  className="w-full h-full min-h-[200px] bg-white/95 rounded-2xl p-4 text-[#4a1635] placeholder:text-pink-300/60 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300/50 shadow-inner text-sm leading-relaxed"
+                  data-testid="journal-textarea"
+                />
+              )}
+            </div>
+
+            {/* Actions */}
+            <div className="flex gap-3 mt-2">
+              <button
+                onClick={handleSave}
+                disabled={saveMutation.isPending}
+                className="flex-1 bg-gradient-to-br from-pink-200 to-pink-300 text-[#4a1635] rounded-full py-3 px-4 font-bold uppercase text-xs tracking-wide shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                data-testid="button-save-journal"
+              >
+                <Save className="w-4 h-4" />
+                {saveMutation.isPending ? "Saving..." : "Save"}
+              </button>
+              <button
+                onClick={handleClear}
+                disabled={deleteMutation.isPending}
+                className="bg-transparent border border-pink-200/50 text-pink-100 rounded-full py-3 px-4 font-bold uppercase text-xs tracking-wide hover:bg-white/10 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                data-testid="button-clear-journal"
+              >
+                <Trash2 className="w-4 h-4" />
+                Clear
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Spacer for menu */}
+          <div className="w-full h-20" />
+        </div>
+        
+        <BottomMenu />
+      </div>
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Sparkles, ListTodo } from "lucide-react";
+import { Sparkles, ListTodo, BookHeart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
@@ -7,8 +7,9 @@ export default function BottomMenu() {
   const [location] = useLocation();
 
   const navItems = [
-    { href: "/", icon: Sparkles, label: "Affirmations" },
+    { href: "/", icon: Sparkles, label: "Affirm" },
     { href: "/tasks", icon: ListTodo, label: "Tasks" },
+    { href: "/journal", icon: BookHeart, label: "Journal" },
   ];
 
   return (
@@ -20,7 +21,10 @@ export default function BottomMenu() {
           
           return (
             <Link key={item.href} href={item.href}>
-              <div className="relative flex flex-col items-center justify-center w-16 h-12 cursor-pointer group">
+              <div 
+                className="relative flex flex-col items-center justify-center w-16 h-12 cursor-pointer group"
+                data-testid={`nav-${item.label.toLowerCase()}`}
+              >
                 {isActive && (
                   <motion.div
                     layoutId="activeTab"

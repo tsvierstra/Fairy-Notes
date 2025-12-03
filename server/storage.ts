@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -14,10 +14,15 @@ export interface IStorage {
   createTask(task: InsertTask): Promise<Task>;
   updateTask(id: string, updates: Partial<InsertTask>): Promise<Task | undefined>;
   deleteTask(id: string): Promise<boolean>;
+  
+  // Journal operations
+  getJournalEntry(date: string): Promise<JournalEntry | undefined>;
+  saveJournalEntry(entry: InsertJournalEntry): Promise<JournalEntry>;
+  deleteJournalEntry(date: string): Promise<boolean>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks } from "@shared/schema";
+import { users, tasks, journalEntries } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -65,6 +70,31 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(tasks)
       .where(eq(tasks.id, id))
+      .returning();
+    return result.length > 0;
+  }
+
+  async getJournalEntry(date: string): Promise<JournalEntry | undefined> {
+    const [entry] = await db.select().from(journalEntries).where(eq(journalEntries.date, date));
+    return entry || undefined;
+  }
+
+  async saveJournalEntry(entry: InsertJournalEntry): Promise<JournalEntry> {
+    const [result] = await db
+      .insert(journalEntries)
+      .values(entry)
+      .onConflictDoUpdate({
+        target: journalEntries.date,
+        set: { content: entry.content },
+      })
+      .returning();
+    return result;
+  }
+
+  async deleteJournalEntry(date: string): Promise<boolean> {
+    const result = await db
+      .delete(journalEntries)
+      .where(eq(journalEntries.date, date))
       .returning();
     return result.length > 0;
   }
