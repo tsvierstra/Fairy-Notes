@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, boolean, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -79,6 +79,7 @@ export const moodEntries = pgTable("mood_entries", {
   date: text("date").notNull().unique(),
   mood: text("mood", { enum: ["happy", "sad", "neutral", "stressed", "excited", "calm", "tired"] }).notNull(),
   note: text("note"),
+  sleepQuality: integer("sleep_quality"),
 });
 
 export const insertMoodEntrySchema = createInsertSchema(moodEntries).omit({

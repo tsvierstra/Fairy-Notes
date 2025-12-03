@@ -187,7 +187,7 @@ export class DatabaseStorage implements IStorage {
       .values(entry)
       .onConflictDoUpdate({
         target: moodEntries.date,
-        set: { mood: entry.mood, note: entry.note },
+        set: { mood: entry.mood, note: entry.note, sleepQuality: entry.sleepQuality },
       })
       .returning();
     return result;
