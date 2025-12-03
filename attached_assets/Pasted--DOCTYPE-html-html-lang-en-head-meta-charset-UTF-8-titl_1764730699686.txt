@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Self-Help Tips</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #fff7cc 0%, #f0b45b 60%, #a8622b 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #5a3210;
+    }
+
+    .tips-shell {
+      width: 100%;
+      max-width: 420px;
+      min-height: 90vh;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffe89a, #f6b65d);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      padding: 18px 16px 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #fff7d9;
+      box-shadow: 0 0 8px #fff7d9;
+    }
+
+    .top-row-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-link {
+      color: #5a3210;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .tips-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tips-header img {
+      width: 42%;
+      max-width: 180px;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .tips-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
+    }
+
+    .tips-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .tips-card {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tips-card h2 {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #96501d;
+      margin-bottom: 6px;
+    }
+
+    .tip-text {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #5a3210;
+      font-weight: 500;
+    }
+
+    .tap-button {
+      margin-top: 14px;
+      align-self: center;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #fff2c3, #ffd27a);
+      color: #5a3210;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tap-button:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .tap-button:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .bottom-space {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="tips-shell">
+    <!-- sparkles -->
+    <div class="sparkles">
+      <span style="top: 12%; left: 14%;"></span>
+      <span style="top: 22%; right: 16%;"></span>
+      <span style="top: 58%; left: 8%;"></span>
+      <span style="top: 78%; right: 12%;"></span>
+    </div>
+
+    <!-- nav row -->
+    <div class="top-row-nav">
+      <a href="affirmations.html" class="nav-link">&larr; Affirmations</a>
+      <a href="tasks.html" class="nav-link">Tasks</a>
+      <a href="calendar.html" class="nav-link">Calendar</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+    </div>
+
+    <!-- header (you can swap in any fairy image here) -->
+    <div class="tips-header">
+      <!-- change this path to whatever you name your image, or remove if you don’t want an image -->
+      <img src="images/fairy-gold.png" alt="Yellow Fairy" />
+      <div class="tips-title">Self-Help Tips</div>
+      <div class="tips-subtitle">Little nudges to take care of you 🌞</div>
+    </div>
+
+    <!-- tip card -->
+    <div class="tips-card">
+      <h2>Today’s Tip</h2>
+      <div class="tip-text" id="tipText">
+        Take three slow, deep breaths and unclench your jaw. You don’t have to hold everything at once.
+      </div>
+    </div>
+
+    <button class="tap-button" id="tipButton">Tap for a New Tip</button>
+
+    <div class="bottom-space"></div>
+  </div>
+
+  <script>
+    const tips = [
+      "Take three slow, deep breaths and unclench your jaw. You don’t have to hold everything at once.",
+      "Break today into tiny steps. Finish one small thing and let yourself feel proud of it.",
+      "Drink a glass of water and stretch your shoulders. Your body is part of your healing too.",
+      "Talk to yourself like you would talk to a friend you adore. Be gentle with your tone.",
+      "Schedule five minutes to do nothing—no phone, no tasks. Just breathe and notice how you feel.",
+      "Write down one thing that’s worrying you and one thing that’s going well. Both are allowed to exist.",
+      "If you feel overwhelmed, pick one thing to do and one thing to drop. You’re allowed to choose ease.",
+      "Move your body in a way that feels kind: a walk, a wiggle, or just rolling your shoulders.",
+      "Ask yourself: What do I need right now—comfort, connection, or calm? Then give yourself a tiny version of it.",
+      "Celebrate something small you’ve already done today. Getting out of bed counts."
+    ];
+
+    const tipText = document.getElementById("tipText");
+    const tipButton = document.getElementById("tipButton");
+
+    tipButton.addEventListener("click", () => {
+      const newTip = tips[Math.floor(Math.random() * tips.length)];
+      tipText.textContent = newTip;
+    });
+  </script>
+</body>
+</html>

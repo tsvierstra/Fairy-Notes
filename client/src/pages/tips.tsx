@@ -1,0 +1,125 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sparkles, Sun } from "lucide-react";
+import fairyImage from "@assets/E3A495AB-96AF-4961-BC5F-FCF401D4F23C_1764730896550.png";
+import BottomMenu from "@/components/BottomMenu";
+
+const tips = [
+  "Take three slow, deep breaths and unclench your jaw. You don't have to hold everything at once.",
+  "Break today into tiny steps. Finish one small thing and let yourself feel proud of it.",
+  "Drink a glass of water and stretch your shoulders. Your body is part of your healing too.",
+  "Talk to yourself like you would talk to a friend you adore. Be gentle with your tone.",
+  "Schedule five minutes to do nothing—no phone, no tasks. Just breathe and notice how you feel.",
+  "Write down one thing that's worrying you and one thing that's going well. Both are allowed to exist.",
+  "If you feel overwhelmed, pick one thing to do and one thing to drop. You're allowed to choose ease.",
+  "Move your body in a way that feels kind: a walk, a wiggle, or just rolling your shoulders.",
+  "Ask yourself: What do I need right now—comfort, connection, or calm? Then give yourself a tiny version of it.",
+  "Celebrate something small you've already done today. Getting out of bed counts."
+];
+
+export default function Tips() {
+  const [currentTip, setCurrentTip] = useState(tips[0]);
+
+  const showNewTip = () => {
+    const newTip = tips[Math.floor(Math.random() * tips.length)];
+    setCurrentTip(newTip);
+  };
+
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fff7cc] to-[#f0b45b] p-4 font-sans relative overflow-hidden">
+      
+      {/* Background Ambient Light */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-yellow-300/40 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-orange-300/40 rounded-full blur-[120px]" />
+      </div>
+
+      {/* Phone Frame */}
+      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#ffe89a] to-[#f6b65d] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f0b45b] ring-1 ring-white/20">
+        
+        {/* Decorative Sparkles */}
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0.2, scale: 0.5 }}
+              animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.5, 1, 0.5] }}
+              transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_8px_white]"
+              style={{
+                top: `${Math.random() * 80 + 10}%`,
+                left: `${Math.random() * 80 + 10}%`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="relative z-10 flex flex-col items-center p-5 h-full min-h-[784px]">
+          
+          {/* Header Section */}
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center mt-4 mb-4"
+          >
+            <div className="relative w-40 h-40 mb-2">
+              <div className="absolute inset-0 bg-yellow-300/30 rounded-full blur-3xl" />
+              <img 
+                src={fairyImage} 
+                alt="Yellow Fairy" 
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
+              />
+            </div>
+            <h1 className="text-2xl font-bold text-amber-900 tracking-wider uppercase drop-shadow-sm">Self-Help Tips</h1>
+            <p className="text-amber-800/80 text-sm font-medium flex items-center gap-2 mt-1">
+              <Sun className="w-3 h-3" />
+              Little nudges to take care of you
+              <Sun className="w-3 h-3" />
+            </p>
+          </motion.div>
+
+          {/* Tips Card */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="w-full bg-[#d97706]/30 backdrop-blur-md border border-white/30 rounded-3xl p-5 flex flex-col items-center justify-center flex-1 mb-20"
+          >
+            <h2 className="text-amber-900 text-xs font-bold uppercase tracking-widest mb-6">Today's Tip</h2>
+
+            {/* Tip Display Area */}
+            <div className="w-full flex-1 flex items-center justify-center mb-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentTip}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  className="bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl"
+                >
+                  <p className="text-amber-900 text-base font-medium leading-relaxed text-center">
+                    {currentTip}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Button */}
+            <motion.button
+              onClick={showNewTip}
+              whileTap={{ scale: 0.95 }}
+              className="group relative w-full max-w-[280px] py-4 rounded-full bg-gradient-to-br from-yellow-100 to-amber-300 text-amber-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02]"
+              data-testid="button-new-tip"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />
+              <Sparkles className="w-5 h-5 mr-2" />
+              <span className="text-lg font-bold uppercase tracking-wide">Tap for a New Tip</span>
+            </motion.button>
+          </motion.div>
+        </div>
+
+        <BottomMenu />
+      </div>
+    </div>
+  );
+}
