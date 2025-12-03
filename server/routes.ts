@@ -256,7 +256,7 @@ export async function registerRoutes(
       const { date } = req.params;
       const entry = await storage.getMoodEntry(date);
       if (!entry) {
-        res.json({ date, mood: null, note: null });
+        res.json({ date, mood: null, note: null, sleepQuality: null });
         return;
       }
       res.json(entry);

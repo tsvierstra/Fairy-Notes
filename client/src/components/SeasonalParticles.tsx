@@ -119,8 +119,8 @@ function Snowflake({ particle }: { particle: Particle }) {
       style={{
         left: `${particle.x}%`,
         top: `${particle.y}%`,
-        width: particle.size,
-        height: particle.size,
+        width: particle.size * 1.1,
+        height: particle.size * 1.1,
       }}
       initial={{ y: 0, opacity: 0 }}
       animate={{

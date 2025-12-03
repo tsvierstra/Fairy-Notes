@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Save, Trash2, Sparkles, Palette } from "lucide-react";
+import { Save, Trash2, Sparkles, Palette, Moon } from "lucide-react";
 import fairyImage from "@assets/IMG_9356_1764727971812.png";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
@@ -63,23 +63,43 @@ export default function Journal() {
 
   // Save mood mutation
   const moodMutation = useMutation({
-    mutationFn: async (mood: string) => {
+    mutationFn: async ({ mood, sleepQuality }: { mood?: string; sleepQuality?: number }) => {
+      const currentMood = mood || moodEntry?.mood;
+      if (!currentMood) {
+        throw new Error("Mood is required");
+      }
       const res = await fetch("/api/mood", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ date: todayDate, mood }),
+        body: JSON.stringify({ 
+          date: todayDate, 
+          mood: currentMood,
+          sleepQuality: sleepQuality ?? moodEntry?.sleepQuality 
+        }),
       });
       if (!res.ok) throw new Error("Failed to save mood");
       return res.json();
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ["mood", todayDate] });
-      toast({ title: "Mood saved", description: "Your mood has been logged." });
+      if (variables.mood) {
+        toast({ title: "Mood saved", description: "Your mood has been logged." });
+      } else if (variables.sleepQuality !== undefined) {
+        toast({ title: "Sleep logged", description: `Sleep quality: ${variables.sleepQuality}/10` });
+      }
     },
   });
 
   const handleMoodSelect = (mood: string) => {
-    moodMutation.mutate(mood);
+    moodMutation.mutate({ mood });
+  };
+
+  const handleSleepChange = (value: number) => {
+    if (moodEntry?.mood) {
+      moodMutation.mutate({ sleepQuality: value });
+    } else {
+      moodMutation.mutate({ mood: "neutral", sleepQuality: value });
+    }
   };
 
   // Fetch today's journal entry
@@ -257,7 +277,7 @@ export default function Journal() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="relative bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-24 h-[50%] overflow-hidden"
+            className="relative bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-2 h-[50%] overflow-hidden"
           >
             {/* Seasonal Particles on Card */}
             <SeasonalParticles particleCount={8} />
@@ -335,6 +355,37 @@ export default function Journal() {
                 <Trash2 className="w-3 h-3" />
                 Clear
               </button>
+            </div>
+          </motion.div>
+
+          {/* Sleep Quality Slider - Below Card */}
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="bg-[#d85a8c]/50 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex items-center gap-3 mb-16"
+          >
+            <Moon className="w-5 h-5 text-pink-100 flex-shrink-0" />
+            <div className="flex-1 flex flex-col gap-1">
+              <div className="flex justify-between items-center">
+                <span className="text-[10px] font-semibold text-black uppercase tracking-wide">Sleep Quality</span>
+                <span className="text-xs font-bold text-pink-800 bg-white/60 px-2 py-0.5 rounded-full" data-testid="text-sleep-value">
+                  {moodEntry?.sleepQuality ?? 5}/10
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-pink-200">😴</span>
+                <input
+                  type="range"
+                  min="1"
+                  max="10"
+                  value={moodEntry?.sleepQuality ?? 5}
+                  onChange={(e) => handleSleepChange(parseInt(e.target.value))}
+                  className="flex-1 h-2 appearance-none bg-white/40 rounded-full cursor-pointer accent-pink-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gradient-to-br [&::-webkit-slider-thumb]:from-pink-200 [&::-webkit-slider-thumb]:to-pink-400 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white"
+                  data-testid="slider-sleep-quality"
+                />
+                <span className="text-xs text-pink-200">✨</span>
+              </div>
             </div>
           </motion.div>
         </div>
