@@ -1,11 +1,12 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Plus, Trash2, Pencil, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Trash2, Pencil, Sparkles, Palette } from "lucide-react";
 import fairyImage from "@assets/2F10D1D6-80EC-4C3C-B92C-A6E4E09AF50A_1764729356450.png";
 import BottomMenu from "@/components/BottomMenu";
+import FairyCustomizer from "@/components/FairyCustomizer";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import type { CalendarEvent, InsertCalendarEvent } from "@shared/schema";
+import type { CalendarEvent, InsertCalendarEvent, FairyCustomization } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -39,6 +40,16 @@ export default function Calendar() {
   const [newEventTitle, setNewEventTitle] = useState("");
   const [newEventTime, setNewEventTime] = useState("");
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
+  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
+
+  const { data: customization } = useQuery<FairyCustomization>({
+    queryKey: ["fairy-customization", "calendar"],
+    queryFn: async () => {
+      const res = await fetch("/api/fairy-customizations/calendar");
+      if (!res.ok) throw new Error("Failed to fetch customization");
+      return res.json();
+    },
+  });
 
   const selectedDateKey = formatDateKey(
     selectedDate.getFullYear(),
@@ -226,34 +237,60 @@ export default function Calendar() {
             className="flex flex-col items-center mt-1 mb-1"
           >
             <div className="relative w-20 h-20 mb-1">
-              <div className="absolute inset-0 bg-cyan-300/30 rounded-full blur-3xl" />
+              <div 
+                className="absolute inset-0 rounded-full blur-3xl opacity-30"
+                style={{ backgroundColor: customization?.glowColor || "#cffafe" }}
+              />
+              {/* Dress color ring effect */}
+              <motion.div
+                className="absolute inset-2 rounded-full opacity-20"
+                style={{ backgroundColor: customization?.dressColor || "#06b6d4" }}
+                animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.25, 0.15] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              />
               {/* Animated Sparkles around fairy */}
-              {[...Array(8)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute w-2 h-2 bg-white rounded-full"
-                  style={{
-                    top: `${20 + Math.sin(i * 0.8) * 35}%`,
-                    left: `${20 + Math.cos(i * 0.8) * 35}%`,
-                  }}
-                  animate={{
-                    opacity: [0.3, 1, 0.3],
-                    scale: [0.5, 1.2, 0.5],
-                    boxShadow: ["0 0 4px #fff", "0 0 12px #fff", "0 0 4px #fff"],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    delay: i * 0.25,
-                    ease: "easeInOut",
-                  }}
-                />
-              ))}
+              {[...Array(8)].map((_, i) => {
+                const wingStyle = customization?.wingStyle || "butterfly";
+                return (
+                  <motion.div
+                    key={i}
+                    className="absolute"
+                    style={{
+                      top: `${20 + Math.sin(i * 0.8) * 35}%`,
+                      left: `${20 + Math.cos(i * 0.8) * 35}%`,
+                      backgroundColor: customization?.wingColor || "#67e8f9",
+                      width: wingStyle === "sparkle" ? 8 : 6,
+                      height: wingStyle === "sparkle" ? 8 : 6,
+                      borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
+                    }}
+                    animate={{
+                      opacity: [0.3, 1, 0.3],
+                      scale: wingStyle === "sparkle" ? [0.3, 1.5, 0.3] : [0.5, 1.2, 0.5],
+                      rotate: wingStyle === "dragonfly" ? [0, 180, 360] : 0,
+                      boxShadow: [`0 0 4px ${customization?.wingColor || "#67e8f9"}`, `0 0 12px ${customization?.wingColor || "#67e8f9"}`, `0 0 4px ${customization?.wingColor || "#67e8f9"}`],
+                    }}
+                    transition={{
+                      duration: wingStyle === "sparkle" ? 1.5 : 2,
+                      repeat: Infinity,
+                      delay: i * 0.25,
+                      ease: "easeInOut",
+                    }}
+                  />
+                );
+              })}
               <img 
                 src={fairyImage} 
                 alt="Fairy" 
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
               />
+              {/* Edit button */}
+              <button
+                onClick={() => setIsCustomizerOpen(true)}
+                className="absolute -bottom-1 -right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
+                data-testid="button-customize-fairy-calendar"
+              >
+                <Palette className="w-3 h-3 text-cyan-600" />
+              </button>
             </div>
             <h1 className="text-lg font-bold text-black tracking-wider uppercase drop-shadow-sm">Calendar</h1>
             <p className="text-black/70 text-[10px] font-medium flex items-center gap-1">
@@ -424,6 +461,12 @@ export default function Calendar() {
         
         <BottomMenu />
       </div>
+
+      <FairyCustomizer
+        page="calendar"
+        isOpen={isCustomizerOpen}
+        onClose={() => setIsCustomizerOpen(false)}
+      />
     </div>
   );
 }
