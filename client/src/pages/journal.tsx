@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Save, Trash2, Sparkles } from "lucide-react";
-import fairyImage from "@assets/generated_images/pink_fairy_transparent_background.png";
+import fairyImage from "@assets/generated_images/pink_fairy_on_pink_background.png";
 import BottomMenu from "@/components/BottomMenu";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
