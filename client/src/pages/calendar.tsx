@@ -189,16 +189,16 @@ export default function Calendar() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e4f7ff] to-[#1c445c] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e0f7fa] to-[#80deea] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-cyan-400/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-teal-500/20 rounded-full blur-[120px]" />
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-cyan-300/40 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-teal-300/40 rounded-full blur-[120px]" />
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#7ec7e6] to-[#2b5b79] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#1c445c] ring-1 ring-white/10">
+      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#b2ebf2] to-[#4dd0e1] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#80deea] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -217,24 +217,24 @@ export default function Calendar() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col p-4 h-full min-h-[784px]">
+        <div className="relative z-10 flex flex-col p-5 h-full min-h-[784px]">
           
           {/* Header Section */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-2 mb-4"
+            className="flex flex-col items-center mt-4 mb-4"
           >
-            <div className="relative w-36 h-36 mb-1">
-              <div className="absolute inset-0 bg-cyan-400/20 rounded-full blur-3xl" />
+            <div className="relative w-40 h-40 mb-2">
+              <div className="absolute inset-0 bg-cyan-300/30 rounded-full blur-3xl" />
               <img 
                 src={fairyImage} 
                 alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)] mix-blend-screen"
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
               />
             </div>
-            <h1 className="text-xl font-bold text-white tracking-wider uppercase drop-shadow-md">Calendar</h1>
-            <p className="text-cyan-100/80 text-xs font-medium flex items-center gap-2 mt-1">
+            <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Calendar</h1>
+            <p className="text-cyan-50/90 text-sm font-medium flex items-center gap-2 mt-1">
               <Sparkles className="w-3 h-3" />
               Keep track of your magical days
               <Sparkles className="w-3 h-3" />
@@ -246,7 +246,7 @@ export default function Calendar() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="flex-1 bg-[#04192c]/55 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-3 mb-6"
+            className="flex-1 bg-[#0097a7]/40 backdrop-blur-md border border-white/20 rounded-3xl p-4 flex flex-col gap-3 mb-20"
           >
             {/* Month Navigation */}
             <div className="flex items-center justify-between">
@@ -309,10 +309,10 @@ export default function Calendar() {
             </div>
 
             {/* Events Panel */}
-            <div className="bg-[#071e2e]/65 rounded-xl p-3 flex flex-col gap-2">
+            <div className="bg-[#00838f]/50 rounded-xl p-3 flex flex-col gap-2">
               <div className="flex justify-between items-baseline">
-                <span className="text-white/90 text-xs font-bold uppercase tracking-widest">Events</span>
-                <span className="text-cyan-200/70 text-xs">{formatDateLabel(selectedDate)}</span>
+                <span className="text-white text-xs font-bold uppercase tracking-widest">Events</span>
+                <span className="text-cyan-100 text-xs">{formatDateLabel(selectedDate)}</span>
               </div>
 
               {/* Add Event */}
@@ -322,20 +322,20 @@ export default function Calendar() {
                   value={newEventTitle}
                   onChange={(e) => setNewEventTitle(e.target.value)}
                   placeholder="New event..."
-                  className="flex-1 rounded-full border-none px-3 py-2 text-sm outline-none text-[#173247] bg-white"
+                  className="flex-1 rounded-full border-none px-3 py-2 text-sm outline-none text-cyan-900 bg-white/95"
                   data-testid="input-event-title"
                 />
                 <input
                   type="time"
                   value={newEventTime}
                   onChange={(e) => setNewEventTime(e.target.value)}
-                  className="w-20 rounded-full border-none px-2 py-2 text-xs outline-none text-[#173247] bg-white"
+                  className="w-20 rounded-full border-none px-2 py-2 text-xs outline-none text-cyan-900 bg-white/95"
                   data-testid="input-event-time"
                 />
                 <button
                   onClick={handleAddEvent}
                   disabled={createEventMutation.isPending}
-                  className="bg-gradient-to-br from-[#e4f4ff] to-[#b4e2ff] text-[#1c3b4f] rounded-full px-3 py-2 text-xs font-semibold shadow-lg hover:brightness-105 transition-all disabled:opacity-50"
+                  className="bg-gradient-to-br from-cyan-100 to-cyan-300 text-cyan-900 rounded-full px-3 py-2 text-xs font-semibold shadow-lg hover:brightness-105 transition-all disabled:opacity-50"
                   data-testid="button-add-event"
                 >
                   <Plus className="w-4 h-4" />
@@ -398,9 +398,6 @@ export default function Calendar() {
               </div>
             </div>
           </motion.div>
-
-          {/* Spacer for menu */}
-          <div className="w-full h-16" />
         </div>
         
         <BottomMenu />

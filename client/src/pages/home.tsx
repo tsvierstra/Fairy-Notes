@@ -1,7 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
-import lotusImage from "@assets/generated_images/serene_lotus_flower_on_calm_water_illustration.png";
 import tealFairyImage from "@assets/FEBCA86C-5DFD-4467-99A8-A09260BDFC44_1764727971813.png";
 import BottomMenu from "@/components/BottomMenu";
 
@@ -31,95 +30,113 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-neutral-900 p-4 font-sans">
-      {/* Phone Frame Wrapper */}
-      <div className="relative w-full max-w-[390px] aspect-[9/19.5] bg-background rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-neutral-800 ring-1 ring-white/20">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e0f2f1] to-[#80cbc4] p-4 font-sans relative overflow-hidden">
+      
+      {/* Background Ambient Light */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-teal-300/40 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-cyan-300/40 rounded-full blur-[120px]" />
+      </div>
+
+      {/* Phone Frame */}
+      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#b2dfdb] to-[#4db6ac] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#80cbc4] ring-1 ring-white/20">
         
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={lotusImage} 
-            alt="Serene Lotus Background" 
-            className="w-full h-full object-cover opacity-90"
-          />
-          {/* Gradient Overlay for better text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-teal-900/20 via-transparent to-teal-900/60" />
+        {/* Decorative Sparkles */}
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0.2, scale: 0.5 }}
+              animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.5, 1, 0.5] }}
+              transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_8px_white]"
+              style={{
+                top: `${Math.random() * 80 + 10}%`,
+                left: `${Math.random() * 80 + 10}%`,
+              }}
+            />
+          ))}
         </div>
 
-        {/* Content Layer */}
-        <div className="relative z-10 h-full flex flex-col items-center pt-12 px-6">
+        <div className="relative z-10 flex flex-col items-center p-5 h-full min-h-[784px]">
           
-          {/* Fairy Header */}
+          {/* Header Section */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="w-48 h-48 mb-4 relative"
-          >
-             <div className="absolute inset-0 bg-teal-400/20 rounded-full blur-3xl" />
-             <img 
-               src={tealFairyImage} 
-               alt="Teal Fairy" 
-               className="w-full h-full object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.4)] mix-blend-screen" 
-             />
-          </motion.div>
-
-          {/* Header */}
-          <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="text-5xl font-hand text-white drop-shadow-md text-center"
+            className="flex flex-col items-center mt-4 mb-4"
           >
-            Daily Affirmations
-          </motion.h1>
+            <div className="relative w-40 h-40 mb-2">
+              <div className="absolute inset-0 bg-teal-300/30 rounded-full blur-3xl" />
+              <img 
+                src={tealFairyImage} 
+                alt="Teal Fairy" 
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
+              />
+            </div>
+            <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Affirmations</h1>
+            <p className="text-teal-50/90 text-sm font-medium flex items-center gap-2 mt-1">
+              <Sparkles className="w-3 h-3" />
+              Tap below to receive your message
+              <Sparkles className="w-3 h-3" />
+            </p>
+          </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-white/90 mt-2 text-center font-light text-lg"
+          {/* Main Card */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="w-full bg-[#00897b]/40 backdrop-blur-md border border-white/20 rounded-3xl p-5 flex flex-col items-center justify-center flex-1 mb-20"
           >
-            Tap below to receive your message
-          </motion.p>
+            <h2 className="text-white text-xs font-bold uppercase tracking-widest mb-6">Today's Peace</h2>
 
-          {/* Interactive Area / Button */}
-          <div className="mt-32 w-full flex justify-center">
+            {/* Affirmation Display Area */}
+            <div className="w-full min-h-[150px] flex items-center justify-center mb-6">
+              <AnimatePresence mode="wait">
+                {currentAffirmation ? (
+                  <motion.div
+                    key="affirmation"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    className="bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl text-center"
+                  >
+                    <p className="text-teal-800 text-xl font-hand font-medium leading-relaxed">
+                      "{currentAffirmation}"
+                    </p>
+                  </motion.div>
+                ) : (
+                  <motion.p
+                    key="placeholder"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="text-white/60 text-center italic"
+                  >
+                    Your affirmation will appear here
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Button */}
             <motion.button
               onClick={showAffirmation}
               onMouseEnter={() => setIsButtonHovered(true)}
               onMouseLeave={() => setIsButtonHovered(false)}
               whileTap={{ scale: 0.95 }}
-              className="group relative w-64 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:bg-white/20"
+              className="group relative w-full max-w-[280px] py-4 rounded-full bg-gradient-to-br from-teal-100 to-teal-300 text-teal-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02]"
               data-testid="button-affirmation"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />
-              <Sparkles className={`w-6 h-6 text-white mr-3 transition-transform duration-500 ${isButtonHovered ? 'rotate-12 scale-110' : ''}`} />
-              <span className="text-xl font-medium text-white tracking-wide">Tap for Peace</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />
+              <Sparkles className={`w-5 h-5 mr-2 transition-transform duration-500 ${isButtonHovered ? 'rotate-12 scale-110' : ''}`} />
+              <span className="text-lg font-bold uppercase tracking-wide">Tap for Peace</span>
             </motion.button>
-          </div>
-
+          </motion.div>
         </div>
 
-        {/* Floating Affirmation Popup */}
-        <AnimatePresence>
-          {currentAffirmation && (
-            <motion.div
-              initial={{ opacity: 0, y: 50, x: "-50%" }}
-              animate={{ opacity: 1, y: 0, x: "-50%" }}
-              exit={{ opacity: 0, y: 20, x: "-50%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="fixed bottom-32 left-1/2 w-[85%] max-w-[340px] bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl text-center z-50"
-            >
-              <p className="text-teal-900 text-2xl font-hand font-medium leading-relaxed">
-                "{currentAffirmation}"
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         <BottomMenu />
-
       </div>
     </div>
   );

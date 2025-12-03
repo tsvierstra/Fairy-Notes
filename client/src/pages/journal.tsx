@@ -104,16 +104,16 @@ export default function Journal() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#6b2847] to-[#3a1528] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fce4ec] to-[#f48fb1] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-pink-500/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-rose-400/20 rounded-full blur-[120px]" />
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-pink-300/40 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-rose-300/40 rounded-full blur-[120px]" />
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#f59ac6] to-[#b2457b] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#6b2847] ring-1 ring-white/10">
+      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#f8bbd9] to-[#e985b3] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f48fb1] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -132,24 +132,24 @@ export default function Journal() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col p-6 h-full min-h-[784px]">
+        <div className="relative z-10 flex flex-col p-5 h-full min-h-[784px]">
           
           {/* Header Section */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-4 mb-6"
+            className="flex flex-col items-center mt-4 mb-4"
           >
-            <div className="relative w-48 h-48 mb-2">
-              <div className="absolute inset-0 bg-pink-400/20 rounded-full blur-3xl" />
+            <div className="relative w-40 h-40 mb-2">
+              <div className="absolute inset-0 bg-pink-300/30 rounded-full blur-3xl" />
               <img 
                 src={fairyImage} 
                 alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)]"
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
               />
             </div>
             <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Daily Journal</h1>
-            <p className="text-pink-100/80 text-sm font-medium flex items-center gap-2 mt-1">
+            <p className="text-pink-50/90 text-sm font-medium flex items-center gap-2 mt-1">
               <Sparkles className="w-3 h-3" />
               A cozy place for your thoughts
               <Sparkles className="w-3 h-3" />
@@ -161,23 +161,23 @@ export default function Journal() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="flex-1 bg-[#3c0a28]/60 backdrop-blur-md border border-white/10 rounded-3xl p-5 flex flex-col gap-4 mb-8"
+            className="flex-1 bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-3xl p-5 flex flex-col gap-4 mb-20"
           >
             {/* Header */}
             <div className="flex justify-between items-baseline">
-              <h2 className="text-white/90 text-xs font-bold uppercase tracking-widest">Today</h2>
-              <span className="text-pink-200/70 text-xs">{formatDate(new Date())}</span>
+              <h2 className="text-white text-xs font-bold uppercase tracking-widest">Today</h2>
+              <span className="text-pink-100 text-xs">{formatDate(new Date())}</span>
             </div>
 
             {/* Prompt */}
-            <p className="text-pink-100/80 text-sm italic">
+            <p className="text-pink-50/90 text-sm italic">
               How am I feeling today? What do I want to remember from this moment?
             </p>
 
             {/* Textarea */}
             <div className="flex-1 relative">
               {isLoading ? (
-                <div className="w-full h-full bg-white/90 rounded-2xl flex items-center justify-center text-pink-800/50">
+                <div className="w-full h-full bg-white/95 rounded-2xl flex items-center justify-center text-pink-600/50">
                   Loading...
                 </div>
               ) : (
@@ -185,7 +185,7 @@ export default function Journal() {
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Type your thoughts here..."
-                  className="w-full h-full min-h-[200px] bg-white/95 rounded-2xl p-4 text-[#4a1635] placeholder:text-pink-300/60 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300/50 shadow-inner text-sm leading-relaxed"
+                  className="w-full h-full min-h-[200px] bg-white/95 rounded-2xl p-4 text-pink-900 placeholder:text-pink-400/60 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300/50 shadow-inner text-sm leading-relaxed"
                   data-testid="journal-textarea"
                 />
               )}
@@ -196,7 +196,7 @@ export default function Journal() {
               <button
                 onClick={handleSave}
                 disabled={saveMutation.isPending}
-                className="flex-1 bg-gradient-to-br from-pink-200 to-pink-300 text-[#4a1635] rounded-full py-3 px-4 font-bold uppercase text-xs tracking-wide shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 bg-gradient-to-br from-pink-100 to-pink-300 text-pink-900 rounded-full py-3 px-4 font-bold uppercase text-xs tracking-wide shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                 data-testid="button-save-journal"
               >
                 <Save className="w-4 h-4" />
@@ -205,7 +205,7 @@ export default function Journal() {
               <button
                 onClick={handleClear}
                 disabled={deleteMutation.isPending}
-                className="bg-transparent border border-pink-200/50 text-pink-100 rounded-full py-3 px-4 font-bold uppercase text-xs tracking-wide hover:bg-white/10 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="bg-white/20 border border-white/30 text-white rounded-full py-3 px-4 font-bold uppercase text-xs tracking-wide hover:bg-white/30 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                 data-testid="button-clear-journal"
               >
                 <Trash2 className="w-4 h-4" />
@@ -213,9 +213,6 @@ export default function Journal() {
               </button>
             </div>
           </motion.div>
-
-          {/* Spacer for menu */}
-          <div className="w-full h-20" />
         </div>
         
         <BottomMenu />

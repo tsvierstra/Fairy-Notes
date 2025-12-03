@@ -104,16 +104,16 @@ export default function Tasks() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#2D1B4E] to-[#1A0B2E] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e8d5f5] to-[#9b7bc7] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-pink-600/20 rounded-full blur-[120px]" />
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-400/30 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-pink-400/30 rounded-full blur-[120px]" />
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#4B2C74] to-[#2D1B4E] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#3C2B63] ring-1 ring-white/10">
+      <div className="relative w-full max-w-[390px] min-h-[800px] bg-gradient-to-b from-[#c9a8e9] to-[#8b6bb5] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#a785d0] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -132,24 +132,24 @@ export default function Tasks() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col items-center p-6 h-full">
+        <div className="relative z-10 flex flex-col items-center p-5 h-full min-h-[784px]">
           
           {/* Header Section */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-8 mb-8"
+            className="flex flex-col items-center mt-4 mb-4"
           >
-            <div className="relative w-48 h-48 mb-2">
-              <div className="absolute inset-0 bg-purple-500/20 rounded-full blur-3xl" />
+            <div className="relative w-40 h-40 mb-2">
+              <div className="absolute inset-0 bg-purple-300/30 rounded-full blur-3xl" />
               <img 
                 src={fairyImage} 
                 alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)] mix-blend-screen"
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] mix-blend-screen"
               />
             </div>
             <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Daily Tasks</h1>
-            <p className="text-purple-200/80 text-sm font-medium flex items-center gap-2 mt-1">
+            <p className="text-purple-100/90 text-sm font-medium flex items-center gap-2 mt-1">
               <Sparkles className="w-3 h-3" />
               A little fairy help for your to-dos
               <Sparkles className="w-3 h-3" />
@@ -161,9 +161,9 @@ export default function Tasks() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="w-full bg-[#120528]/60 backdrop-blur-md border border-white/10 rounded-3xl p-5 flex flex-col gap-4 flex-1 mb-8"
+            className="w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-3xl p-5 flex flex-col gap-4 flex-1 mb-20"
           >
-            <h2 className="text-white/90 text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
+            <h2 className="text-white text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
 
             {/* Add Task Input */}
             <div className="flex flex-col gap-3">
@@ -174,11 +174,11 @@ export default function Tasks() {
                   onChange={(e) => setNewTask(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && addTask()}
                   placeholder="Add a new task..."
-                  className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-purple-400/50 focus:bg-white/10 transition-all"
+                  className="flex-1 bg-white/90 border border-white/20 rounded-full px-4 py-2.5 text-sm text-purple-900 placeholder:text-purple-400/60 focus:outline-none focus:ring-2 focus:ring-purple-300/50 transition-all"
                 />
                 <button
                   onClick={addTask}
-                  className="bg-gradient-to-br from-pink-300 to-purple-400 text-[#2D1B4E] rounded-full p-2.5 shadow-lg hover:scale-105 active:scale-95 transition-all font-bold"
+                  className="bg-gradient-to-br from-purple-200 to-purple-400 text-purple-900 rounded-full p-2.5 shadow-lg hover:scale-105 active:scale-95 transition-all font-bold"
                 >
                   <Plus className="w-5 h-5" />
                 </button>
@@ -276,9 +276,6 @@ export default function Tasks() {
             </div>
 
           </motion.div>
-
-          {/* Bottom Navigation Mock */}
-          <div className="w-full h-20" /> {/* Spacer for menu */}
         </div>
         
         <BottomMenu />
