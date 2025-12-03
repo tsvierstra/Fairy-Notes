@@ -158,7 +158,7 @@ export default function Tasks() {
               />
               {/* Dress color ring effect */}
               <motion.div
-                className="absolute inset-9 rounded-full opacity-40"
+                className="absolute inset-12 rounded-full opacity-40"
                 style={{ backgroundColor: customization?.dressColor || "#8b5cf6" }}
                 animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -171,18 +171,18 @@ export default function Tasks() {
                     key={i}
                     className="absolute"
                     style={{
-                      top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 45}%`,
-                      left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 45}%`,
+                      top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 48}%`,
+                      left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 48}%`,
                       backgroundColor: customization?.wingColor || "#c4b5fd",
-                      width: wingStyle === "sparkle" ? 6 : 4,
-                      height: wingStyle === "sparkle" ? 6 : 4,
+                      width: wingStyle === "sparkle" ? 8 : 6,
+                      height: wingStyle === "sparkle" ? 8 : 6,
                       borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
                     }}
                     animate={{
-                      opacity: [0.3, 1, 0.3],
+                      opacity: [0.5, 1, 0.5],
                       scale: wingStyle === "sparkle" ? [0.3, 1.5, 0.3] : [0.5, 1.2, 0.5],
                       rotate: wingStyle === "dragonfly" ? [0, 180, 360] : 0,
-                      boxShadow: [`0 0 4px ${customization?.wingColor || "#c4b5fd"}`, `0 0 12px ${customization?.wingColor || "#c4b5fd"}`, `0 0 4px ${customization?.wingColor || "#c4b5fd"}`],
+                      boxShadow: [`0 0 6px ${customization?.wingColor || "#c4b5fd"}`, `0 0 16px ${customization?.wingColor || "#c4b5fd"}`, `0 0 6px ${customization?.wingColor || "#c4b5fd"}`],
                     }}
                     transition={{
                       duration: wingStyle === "sparkle" ? 1.5 : 2,
@@ -201,7 +201,7 @@ export default function Tasks() {
               {/* Edit button */}
               <button
                 onClick={() => setIsCustomizerOpen(true)}
-                className="absolute -bottom-1 -right-1 w-7 h-7 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
+                className="absolute bottom-2 right-3 w-7 h-7 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
                 data-testid="button-customize-fairy-tasks"
               >
                 <Palette className="w-4 h-4 text-purple-600" />
