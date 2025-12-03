@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import lotusImage from "@assets/generated_images/serene_lotus_flower_on_calm_water_illustration.png";
+import BottomMenu from "@/components/BottomMenu";
 
 const affirmations = [
   "I choose peace today.",
@@ -92,7 +93,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0, x: "-50%" }}
               exit={{ opacity: 0, y: 20, x: "-50%" }}
               transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="fixed bottom-24 left-1/2 w-[85%] max-w-[340px] bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl text-center z-50"
+              className="fixed bottom-32 left-1/2 w-[85%] max-w-[340px] bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl text-center z-50"
             >
               <p className="text-teal-900 text-2xl font-hand font-medium leading-relaxed">
                 "{currentAffirmation}"
@@ -100,6 +101,8 @@ export default function Home() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        <BottomMenu />
 
       </div>
     </div>

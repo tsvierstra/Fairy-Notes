@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, Check, Sparkles } from "lucide-react";
 import fairyImage from "@assets/generated_images/cute_purple_fairy_illustration.png";
 import { cn } from "@/lib/utils";
+import BottomMenu from "@/components/BottomMenu";
 
 type Priority = "low" | "medium" | "high";
 
@@ -220,8 +221,10 @@ export default function Tasks() {
           </motion.div>
 
           {/* Bottom Navigation Mock */}
-          <div className="w-full h-1 bg-white/10 rounded-full max-w-[120px] mb-2" />
+          <div className="w-full h-20" /> {/* Spacer for menu */}
         </div>
+        
+        <BottomMenu />
       </div>
     </div>
   );
