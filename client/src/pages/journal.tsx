@@ -6,7 +6,17 @@ import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import type { FairyCustomization } from "@shared/schema";
+import type { FairyCustomization, MoodEntry } from "@shared/schema";
+
+const MOOD_OPTIONS = [
+  { value: "happy", emoji: "😊", label: "Happy" },
+  { value: "sad", emoji: "😢", label: "Sad" },
+  { value: "neutral", emoji: "😐", label: "Neutral" },
+  { value: "stressed", emoji: "😰", label: "Stressed" },
+  { value: "excited", emoji: "🤩", label: "Excited" },
+  { value: "calm", emoji: "😌", label: "Calm" },
+  { value: "tired", emoji: "😴", label: "Tired" },
+] as const;
 
 function getTodayDate() {
   const today = new Date();
@@ -39,6 +49,37 @@ export default function Journal() {
       return res.json();
     },
   });
+
+  // Fetch today's mood entry
+  const { data: moodEntry } = useQuery<MoodEntry & { mood: string | null }>({
+    queryKey: ["mood", todayDate],
+    queryFn: async () => {
+      const res = await fetch(`/api/mood/${todayDate}`);
+      if (!res.ok) throw new Error("Failed to fetch mood");
+      return res.json();
+    },
+  });
+
+  // Save mood mutation
+  const moodMutation = useMutation({
+    mutationFn: async (mood: string) => {
+      const res = await fetch("/api/mood", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date: todayDate, mood }),
+      });
+      if (!res.ok) throw new Error("Failed to save mood");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["mood", todayDate] });
+      toast({ title: "Mood saved", description: "Your mood has been logged." });
+    },
+  });
+
+  const handleMoodSelect = (mood: string) => {
+    moodMutation.mutate(mood);
+  };
 
   // Fetch today's journal entry
   const { data: entry, isLoading } = useQuery({
@@ -216,6 +257,41 @@ export default function Journal() {
             </p>
           </motion.div>
 
+          {/* Mood Tracker */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 mb-2"
+          >
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="text-black text-xs font-bold uppercase tracking-widest">How are you feeling?</h2>
+              {moodEntry?.mood && (
+                <span className="text-lg" data-testid="text-current-mood">
+                  {MOOD_OPTIONS.find(m => m.value === moodEntry.mood)?.emoji}
+                </span>
+              )}
+            </div>
+            <div className="flex justify-between gap-1">
+              {MOOD_OPTIONS.map((mood) => (
+                <button
+                  key={mood.value}
+                  onClick={() => handleMoodSelect(mood.value)}
+                  disabled={moodMutation.isPending}
+                  className={`flex flex-col items-center p-2 rounded-xl transition-all ${
+                    moodEntry?.mood === mood.value
+                      ? "bg-white/40 shadow-md scale-110"
+                      : "hover:bg-white/20 hover:scale-105"
+                  }`}
+                  data-testid={`mood-${mood.value}`}
+                  title={mood.label}
+                >
+                  <span className="text-xl">{mood.emoji}</span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
+
           {/* Journal Card */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -225,13 +301,13 @@ export default function Journal() {
           >
             {/* Header */}
             <div className="flex justify-between items-baseline">
-              <h2 className="text-black text-xs font-bold uppercase tracking-widest">Today</h2>
+              <h2 className="text-black text-xs font-bold uppercase tracking-widest">Today's Journal</h2>
               <span className="text-black/70 text-xs">{formatDate(new Date())}</span>
             </div>
 
             {/* Prompt */}
             <p className="text-black/70 text-sm italic">
-              How am I feeling today? What do I want to remember from this moment?
+              What do I want to remember from this moment?
             </p>
 
             {/* Textarea */}
