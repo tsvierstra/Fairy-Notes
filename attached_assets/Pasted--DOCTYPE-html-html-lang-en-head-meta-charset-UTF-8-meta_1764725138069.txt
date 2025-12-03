@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affirmation Page</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #0fa5b8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+    }
+
+    .page-wrapper {
+      position: relative;
+      width: 390px; /* typical mobile width */
+    }
+
+    .full-image {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+    }
+
+    /* The invisible button area placed directly over the teal sign */
+    .tap-button {
+      position: absolute;
+      top: 300px;   /* adjust if needed */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      height: 70px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-wrapper">
+    <!-- Your affirmation page image -->
+    <img src="affirmation-page.png" class="full-image" />
+
+    <!-- Invisible interactive button -->
+    <div class="tap-button" onclick="showAffirmation()"></div>
+  </div>
+
+  <script>
+    const affirmations = [
+      "I choose peace today.",
+      "I am safe and supported.",
+      "My heart is soft and strong.",
+      "I trust my journey.",
+      "I allow myself to bloom.",
+      "I am worthy of rest.",
+      "I bring calm wherever I go.",
+      "I choose to feel grounded today.",
+      "I am gentle with myself."
+    ];
+
+    function showAffirmation() {
+      const box = document.createElement("div");
+      box.textContent =
+        affirmations[Math.floor(Math.random() * affirmations.length)];
+
+      box.style.position = "fixed";
+      box.style.bottom = "40px";
+      box.style.left = "50%";
+      box.style.transform = "translateX(-50%)";
+      box.style.background = "white";
+      box.style.color = "#333";
+      box.style.padding = "14px 18px";
+      box.style.borderRadius = "12px";
+      box.style.boxShadow = "0 4px 14px rgba(0,0,0,0.25)";
+      box.style.fontSize = "1rem";
+
+      document.body.appendChild(box);
+
+      setTimeout(() => box.remove(), 3000);
+    }
+  </script>
+
+</body>
+</html>
