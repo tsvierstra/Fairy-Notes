@@ -151,14 +151,14 @@ export default function Tasks() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-2 mb-2"
           >
-            <div className="relative w-[7.7rem] h-[7.7rem] mb-1">
+            <div className="relative w-[8.5rem] h-[8.5rem] mb-1">
               <div 
                 className="absolute inset-0 rounded-full blur-2xl opacity-30"
                 style={{ backgroundColor: customization?.glowColor || "#ede9fe" }}
               />
               {/* Dress color ring effect */}
               <motion.div
-                className="absolute inset-5 rounded-full opacity-20"
+                className="absolute inset-7 rounded-full opacity-20"
                 style={{ backgroundColor: customization?.dressColor || "#8b5cf6" }}
                 animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.25, 0.15] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
