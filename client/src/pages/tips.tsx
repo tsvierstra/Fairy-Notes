@@ -125,7 +125,7 @@ export default function Tips() {
               {/* Edit button */}
               <button
                 onClick={() => setIsCustomizerOpen(true)}
-                className="absolute -bottom-1 -right-1 w-7 h-7 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
+                className="absolute bottom-2 right-3 w-7 h-7 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
                 data-testid="button-customize-fairy-tips"
               >
                 <Palette className="w-4 h-4 text-amber-600" />
