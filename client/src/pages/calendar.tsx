@@ -6,7 +6,6 @@ import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useToast } from "@/hooks/use-toast";
 import type { CalendarEvent, InsertCalendarEvent, FairyCustomization } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +38,6 @@ function formatTime12Hour(time: string) {
 
 export default function Calendar() {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
   
   const today = new Date();
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
@@ -90,7 +88,6 @@ export default function Calendar() {
       queryClient.invalidateQueries({ queryKey: ["calendar"] });
       setNewEventTitle("");
       setNewEventTime("");
-      toast({ title: "Event added" });
     },
   });
 
@@ -108,7 +105,6 @@ export default function Calendar() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["calendar"] });
       setEditingEvent(null);
-      toast({ title: "Event updated" });
     },
   });
 
@@ -120,7 +116,6 @@ export default function Calendar() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["calendar"] });
-      toast({ title: "Event deleted" });
     },
   });
 

@@ -6,7 +6,6 @@ import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useToast } from "@/hooks/use-toast";
 import type { FairyCustomization, MoodEntry } from "@shared/schema";
 
 const MOOD_OPTIONS = [
@@ -37,7 +36,6 @@ function formatDate(date: Date) {
 
 export default function Journal() {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
   const todayDate = getTodayDate();
   const [content, setContent] = useState("");
   const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
@@ -80,13 +78,8 @@ export default function Journal() {
       if (!res.ok) throw new Error("Failed to save mood");
       return res.json();
     },
-    onSuccess: (_, variables) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["mood", todayDate] });
-      if (variables.mood) {
-        toast({ title: "Mood saved", description: "Your mood has been logged." });
-      } else if (variables.sleepQuality !== undefined) {
-        toast({ title: "Sleep logged", description: `Sleep quality: ${variables.sleepQuality}/10` });
-      }
     },
   });
 
@@ -132,7 +125,6 @@ export default function Journal() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["journal", todayDate] });
-      toast({ title: "Saved", description: "Your journal entry has been saved." });
     },
   });
 
@@ -147,7 +139,6 @@ export default function Journal() {
     onSuccess: () => {
       setContent("");
       queryClient.invalidateQueries({ queryKey: ["journal", todayDate] });
-      toast({ title: "Cleared", description: "Your journal entry has been cleared." });
     },
   });
 
