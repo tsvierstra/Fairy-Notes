@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -36,10 +36,14 @@ export interface IStorage {
   getMoodEntry(date: string): Promise<MoodEntry | undefined>;
   getMoodEntries(): Promise<MoodEntry[]>;
   saveMoodEntry(entry: InsertMoodEntry): Promise<MoodEntry>;
+  
+  // Wish operations
+  getWishes(): Promise<Wish[]>;
+  createWish(wish: InsertWish): Promise<Wish>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -190,6 +194,15 @@ export class DatabaseStorage implements IStorage {
         set: { mood: entry.mood, note: entry.note, sleepQuality: entry.sleepQuality },
       })
       .returning();
+    return result;
+  }
+
+  async getWishes(): Promise<Wish[]> {
+    return db.select().from(wishes).orderBy(desc(wishes.createdAt));
+  }
+
+  async createWish(wish: InsertWish): Promise<Wish> {
+    const [result] = await db.insert(wishes).values(wish).returning();
     return result;
   }
 }

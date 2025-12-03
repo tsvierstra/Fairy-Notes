@@ -60,7 +60,7 @@ export type CalendarEvent = typeof calendarEvents.$inferSelect;
 
 export const fairyCustomizations = pgTable("fairy_customizations", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  page: text("page", { enum: ["affirmations", "tasks", "journal", "calendar", "tips"] }).notNull().unique(),
+  page: text("page", { enum: ["affirmations", "tasks", "journal", "calendar", "tips", "lantern"] }).notNull().unique(),
   dressColor: text("dress_color").notNull().default("#8b5cf6"),
   wingColor: text("wing_color").notNull().default("#f0abfc"),
   wingStyle: text("wing_style", { enum: ["butterfly", "dragonfly", "sparkle"] }).notNull().default("butterfly"),
@@ -88,3 +88,16 @@ export const insertMoodEntrySchema = createInsertSchema(moodEntries).omit({
 
 export type InsertMoodEntry = z.infer<typeof insertMoodEntrySchema>;
 export type MoodEntry = typeof moodEntries.$inferSelect;
+
+export const wishes = pgTable("wishes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  text: text("text").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
+export const insertWishSchema = createInsertSchema(wishes).omit({
+  id: true,
+});
+
+export type InsertWish = z.infer<typeof insertWishSchema>;
+export type Wish = typeof wishes.$inferSelect;
