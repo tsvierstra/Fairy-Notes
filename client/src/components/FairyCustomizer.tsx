@@ -5,7 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { FairyCustomization } from "@shared/schema";
 
 interface FairyCustomizerProps {
-  page: "affirmations" | "tasks" | "journal" | "calendar" | "tips";
+  page: "affirmations" | "tasks" | "journal" | "calendar" | "tips" | "lantern";
   isOpen: boolean;
   onClose: () => void;
 }
@@ -16,6 +16,7 @@ const defaultColors: Record<string, { dress: string; wing: string; glow: string 
   journal: { dress: "#ec4899", wing: "#f9a8d4", glow: "#fce7f3" },
   calendar: { dress: "#06b6d4", wing: "#67e8f9", glow: "#cffafe" },
   tips: { dress: "#eab308", wing: "#fde047", glow: "#fef9c3" },
+  lantern: { dress: "#f59e0b", wing: "#fcd34d", glow: "#fbbf24" },
 };
 
 const colorPresets = {
