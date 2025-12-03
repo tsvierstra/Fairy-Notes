@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Save, Trash2, Sparkles } from "lucide-react";
-import fairyImage from "@assets/generated_images/cute_pink_fairy_on_black_background.png";
+import fairyImage from "@assets/generated_images/pink_fairy_transparent_background.png";
 import BottomMenu from "@/components/BottomMenu";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -145,7 +145,7 @@ export default function Journal() {
               <img 
                 src={fairyImage} 
                 alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)] mix-blend-screen"
+                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)]"
               />
             </div>
             <h1 className="text-2xl font-bold text-white tracking-wider uppercase drop-shadow-md">Daily Journal</h1>
