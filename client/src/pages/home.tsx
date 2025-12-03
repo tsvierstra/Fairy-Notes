@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import lotusImage from "@assets/generated_images/serene_lotus_flower_on_calm_water_illustration.png";
+import tealFairyImage from "@assets/generated_images/cute_teal_fairy_with_transparent_background.png";
 import BottomMenu from "@/components/BottomMenu";
 
 const affirmations = [
@@ -46,13 +47,28 @@ export default function Home() {
         </div>
 
         {/* Content Layer */}
-        <div className="relative z-10 h-full flex flex-col items-center pt-20 px-6">
+        <div className="relative z-10 h-full flex flex-col items-center pt-12 px-6">
           
+          {/* Fairy Header */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="w-32 h-32 mb-4 relative"
+          >
+             <div className="absolute inset-0 bg-teal-400/30 rounded-full blur-2xl" />
+             <img 
+               src={tealFairyImage} 
+               alt="Teal Fairy" 
+               className="w-full h-full object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.4)]" 
+             />
+          </motion.div>
+
           {/* Header */}
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="text-5xl font-hand text-white drop-shadow-md text-center"
           >
             Daily Affirmations

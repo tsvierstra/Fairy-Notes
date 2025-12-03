@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, Check, Sparkles } from "lucide-react";
-import fairyImage from "@assets/generated_images/cute_purple_fairy_illustration.png";
+import fairyImage from "@assets/generated_images/cute_purple_fairy_with_transparent_background.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 
