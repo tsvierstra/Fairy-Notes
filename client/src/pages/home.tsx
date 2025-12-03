@@ -169,7 +169,7 @@ export default function Home() {
                     exit={{ opacity: 0, scale: 0.9 }}
                     className="bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl text-center"
                   >
-                    <p className="text-teal-800 text-xl leading-relaxed" style={{ fontFamily: "'Caveat', cursive", fontWeight: 500 }}>
+                    <p className="text-teal-800 text-xl leading-relaxed" style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontWeight: 500 }}>
                       "{currentAffirmation}"
                     </p>
                   </motion.div>
