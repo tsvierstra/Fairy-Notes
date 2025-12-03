@@ -7,10 +7,10 @@ export default function BottomMenu() {
   const [location] = useLocation();
 
   const navItems = [
-    { href: "/", icon: Sparkles, label: "Affirm" },
+    { href: "/calendar", icon: CalendarDays, label: "Calendar" },
     { href: "/tasks", icon: ListTodo, label: "Tasks" },
     { href: "/journal", icon: BookHeart, label: "Journal" },
-    { href: "/calendar", icon: CalendarDays, label: "Calendar" },
+    { href: "/", icon: Sparkles, label: "Affirm" },
     { href: "/tips", icon: Lightbulb, label: "Tips" },
   ];
 
