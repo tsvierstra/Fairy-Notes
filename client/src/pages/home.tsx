@@ -43,7 +43,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e0f2f1] to-[#80cbc4] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e9f5f4] to-[#99d6d0] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -52,7 +52,7 @@ export default function Home() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#b2dfdb] to-[#4db6ac] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#80cbc4] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#c1e6e3] to-[#6dc4ba] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99d6d0] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -81,7 +81,7 @@ export default function Home() {
           >
             <div className="relative w-28 h-28 mb-1">
               <div 
-                className="absolute inset-0 rounded-full blur-3xl opacity-30"
+                className="absolute inset-0 rounded-full blur-2xl opacity-30"
                 style={{ backgroundColor: customization?.glowColor || "#b2f5ea" }}
               />
               {/* Dress color ring effect */}

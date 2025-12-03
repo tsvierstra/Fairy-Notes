@@ -115,7 +115,7 @@ export default function Tasks() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e8d5f5] to-[#9b7bc7] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#efdff8] to-[#af95d2] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -124,7 +124,7 @@ export default function Tasks() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#c9a8e9] to-[#8b6bb5] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#a785d0] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#d4b9ee] to-[#a288c4] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b99bdb] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -153,7 +153,7 @@ export default function Tasks() {
           >
             <div className="relative w-28 h-28 mb-1">
               <div 
-                className="absolute inset-0 rounded-full blur-3xl opacity-30"
+                className="absolute inset-0 rounded-full blur-2xl opacity-30"
                 style={{ backgroundColor: customization?.glowColor || "#ede9fe" }}
               />
               {/* Dress color ring effect */}

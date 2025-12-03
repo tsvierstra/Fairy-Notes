@@ -186,7 +186,7 @@ export default function Calendar() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e0f7fa] to-[#80deea] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e9f9fb] to-[#99e5ee] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -195,7 +195,7 @@ export default function Calendar() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#b2ebf2] to-[#4dd0e1] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#80deea] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#c1eff4] to-[#6dd9e7] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99e5ee] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -226,7 +226,7 @@ export default function Calendar() {
             >
               <div className="relative w-28 h-28">
                 <div 
-                  className="absolute inset-0 rounded-full blur-3xl opacity-30"
+                  className="absolute inset-0 rounded-full blur-2xl opacity-30"
                   style={{ backgroundColor: customization?.glowColor || "#cffafe" }}
                 />
                 {/* Dress color ring effect */}

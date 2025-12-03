@@ -157,7 +157,7 @@ export default function Journal() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fce4ec] to-[#f48fb1] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fde9f0] to-[#f7a5c1] p-4 font-sans relative overflow-hidden">
       
       {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -166,7 +166,7 @@ export default function Journal() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#f8bbd9] to-[#e985b3] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f48fb1] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fac9e1] to-[#ed9dc2] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7a5c1] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
@@ -195,7 +195,7 @@ export default function Journal() {
           >
             <div className="relative w-28 h-28 mb-1">
               <div 
-                className="absolute inset-0 rounded-full blur-3xl opacity-30"
+                className="absolute inset-0 rounded-full blur-2xl opacity-30"
                 style={{ backgroundColor: customization?.glowColor || "#fce7f3" }}
               />
               {/* Dress color ring effect */}
