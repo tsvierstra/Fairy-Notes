@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -234,6 +234,47 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error saving fairy customization:", error);
       res.status(400).json({ error: "Invalid fairy customization data" });
+    }
+  });
+
+  // Mood entry routes
+  
+  // Get all mood entries
+  app.get("/api/mood", async (req, res) => {
+    try {
+      const entries = await storage.getMoodEntries();
+      res.json(entries);
+    } catch (error) {
+      console.error("Error fetching mood entries:", error);
+      res.status(500).json({ error: "Failed to fetch mood entries" });
+    }
+  });
+
+  // Get mood entry by date
+  app.get("/api/mood/:date", async (req, res) => {
+    try {
+      const { date } = req.params;
+      const entry = await storage.getMoodEntry(date);
+      if (!entry) {
+        res.json({ date, mood: null, note: null });
+        return;
+      }
+      res.json(entry);
+    } catch (error) {
+      console.error("Error fetching mood entry:", error);
+      res.status(500).json({ error: "Failed to fetch mood entry" });
+    }
+  });
+
+  // Save mood entry (upsert by date)
+  app.post("/api/mood", async (req, res) => {
+    try {
+      const validatedEntry = insertMoodEntrySchema.parse(req.body);
+      const entry = await storage.saveMoodEntry(validatedEntry);
+      res.status(201).json(entry);
+    } catch (error) {
+      console.error("Error saving mood entry:", error);
+      res.status(400).json({ error: "Invalid mood entry data" });
     }
   });
 
