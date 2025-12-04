@@ -10,6 +10,7 @@ import Journal from "@/pages/journal";
 import Calendar from "@/pages/calendar";
 import Tips from "@/pages/tips";
 import Lantern from "@/pages/lantern";
+import Wheel from "@/pages/wheel";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/calendar" component={Calendar} />
       <Route path="/tips" component={Tips} />
       <Route path="/lantern" component={Lantern} />
+      <Route path="/wheel" component={Wheel} />
       <Route component={NotFound} />
     </Switch>
   );
