@@ -4,49 +4,68 @@ import { Flame, Palette, Send } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import lanternFairyImage from "@assets/B9C4D5A5-A667-4E26-B781-946EAA759688_1764805230864.png";
+import floatingLanternImage from "@assets/4692997E-012F-40D6-B818-819B2ADE6326_1764810363528.png";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
 import type { FairyCustomization, Wish } from "@shared/schema";
 
 function FloatingLantern({ wish, index }: { wish: Wish; index: number }) {
-  const startX = 20 + (index % 5) * 15;
-  const delay = index * 0.8;
+  const startX = 10 + (index % 5) * 18;
+  const delay = index * 1.2;
   
   return (
     <motion.div
-      initial={{ y: 300, x: startX, opacity: 0, scale: 0.3 }}
+      initial={{ y: 400, x: startX, opacity: 0, scale: 0.4 }}
       animate={{ 
-        y: -150, 
-        x: startX + Math.sin(index) * 30,
-        opacity: [0, 1, 1, 0],
-        scale: [0.3, 1, 1, 0.8]
+        y: -200, 
+        x: startX + Math.sin(index * 1.5) * 25,
+        opacity: [0, 1, 1, 0.8, 0],
+        scale: [0.4, 0.9, 0.85, 0.8, 0.6]
       }}
       transition={{ 
-        duration: 12,
+        duration: 15,
         delay,
         ease: "easeOut",
         repeat: Infinity,
-        repeatDelay: 8
+        repeatDelay: 6
       }}
       className="absolute pointer-events-none"
       style={{ left: `${startX}%` }}
     >
-      <div className="relative">
-        <div className="w-10 h-14 bg-gradient-to-b from-amber-200 to-amber-400 rounded-t-lg rounded-b-xl shadow-lg relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-t from-orange-500/40 to-transparent" />
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-2 h-3 bg-amber-100 rounded-full blur-sm animate-pulse" />
+      <div className="relative w-[70px] h-[90px]">
+        <img 
+          src={floatingLanternImage} 
+          alt="Floating Lantern" 
+          className="w-full h-full object-contain drop-shadow-[0_0_20px_rgba(255,165,0,0.5)]"
+        />
+        
+        <div className="absolute inset-0 flex items-center justify-center px-2 pt-2 pb-4">
+          <div className="w-[70%] max-h-[55%] overflow-hidden flex items-center justify-center">
+            <p 
+              className="text-[8px] leading-tight text-center font-medium break-words"
+              style={{ 
+                color: 'rgba(80, 40, 0, 0.85)',
+                textShadow: '0 0 4px rgba(255,200,100,0.6)',
+                fontFamily: "'Caveat', 'Outfit', sans-serif",
+                fontSize: '9px',
+                lineHeight: '1.1',
+                display: '-webkit-box',
+                WebkitLineClamp: 4,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              }}
+            >
+              {wish.text.length > 60 ? wish.text.slice(0, 60) + '...' : wish.text}
+            </p>
+          </div>
         </div>
-        <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-6 h-1 bg-amber-700 rounded-full" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2px] bg-amber-600" />
+        
         <motion.div
-          className="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-12 bg-amber-400/30 rounded-full blur-xl"
-          animate={{ opacity: [0.3, 0.6, 0.3] }}
-          transition={{ duration: 2, repeat: Infinity }}
+          className="absolute -top-4 left-1/2 -translate-x-1/2 w-16 h-16 bg-amber-400/20 rounded-full blur-xl"
+          animate={{ opacity: [0.2, 0.5, 0.2] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         />
       </div>
-      <p className="text-[8px] text-amber-100 text-center mt-1 max-w-[60px] truncate font-medium drop-shadow">
-        {wish.text.slice(0, 20)}...
-      </p>
     </motion.div>
   );
 }
