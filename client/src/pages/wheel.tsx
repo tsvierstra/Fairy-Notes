@@ -107,7 +107,7 @@ export default function Wheel() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="w-20 h-20 mb-2"
+              className="w-[100px] h-[100px] mb-2"
             >
               <img 
                 src={fairyImage}
