@@ -63,9 +63,9 @@ export default function Wheel() {
         
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30" />
 
-        <div className="relative z-10 flex flex-col items-center h-full pt-6">
+        <div className="relative z-10 flex flex-col items-center h-full pt-4">
           
-          <div className="text-center mb-2">
+          <div className="text-center mb-0">
             <h1 className="text-2xl font-bold text-white drop-shadow-lg" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
               Self-Care Wheel
             </h1>
@@ -74,7 +74,7 @@ export default function Wheel() {
             </p>
           </div>
 
-          <div className="flex-1 flex items-center justify-center w-full px-4">
+          <div className="flex-1 flex items-center justify-center w-full px-4 mt-6">
             <div className="relative">
               <div 
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 z-20"
@@ -83,7 +83,7 @@ export default function Wheel() {
                   borderRight: '15px solid transparent',
                   borderTop: '25px solid #ffd700',
                   filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.4))',
-                  transform: 'translate(-50%, -50%) translateY(-140px)',
+                  transform: 'translate(-50%, -50%) translateY(-125px)',
                 }}
               />
               
