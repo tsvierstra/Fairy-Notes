@@ -4,8 +4,8 @@
   "description": "A magical mobile planner with affirmations, tasks, journal, calendar, wishes, and a growing garden.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1e3a5f",
-  "theme_color": "#0fa5b8",
+  "background_color": "#4a1a6b",
+  "theme_color": "#4a1a6b",
   "orientation": "portrait",
   "icons": [
     {
