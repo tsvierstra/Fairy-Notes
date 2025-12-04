@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Sparkles, ListTodo, BookHeart, CalendarDays, Lightbulb, Flame, Disc } from "lucide-react";
+import { Sparkles, ListTodo, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Flower2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
@@ -13,6 +13,7 @@ export default function BottomMenu() {
     { href: "/", icon: Sparkles, label: "Affirm" },
     { href: "/lantern", icon: Flame, label: "Wishes" },
     { href: "/wheel", icon: Disc, label: "Wheel" },
+    { href: "/garden", icon: Flower2, label: "Garden" },
     { href: "/tips", icon: Lightbulb, label: "Tips" },
   ];
 

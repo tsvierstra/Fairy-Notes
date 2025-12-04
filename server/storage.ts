@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -40,10 +40,15 @@ export interface IStorage {
   // Wish operations
   getWishes(): Promise<Wish[]>;
   createWish(wish: InsertWish): Promise<Wish>;
+  
+  // Habit operations
+  getHabits(): Promise<Habit[]>;
+  getHabit(habitId: string): Promise<Habit | undefined>;
+  saveHabit(habit: InsertHabit): Promise<Habit>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -203,6 +208,27 @@ export class DatabaseStorage implements IStorage {
 
   async createWish(wish: InsertWish): Promise<Wish> {
     const [result] = await db.insert(wishes).values(wish).returning();
+    return result;
+  }
+
+  async getHabits(): Promise<Habit[]> {
+    return db.select().from(habits);
+  }
+
+  async getHabit(habitId: string): Promise<Habit | undefined> {
+    const [habit] = await db.select().from(habits).where(eq(habits.habitId, habitId));
+    return habit || undefined;
+  }
+
+  async saveHabit(habit: InsertHabit): Promise<Habit> {
+    const [result] = await db
+      .insert(habits)
+      .values(habit)
+      .onConflictDoUpdate({
+        target: habits.habitId,
+        set: { level: habit.level, count: habit.count, name: habit.name },
+      })
+      .returning();
     return result;
   }
 }

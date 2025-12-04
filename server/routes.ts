@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema, insertHabitSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -300,6 +300,31 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error creating wish:", error);
       res.status(400).json({ error: "Invalid wish data" });
+    }
+  });
+
+  // Habit routes
+  
+  // Get all habits
+  app.get("/api/habits", async (req, res) => {
+    try {
+      const habits = await storage.getHabits();
+      res.json(habits);
+    } catch (error) {
+      console.error("Error fetching habits:", error);
+      res.status(500).json({ error: "Failed to fetch habits" });
+    }
+  });
+
+  // Save habit (upsert)
+  app.post("/api/habits", async (req, res) => {
+    try {
+      const validatedHabit = insertHabitSchema.parse(req.body);
+      const habit = await storage.saveHabit(validatedHabit);
+      res.status(201).json(habit);
+    } catch (error) {
+      console.error("Error saving habit:", error);
+      res.status(400).json({ error: "Invalid habit data" });
     }
   });
 

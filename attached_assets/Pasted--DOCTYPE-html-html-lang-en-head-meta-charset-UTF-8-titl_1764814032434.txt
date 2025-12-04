@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Garden Growth Habit Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: linear-gradient(180deg, #c7f4ff 0%, #f6ffe5 60%, #ffe8c9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #2f3a22;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 92vh;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #f7fff7 0%, #fdfbf4 60%, #fbe9dd 100%);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      padding: 14px 14px 18px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header {
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .garden {
+      margin-top: 8px;
+      flex: 1;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #e0f7ff 0%, #f8fff2 45%, #dcefc3 65%, #a6d27f 100%);
+      border: 1px solid rgba(76, 104, 59, 0.2);
+      padding: 10px 6px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .garden::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 4%, rgba(255, 255, 255, 0.7) 0, transparent 55%),
+        radial-gradient(circle at 90% 6%, rgba(255, 255, 255, 0.8) 0, transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .plots {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 100%;
+      padding: 6px 4px 0;
+      z-index: 1;
+    }
+
+    .plot {
+      width: 30%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .soil {
+      width: 100%;
+      height: 20px;
+      border-radius: 18px 18px 0 0;
+      background: linear-gradient(180deg, #a86a3e 0%, #6b3b1d 100%);
+      box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.3) inset;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .soil::before {
+      content: "";
+      position: absolute;
+      inset: 2px 4px auto;
+      height: 40%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 0%, rgba(255, 255, 255, 0.2), transparent 60%);
+      opacity: 0.8;
+    }
+
+    .flower {
+      position: relative;
+      width: 80px;
+      height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .stem {
+      position: absolute;
+      bottom: 20px;
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #6ea764 0%, #46753f 100%);
+      transform-origin: bottom center;
+      transition: height 0.4s ease, transform 0.4s ease;
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: 34px;
+      width: 22px;
+      height: 14px;
+      background: radial-gradient(circle at 0 50%, #e3ffb2 0%, #6cab51 60%);
+      border-radius: 60% 40% 60% 40%;
+      transform-origin: center;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      opacity: 0;
+    }
+
+    .leaf.right {
+      transform: scaleX(-1);
+    }
+
+    .bloom {
+      position: absolute;
+      bottom: 70px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 10%, #ffffff 0%, #ffd3f0 40%, #e27cc8 80%);
+      box-shadow: 0 0 14px rgba(255, 167, 220, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform-origin: center;
+      opacity: 0;
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+
+    .bloom-inner {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 10%, #ffeec2 0%, #ffb347 70%);
+      box-shadow: 0 0 8px rgba(255, 191, 117, 0.8);
+    }
+
+    /* Seed / bud shapes */
+    .seed {
+      position: absolute;
+      bottom: 22px;
+      width: 12px;
+      height: 16px;
+      border-radius: 60% 60% 50% 50%;
+      background: radial-gradient(circle at 30% 0%, #ffffff 0%, #c18b40 70%);
+      box-shadow: 0 0 6px rgba(149, 87, 27, 0.7);
+      opacity: 1;
+      transform: scale(1);
+      transition: transform 0.4s ease, opacity 0.3s ease, bottom 0.4s ease;
+    }
+
+    .bud {
+      position: absolute;
+      bottom: 60px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 10%, #ffffff 0%, #ffd1f8 45%, #d66ccd 90%);
+      box-shadow: 0 0 10px rgba(228, 149, 226, 0.8);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+
+    /* LEVEL STATES
+       0 = seed only
+       1 = sprout (stem, tiny leaf)
+       2 = bud appears
+       3 = full bloom + leaves
+    */
+
+    .flower[data-level="0"] .stem {
+      height: 18px;
+      transform: translateY(0);
+    }
+
+    .flower[data-level="0"] .seed {
+      bottom: 23px;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .flower[data-level="0"] .leaf {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    .flower[data-level="0"] .bud,
+    .flower[data-level="0"] .bloom {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+
+    .flower[data-level="1"] .stem {
+      height: 38px;
+      transform: translateY(2px);
+    }
+
+    .flower[data-level="1"] .seed {
+      bottom: 30px;
+      opacity: 0.8;
+      transform: scale(0.8);
+    }
+
+    .flower[data-level="1"] .leaf {
+      opacity: 1;
+      transform: translateX(-6px) rotate(-10deg);
+    }
+
+    .flower[data-level="1"] .leaf.right {
+      transform: translateX(6px) rotate(10deg) scaleX(-1);
+    }
+
+    .flower[data-level="1"] .bud {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    .flower[data-level="1"] .bloom {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    .flower[data-level="2"] .stem {
+      height: 58px;
+      transform: translateY(4px);
+    }
+
+    .flower[data-level="2"] .seed {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    .flower[data-level="2"] .leaf {
+      opacity: 1;
+      transform: translateX(-8px) rotate(-14deg);
+    }
+
+    .flower[data-level="2"] .leaf.right {
+      transform: translateX(8px) rotate(14deg) scaleX(-1);
+    }
+
+    .flower[data-level="2"] .bud {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .flower[data-level="2"] .bloom {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .flower[data-level="3"] .stem {
+      height: 74px;
+      transform: translateY(6px);
+    }
+
+    .flower[data-level="3"] .leaf {
+      opacity: 1;
+      transform: translateX(-10px) rotate(-18deg);
+    }
+
+    .flower[data-level="3"] .leaf.right {
+      transform: translateX(10px) rotate(18deg) scaleX(-1);
+    }
+
+    .flower[data-level="3"] .bud {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    .flower[data-level="3"] .bloom {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      opacity: 0.8;
+    }
+
+    /* Controls */
+
+    .controls {
+      margin-top: 6px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+      padding: 10px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .habit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .habit-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .habit-name {
+      font-weight: 600;
+    }
+
+    .habit-level {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    .habit-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: linear-gradient(135deg, #e7fff5, #b9f2d6);
+      color: #204330;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .habit-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="header">
+      <h1>Garden Growth</h1>
+      <p>Each time you complete a habit, your flowers grow 🌱➡️🌸</p>
+    </div>
+
+    <div class="garden">
+      <!-- soft sparkles in the background -->
+      <div class="sparkles">
+        <span style="top: 8%; left: 15%;"></span>
+        <span style="top: 20%; right: 12%;"></span>
+        <span style="top: 46%; left: 28%;"></span>
+        <span style="top: 60%; right: 22%;"></span>
+      </div>
+
+      <div class="plots">
+        <!-- Plot 1 -->
+        <div class="plot" data-habit-id="water">
+          <div class="flower" data-level="0">
+            <div class="stem"></div>
+            <div class="leaf left"></div>
+            <div class="leaf right"></div>
+            <div class="seed"></div>
+            <div class="bud"></div>
+            <div class="bloom">
+              <div class="bloom-inner"></div>
+            </div>
+          </div>
+          <div class="soil"></div>
+        </div>
+
+        <!-- Plot 2 -->
+        <div class="plot" data-habit-id="movement">
+          <div class="flower" data-level="0">
+            <div class="stem"></div>
+            <div class="leaf left"></div>
+            <div class="leaf right"></div>
+            <div class="seed"></div>
+            <div class="bud"></div>
+            <div class="bloom">
+              <div class="bloom-inner"></div>
+            </div>
+          </div>
+          <div class="soil"></div>
+        </div>
+
+        <!-- Plot 3 -->
+        <div class="plot" data-habit-id="me-time">
+          <div class="flower" data-level="0">
+            <div class="stem"></div>
+            <div class="leaf left"></div>
+            <div class="leaf right"></div>
+            <div class="seed"></div>
+            <div class="bud"></div>
+            <div class="bloom">
+              <div class="bloom-inner"></div>
+            </div>
+          </div>
+          <div class="soil"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <!-- JS fills these rows based on habit config -->
+    </div>
+
+    <div class="footer-note">
+      Your garden progress is saved on this device 🌼
+    </div>
+  </div>
+
+  <script>
+    // --- CONFIGURABLE HABITS ---
+    const HABITS = [
+      {
+        id: "water",
+        name: "Drink Water",
+        description: "Have a glass of water or herbal tea.",
+      },
+      {
+        id: "movement",
+        name: "Move Your Body",
+        description: "Stretch, walk, dance, or do a few gentle moves.",
+      },
+      {
+        id: "me-time",
+        name: "Me Time",
+        description: "Do something small just for you.",
+      },
+    ];
+
+    const MAX_LEVEL = 3; // 0–3
+    const STORAGE_KEY = "gardenGrowthHabits_v1";
+
+    let habitState = {};
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          habitState = JSON.parse(saved);
+        } else {
+          habitState = {};
+        }
+      } catch (e) {
+        habitState = {};
+      }
+
+      // Ensure each habit has a default state
+      HABITS.forEach((habit) => {
+        if (!habitState[habit.id]) {
+          habitState[habit.id] = { level: 0, count: 0 };
+        }
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(habitState));
+      } catch (e) {
+        console.error("Error saving habit state:", e);
+      }
+    }
+
+    function renderControls() {
+      const controls = document.getElementById("controls");
+      controls.innerHTML = "";
+
+      HABITS.forEach((habit) => {
+        const { level, count } = habitState[habit.id];
+
+        const row = document.createElement("div");
+        row.className = "habit-row";
+        row.dataset.habitId = habit.id;
+
+        const info = document.createElement("div");
+        info.className = "habit-info";
+
+        const name = document.createElement("div");
+        name.className = "habit-name";
+        name.textContent = habit.name;
+
+        const lvl = document.createElement("div");
+        lvl.className = "habit-level";
+
+        let stageLabel = "";
+        if (level === 0) stageLabel = "Seedling";
+        else if (level === 1) stageLabel = "Sprout";
+        else if (level === 2) stageLabel = "Bud";
+        else stageLabel = "Bloom";
+
+        lvl.textContent = `Stage: ${stageLabel} • Completed: ${count}`;
+
+        info.appendChild(name);
+        info.appendChild(lvl);
+
+        const btn = document.createElement("button");
+        btn.className = "habit-btn";
+        btn.textContent = "I did this today";
+        btn.addEventListener("click", () => handleHabitComplete(habit.id));
+
+        row.appendChild(info);
+        row.appendChild(btn);
+        controls.appendChild(row);
+      });
+    }
+
+    function applyFlowerLevels() {
+      const plots = document.querySelectorAll(".plot");
+      plots.forEach((plot) => {
+        const habitId = plot.dataset.habitId;
+        const flower = plot.querySelector(".flower");
+        const state = habitState[habitId];
+        if (flower && state) {
+          flower.setAttribute("data-level", state.level);
+        }
+      });
+    }
+
+    function handleHabitComplete(habitId) {
+      const state = habitState[habitId];
+      if (!state) return;
+
+      state.count += 1;
+
+      // Level up every 3 completions until max
+      if (state.level < MAX_LEVEL && state.count % 3 === 0) {
+        state.level += 1;
+      }
+
+      habitState[habitId] = state;
+      saveState();
+      renderControls();
+      applyFlowerLevels();
+    }
+
+    // Init
+    loadState();
+    renderControls();
+    applyFlowerLevels();
+  </script>
+</body>
+</html>

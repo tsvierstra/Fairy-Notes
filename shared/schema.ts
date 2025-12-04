@@ -101,3 +101,18 @@ export const insertWishSchema = createInsertSchema(wishes).omit({
 
 export type InsertWish = z.infer<typeof insertWishSchema>;
 export type Wish = typeof wishes.$inferSelect;
+
+export const habits = pgTable("habits", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  habitId: text("habit_id").notNull().unique(),
+  name: text("name").notNull(),
+  level: integer("level").notNull().default(0),
+  count: integer("count").notNull().default(0),
+});
+
+export const insertHabitSchema = createInsertSchema(habits).omit({
+  id: true,
+});
+
+export type InsertHabit = z.infer<typeof insertHabitSchema>;
+export type Habit = typeof habits.$inferSelect;
