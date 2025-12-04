@@ -9,28 +9,20 @@ import nightSkyBackground from "@assets/D2071DD4-8D53-4226-AE05-30A7882978AC_176
 import BottomMenu from "@/components/BottomMenu";
 import type { Wish } from "@shared/schema";
 
-function FloatingLantern({ wish, index }: { wish: Wish; index: number }) {
-  const startX = 10 + (index % 5) * 18;
-  const delay = index * 1.2;
-  
+function FloatingLantern({ wish }: { wish: Wish; index?: number }) {
   return (
     <motion.div
-      initial={{ y: 400, x: startX, opacity: 0, scale: 0.4 }}
+      initial={{ y: 300, opacity: 0, scale: 0.5 }}
       animate={{ 
-        y: -200, 
-        x: startX + Math.sin(index * 1.5) * 25,
-        opacity: [0, 1, 1, 0.8, 0],
-        scale: [0.4, 0.9, 0.85, 0.8, 0.6]
+        y: -400, 
+        opacity: [0, 1, 1, 0.9, 0],
+        scale: [0.5, 1, 1, 0.95, 0.8]
       }}
       transition={{ 
-        duration: 15,
-        delay,
+        duration: 12,
         ease: "easeOut",
-        repeat: Infinity,
-        repeatDelay: 6
       }}
-      className="absolute pointer-events-none"
-      style={{ left: `${startX}%` }}
+      className="pointer-events-none"
     >
       <div className="relative w-[100px] h-[130px]">
         <img 
@@ -116,10 +108,10 @@ export default function Lantern() {
           style={{ backgroundImage: `url(${nightSkyBackground})` }}
         />
 
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-20">
-          {wishes.slice(0, 6).map((wish, index) => (
-            <FloatingLantern key={wish.id} wish={wish} index={index} />
-          ))}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-20 flex items-center justify-center">
+          {wishes.length > 0 && (
+            <FloatingLantern key={wishes[0].id} wish={wishes[0]} index={0} />
+          )}
         </div>
 
         <div className="relative z-10 flex flex-col items-center p-4 h-full">
