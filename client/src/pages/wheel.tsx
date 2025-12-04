@@ -157,13 +157,13 @@ export default function Wheel() {
                     initial={{ scale: 0.9, opacity: 0, y: 20 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-                    className="w-full max-w-[320px] bg-white/95 rounded-2xl p-6 shadow-2xl border-2 border-amber-200/50"
+                    className="w-full max-w-[340px] bg-pink-100/95 rounded-2xl p-8 shadow-2xl border-2 border-pink-300/50"
                   >
-                    <div className="text-xs font-bold uppercase tracking-widest text-amber-600 mb-4 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4" />
+                    <div className="text-sm font-bold uppercase tracking-widest text-pink-600 mb-4 flex items-center gap-2">
+                      <Sparkles className="w-5 h-5" />
                       Today's Self-Care
                     </div>
-                    <p className="text-gray-800 leading-relaxed" style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontSize: "1.4rem" }}>
+                    <p className="text-gray-800 leading-relaxed" style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontSize: "1.7rem" }}>
                       {currentTip}
                     </p>
                   </motion.div>
