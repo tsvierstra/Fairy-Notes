@@ -95,16 +95,7 @@ export default function Garden() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20" />
         
-        <div className="relative z-10 text-center pt-4 pb-2 px-4">
-          <h1 className="text-xl font-bold uppercase tracking-widest text-[#2f3a22] drop-shadow-sm">
-            Garden Growth
-          </h1>
-          <p className="text-sm text-[#2f3a22]/90 mt-1 drop-shadow-sm">
-            Complete habits to grow your flowers
-          </p>
-        </div>
-
-        <div className="relative z-10 flex-1">
+        <div className="relative z-10 flex-1 pt-4">
           <AnimatePresence>
             {celebratingHabit && (
               <motion.div
