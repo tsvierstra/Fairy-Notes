@@ -66,6 +66,7 @@ function FloatingLantern({ wish }: { wish: Wish; index?: number }) {
 export default function Lantern() {
   const [wishText, setWishText] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
+  const [isLanternFlying, setIsLanternFlying] = useState(false);
   const queryClient = useQueryClient();
 
   const { data: wishes = [] } = useQuery<Wish[]>({
@@ -88,8 +89,12 @@ export default function Lantern() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["wishes"] });
       setWishText("");
-      setShowSuccess(true);
-      setTimeout(() => setShowSuccess(false), 3000);
+      setIsLanternFlying(true);
+      setTimeout(() => {
+        setIsLanternFlying(false);
+        setShowSuccess(true);
+        setTimeout(() => setShowSuccess(false), 3000);
+      }, 10000);
     },
   });
 
@@ -136,10 +141,13 @@ export default function Lantern() {
             </p>
           </motion.div>
 
+          <AnimatePresence>
+          {!isLanternFlying && (
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.5 }}
             className="relative w-full bg-[#1a1f3a]/70 backdrop-blur-md border border-purple-800/40 rounded-2xl p-4 flex flex-col items-center flex-1 mb-16 overflow-hidden"
           >
             <h2 className="text-purple-200 text-xs font-bold uppercase tracking-widest mb-3">Make a Wish</h2>
@@ -197,6 +205,8 @@ export default function Lantern() {
               </div>
             )}
           </motion.div>
+          )}
+          </AnimatePresence>
         </div>
 
         <BottomMenu />
