@@ -32,36 +32,36 @@ function FloatingLantern({ wish, index }: { wish: Wish; index: number }) {
       className="absolute pointer-events-none"
       style={{ left: `${startX}%` }}
     >
-      <div className="relative w-[70px] h-[90px]">
+      <div className="relative w-[100px] h-[130px]">
         <img 
           src={floatingLanternImage} 
           alt="Floating Lantern" 
-          className="w-full h-full object-contain drop-shadow-[0_0_20px_rgba(255,165,0,0.5)]"
+          className="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(255,165,0,0.6)]"
         />
         
-        <div className="absolute inset-0 flex items-center justify-center px-2 pt-2 pb-4">
-          <div className="w-[70%] max-h-[55%] overflow-hidden flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center px-3 pt-3 pb-5">
+          <div className="w-[65%] max-h-[50%] overflow-hidden flex items-center justify-center">
             <p 
-              className="text-[8px] leading-tight text-center font-medium break-words"
+              className="text-center font-medium break-words"
               style={{ 
-                color: 'rgba(80, 40, 0, 0.85)',
-                textShadow: '0 0 4px rgba(255,200,100,0.6)',
+                color: 'rgba(60, 30, 0, 0.9)',
+                textShadow: '0 0 6px rgba(255,200,100,0.7)',
                 fontFamily: "'Caveat', 'Outfit', sans-serif",
-                fontSize: '9px',
-                lineHeight: '1.1',
+                fontSize: '11px',
+                lineHeight: '1.15',
                 display: '-webkit-box',
                 WebkitLineClamp: 4,
                 WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
               }}
             >
-              {wish.text.length > 60 ? wish.text.slice(0, 60) + '...' : wish.text}
+              {wish.text.length > 50 ? wish.text.slice(0, 50) + '...' : wish.text}
             </p>
           </div>
         </div>
         
         <motion.div
-          className="absolute -top-4 left-1/2 -translate-x-1/2 w-16 h-16 bg-amber-400/20 rounded-full blur-xl"
+          className="absolute -top-6 left-1/2 -translate-x-1/2 w-20 h-20 bg-amber-400/25 rounded-full blur-xl"
           animate={{ opacity: [0.2, 0.5, 0.2] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         />
@@ -116,7 +116,7 @@ export default function Lantern() {
           style={{ backgroundImage: `url(${nightSkyBackground})` }}
         />
 
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-20">
           {wishes.slice(0, 6).map((wish, index) => (
             <FloatingLantern key={wish.id} wish={wish} index={index} />
           ))}
