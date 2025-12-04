@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Droplets, Heart, Footprints, Sparkles } from "lucide-react";
 import BottomMenu from "@/components/BottomMenu";
 import gardenImage from "@assets/A1187E40-23B5-471F-8266-4DEABA48A1FD_1764814061906.png";
-import backgroundImage from "@assets/071D3D5B-0A7E-4251-9251-39027E640B68_1764814396312.png";
+import backgroundImage from "@assets/EBEC9FEB-3B4F-4CCB-B449-74C65441DEB0_1764814764525.png";
 
 const HABITS = [
   {
