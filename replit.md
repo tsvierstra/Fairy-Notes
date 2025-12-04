@@ -1,6 +1,6 @@
-# Overview
+# Fairy Notes
 
-This is a mobile-first planner application with six main features: daily affirmations, task management, journal entries, calendar events, self-help tips, and floating lantern wishes. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for tasks, pink for journal, cyan for calendar, yellow for tips, amber for wishes). Design is optimized for 390px width with compact layout.
+A magical mobile-first planner app with eight main features: daily affirmations, task management (with habit tracker), journal entries, calendar events, self-help tips, floating lantern wishes, spinning wheel for self-care tips, and an animated garden growth tracker. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for tasks, pink for journal, cyan for calendar, yellow for tips, amber for wishes). Design is optimized for 390px width with compact layout.
 
 # User Preferences
 
