@@ -30,7 +30,7 @@ function Flower({ level, index }: { level: number; index: number }) {
         className="absolute bottom-5 w-1.5 rounded-full bg-gradient-to-b from-[#6ea764] to-[#46753f]"
         initial={{ height: 18 }}
         animate={{ height: stemHeight }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        transition={{ duration: 0.475, ease: "easeOut" }}
         style={{ originY: 1 }}
       />
       
@@ -45,7 +45,7 @@ function Flower({ level, index }: { level: number; index: number }) {
               x: -12,
               rotate: -20,
             }}
-            transition={{ duration: 0.4, delay: 0.2 }}
+            transition={{ duration: 0.38, delay: 0.19 }}
             style={{ bottom: `${25 + level * 8}px` }}
           />
           <motion.div
@@ -57,7 +57,7 @@ function Flower({ level, index }: { level: number; index: number }) {
               x: 12,
               rotate: 20,
             }}
-            transition={{ duration: 0.4, delay: 0.3 }}
+            transition={{ duration: 0.38, delay: 0.285 }}
             style={{ bottom: `${25 + level * 8}px` }}
           />
         </>
@@ -72,7 +72,7 @@ function Flower({ level, index }: { level: number; index: number }) {
             scale: level === 0 ? 1 : 0.7,
             bottom: level === 0 ? 22 : 35,
           }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.38 }}
         />
       )}
       
@@ -91,7 +91,7 @@ function Flower({ level, index }: { level: number; index: number }) {
             width: 20,
             height: 20,
           }}
-          transition={{ duration: 0.5, type: "spring" }}
+          transition={{ duration: 0.475, type: "spring" }}
         />
       )}
       
@@ -104,7 +104,7 @@ function Flower({ level, index }: { level: number; index: number }) {
             scale: 1,
             bottom: 85,
           }}
-          transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
+          transition={{ duration: 0.57, type: "spring", bounce: 0.4 }}
         >
           <div className="relative w-12 h-12">
             {[...Array(8)].map((_, i) => (
@@ -121,7 +121,7 @@ function Flower({ level, index }: { level: number; index: number }) {
                 }}
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{ delay: 0.1 * i, duration: 0.3 }}
+                transition={{ delay: 0.095 * i, duration: 0.285 }}
               />
             ))}
             <motion.div
@@ -132,7 +132,7 @@ function Flower({ level, index }: { level: number; index: number }) {
               }}
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              transition={{ delay: 0.5, duration: 0.3, type: "spring" }}
+              transition={{ delay: 0.475, duration: 0.285, type: "spring" }}
             />
           </div>
         </motion.div>
