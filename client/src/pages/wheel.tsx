@@ -4,6 +4,7 @@ import { Sparkles, X, RotateCcw } from "lucide-react";
 import forestBackground from "@assets/5AD5FC9C-2D27-4591-AA7D-5F8F86432924_1764810278684.png";
 import wheelImage from "@assets/EDFA9573-E8B2-4200-A6AE-1F6179E0A8CB_1764810278684.png";
 import pointerImage from "@assets/D14C2AA3-9990-4932-8C48-487E3C2659A0_1764811660461.png";
+import fairyImage from "@assets/2F10D1D6-80EC-4C3C-B92C-A6E4E09AF50A_1764729356450.png";
 import BottomMenu from "@/components/BottomMenu";
 
 const tips = [
@@ -102,7 +103,18 @@ export default function Wheel() {
             </div>
           </div>
 
-          <div className="w-full px-6 pb-24 pt-4">
+          <div className="w-full px-6 pb-24 pt-2 flex flex-col items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="w-20 h-20 mb-2"
+            >
+              <img 
+                src={fairyImage}
+                alt="Fairy"
+                className="w-full h-full object-contain drop-shadow-[0_5px_15px_rgba(0,0,0,0.3)]"
+              />
+            </motion.div>
             <motion.button
               onClick={spinWheel}
               disabled={isSpinning}
