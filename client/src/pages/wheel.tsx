@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, X, RotateCcw } from "lucide-react";
 import forestBackground from "@assets/5AD5FC9C-2D27-4591-AA7D-5F8F86432924_1764810278684.png";
 import wheelImage from "@assets/EDFA9573-E8B2-4200-A6AE-1F6179E0A8CB_1764810278684.png";
+import pointerImage from "@assets/D14C2AA3-9990-4932-8C48-487E3C2659A0_1764811660461.png";
 import BottomMenu from "@/components/BottomMenu";
 
 const tips = [
@@ -76,14 +77,14 @@ export default function Wheel() {
 
           <div className="flex-1 flex items-center justify-center w-full px-4 mt-6">
             <div className="relative">
-              <div 
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 z-20"
+              <img 
+                src={pointerImage}
+                alt="Pointer"
+                className="absolute z-20 w-16 h-10 object-contain drop-shadow-lg"
                 style={{
-                  borderLeft: '15px solid transparent',
-                  borderRight: '15px solid transparent',
-                  borderTop: '25px solid #ffd700',
-                  filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.4))',
-                  transform: 'translate(-50%, -50%) translateY(-125px)',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%) translateX(155px) rotate(0deg)',
                 }}
               />
               
