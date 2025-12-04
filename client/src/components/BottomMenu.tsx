@@ -18,7 +18,7 @@ export default function BottomMenu() {
 
   return (
     <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[95%] max-w-[360px] z-50">
-      <div className="flex items-center justify-around bg-white/10 backdrop-blur-xl border border-white/20 rounded-full px-2 py-1.5 shadow-2xl">
+      <div className="flex items-center justify-around bg-amber-50/95 backdrop-blur-xl border border-amber-200/30 rounded-full px-2 py-1.5 shadow-2xl">
         {navItems.map((item) => {
           const isActive = location === item.href;
           const Icon = item.icon;
