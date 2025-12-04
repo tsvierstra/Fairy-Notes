@@ -12,9 +12,10 @@ import type { Wish } from "@shared/schema";
 function FloatingLantern({ wish }: { wish: Wish; index?: number }) {
   return (
     <motion.div
-      initial={{ y: 300, opacity: 0, scale: 0.5 }}
+      initial={{ y: 300, x: 0, opacity: 0, scale: 0.5 }}
       animate={{ 
         y: -400, 
+        x: -80,
         opacity: [0, 1, 1, 0.9, 0],
         scale: [0.5, 1, 1, 0.95, 0.8]
       }}
