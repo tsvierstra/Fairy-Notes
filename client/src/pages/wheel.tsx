@@ -65,18 +65,9 @@ export default function Wheel() {
         
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30" />
 
-        <div className="relative z-10 flex flex-col items-center h-full pt-4">
-          
-          <div className="text-center mb-0">
-            <h1 className="text-2xl font-bold text-white drop-shadow-lg" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
-              Self-Care Wheel
-            </h1>
-            <p className="text-white/90 text-sm mt-1 drop-shadow-md">
-              Tap to spin for a gentle nudge
-            </p>
-          </div>
+        <div className="relative z-10 flex flex-col items-center h-full pt-6">
 
-          <div className="flex-1 flex items-center justify-center w-full px-4 mt-6">
+          <div className="flex-1 flex items-center justify-center w-full px-4">
             <div className="relative">
               <img 
                 src={pointerImage}
@@ -85,14 +76,14 @@ export default function Wheel() {
                 style={{
                   top: '50%',
                   left: '50%',
-                  transform: 'translate(-50%, -50%) translateX(-138px)',
+                  transform: 'translate(-50%, -50%) translateX(-152px)',
                 }}
               />
               
               <motion.img
                 src={wheelImage}
                 alt="Self-Care Wheel"
-                className="w-[280px] h-[280px] object-contain drop-shadow-2xl"
+                className="w-[310px] h-[310px] object-contain drop-shadow-2xl"
                 animate={{ rotate: rotation }}
                 transition={{
                   duration: 3.5,
