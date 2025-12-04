@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Droplets, Heart, Footprints, Sparkles } from "lucide-react";
 import BottomMenu from "@/components/BottomMenu";
-import gardenImage from "@assets/A1187E40-23B5-471F-8266-4DEABA48A1FD_1764814061906.png";
 import backgroundImage from "@assets/EBEC9FEB-3B4F-4CCB-B449-74C65441DEB0_1764814764525.png";
 
 const HABITS = [
@@ -105,35 +104,7 @@ export default function Garden() {
           </p>
         </div>
 
-        <div className="relative z-10 flex-1 mx-3 mb-2 rounded-[20px] overflow-hidden">
-          <img 
-            src={gardenImage}
-            alt="Garden"
-            className="w-full h-full object-cover"
-          />
-          
-          <div className="absolute inset-0 pointer-events-none">
-            {[...Array(8)].map((_, i) => (
-              <motion.span
-                key={i}
-                className="absolute w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)]"
-                style={{
-                  top: `${10 + Math.random() * 40}%`,
-                  left: `${10 + Math.random() * 80}%`,
-                }}
-                animate={{
-                  opacity: [0.4, 0.9, 0.4],
-                  scale: [0.8, 1.2, 0.8],
-                }}
-                transition={{
-                  duration: 2 + Math.random() * 2,
-                  repeat: Infinity,
-                  delay: Math.random() * 2,
-                }}
-              />
-            ))}
-          </div>
-
+        <div className="relative z-10 flex-1">
           <AnimatePresence>
             {celebratingHabit && (
               <motion.div
