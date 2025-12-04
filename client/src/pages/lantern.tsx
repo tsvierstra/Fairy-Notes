@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Flame, Palette, Send } from "lucide-react";
+import { Flame, Send } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import lanternFairyImage from "@assets/B9C4D5A5-A667-4E26-B781-946EAA759688_1764805230864.png";
 import floatingLanternImage from "@assets/4692997E-012F-40D6-B818-819B2ADE6326_1764810363528.png";
 import nightSkyBackground from "@assets/D2071DD4-8D53-4226-AE05-30A7882978AC_1764810662532.png";
 import BottomMenu from "@/components/BottomMenu";
-import FairyCustomizer from "@/components/FairyCustomizer";
-import type { FairyCustomization, Wish } from "@shared/schema";
+import type { Wish } from "@shared/schema";
 
 function FloatingLantern({ wish, index }: { wish: Wish; index: number }) {
   const startX = 10 + (index % 5) * 18;
@@ -73,18 +72,8 @@ function FloatingLantern({ wish, index }: { wish: Wish; index: number }) {
 
 export default function Lantern() {
   const [wishText, setWishText] = useState("");
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const queryClient = useQueryClient();
-
-  const { data: customization } = useQuery<FairyCustomization>({
-    queryKey: ["fairy-customization", "lantern"],
-    queryFn: async () => {
-      const res = await fetch("/api/fairy-customizations/lantern");
-      if (!res.ok) throw new Error("Failed to fetch customization");
-      return res.json();
-    },
-  });
 
   const { data: wishes = [] } = useQuery<Wish[]>({
     queryKey: ["wishes"],
@@ -140,21 +129,13 @@ export default function Lantern() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-2 mb-2"
           >
-            <div className="relative w-[7rem] h-[7rem] mb-1">
+            <div className="relative w-[10rem] h-[10rem] mb-1">
               <img 
                 src={lanternFairyImage} 
                 alt="Lantern Fairy" 
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
               />
-              <button
-                onClick={() => setIsCustomizerOpen(true)}
-                className="absolute -bottom-1 -right-1 w-7 h-7 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
-                data-testid="button-customize-fairy-lantern"
-              >
-                <Palette className="w-4 h-4 text-purple-600" />
-              </button>
             </div>
-            <h1 className="text-xl font-bold text-purple-100 tracking-wider uppercase drop-shadow-lg" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>Wishes</h1>
             <p className="text-purple-200/90 text-xs font-medium flex items-center gap-1 mt-1 drop-shadow-md">
               <Flame className="w-3 h-3 text-amber-400" />
               Release your hopes to the sky
@@ -227,12 +208,6 @@ export default function Lantern() {
 
         <BottomMenu />
       </div>
-
-      <FairyCustomizer
-        page="lantern"
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-      />
     </div>
   );
 }
