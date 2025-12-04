@@ -80,11 +80,11 @@ export default function Wheel() {
               <img 
                 src={pointerImage}
                 alt="Pointer"
-                className="absolute z-20 w-32 h-20 object-contain drop-shadow-lg"
+                className="absolute z-30 w-32 h-20 object-contain drop-shadow-lg"
                 style={{
                   top: '50%',
                   left: '50%',
-                  transform: 'translate(-50%, -50%) translateY(-155px) rotate(90deg)',
+                  transform: 'translate(-50%, -50%) translateY(-155px) rotate(-90deg)',
                 }}
               />
               
