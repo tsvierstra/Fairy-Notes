@@ -1,5 +1,5 @@
 import BottomMenu from "@/components/BottomMenu";
-import backgroundImage from "@assets/EBEC9FEB-3B4F-4CCB-B449-74C65441DEB0_1764814764525.png";
+import backgroundImage from "@assets/071D3D5B-0A7E-4251-9251-39027E640B68_1764815902203.png";
 
 export default function Garden() {
   return (
