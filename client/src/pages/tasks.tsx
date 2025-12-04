@@ -1,13 +1,28 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Check, Sparkles, Palette } from "lucide-react";
+import { Plus, Trash2, Check, Sparkles, Palette, Droplets, Heart, Footprints } from "lucide-react";
 import fairyImage from "@assets/BE1E0D61-DA00-444A-A13D-0B6E0836C136_1764727971813.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { Task, InsertTask, FairyCustomization } from "@shared/schema";
+import type { Task, InsertTask, FairyCustomization, Habit } from "@shared/schema";
+
+const HABITS = [
+  { id: "water", name: "Drink Water", icon: Droplets },
+  { id: "movement", name: "Move Your Body", icon: Footprints },
+  { id: "me-time", name: "Me Time", icon: Heart },
+];
+
+const MAX_LEVEL = 3;
+
+function getStageLabel(level: number): string {
+  if (level === 0) return "Seedling";
+  if (level === 1) return "Sprout";
+  if (level === 2) return "Bud";
+  return "Bloom";
+}
 
 type Priority = "low" | "medium" | "high";
 
@@ -16,6 +31,52 @@ export default function Tasks() {
   const [newTask, setNewTask] = useState("");
   const [priority, setPriority] = useState<Priority>("medium");
   const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
+
+  const { data: habits = [] } = useQuery<Habit[]>({
+    queryKey: ["/api/habits"],
+    queryFn: async () => {
+      const res = await fetch("/api/habits");
+      if (!res.ok) throw new Error("Failed to fetch habits");
+      return res.json();
+    },
+  });
+
+  const saveHabitMutation = useMutation({
+    mutationFn: async (habit: { habitId: string; name: string; level: number; count: number }) => {
+      const res = await fetch("/api/habits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(habit),
+      });
+      if (!res.ok) throw new Error("Failed to save habit");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/habits"] });
+    },
+  });
+
+  const getHabitState = (habitId: string) => {
+    const habit = habits.find((h: any) => h.habitId === habitId);
+    return habit || { level: 0, count: 0 };
+  };
+
+  const handleHabitComplete = (habitId: string, habitName: string) => {
+    const currentState = getHabitState(habitId);
+    let newLevel = currentState.level;
+    const newCount = currentState.count + 1;
+
+    if (newLevel < MAX_LEVEL && newCount % 3 === 0) {
+      newLevel += 1;
+    }
+
+    saveHabitMutation.mutate({
+      habitId,
+      name: habitName,
+      level: newLevel,
+      count: newCount,
+    });
+  };
 
   const { data: customization } = useQuery<FairyCustomization>({
     queryKey: ["fairy-customization", "tasks"],
@@ -269,6 +330,45 @@ export default function Tasks() {
                   ))}
                 </div>
               </div>
+            </div>
+
+            {/* Habit Tracker */}
+            <div className="mt-2 space-y-1.5">
+              <span className="text-xs text-purple-200/60 font-medium pl-2">Daily Habits:</span>
+              {HABITS.map((habit) => {
+                const state = getHabitState(habit.id);
+                const Icon = habit.icon;
+                
+                return (
+                  <motion.div
+                    key={habit.id}
+                    className="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/10 border border-white/10"
+                    whileTap={{ scale: 0.98 }}
+                    data-testid={`habit-row-${habit.id}`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-200/30 to-green-400/30 flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-green-300" />
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="font-semibold text-xs text-white">{habit.name}</span>
+                        <span className="text-[10px] text-white/50">
+                          {getStageLabel(state.level)} • {state.count}x
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <motion.button
+                      onClick={() => handleHabitComplete(habit.id, habit.name)}
+                      whileTap={{ scale: 0.95 }}
+                      className="px-2.5 py-1.5 rounded-full bg-gradient-to-br from-green-200/80 to-green-400/80 text-green-900 text-[10px] font-semibold uppercase tracking-wide shadow-md"
+                      data-testid={`button-complete-${habit.id}`}
+                    >
+                      Done!
+                    </motion.button>
+                  </motion.div>
+                );
+              })}
             </div>
 
             {/* Task List */}
