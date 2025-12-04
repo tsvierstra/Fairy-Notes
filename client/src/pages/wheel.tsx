@@ -84,7 +84,7 @@ export default function Wheel() {
                 style={{
                   top: '50%',
                   left: '50%',
-                  transform: 'translate(-50%, -50%) translateX(-170px)',
+                  transform: 'translate(-50%, -50%) translateX(-138px)',
                 }}
               />
               
