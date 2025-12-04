@@ -95,42 +95,7 @@ export default function Garden() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20" />
         
-        <div className="relative z-10 flex-1 pt-4">
-          <AnimatePresence>
-            {celebratingHabit && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="absolute inset-0 flex items-center justify-center pointer-events-none"
-              >
-                {[...Array(12)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute"
-                    initial={{ 
-                      x: 0, 
-                      y: 0, 
-                      scale: 0,
-                      opacity: 1 
-                    }}
-                    animate={{ 
-                      x: (Math.random() - 0.5) * 200,
-                      y: (Math.random() - 0.5) * 200,
-                      scale: [0, 1.5, 0],
-                      opacity: [1, 1, 0],
-                    }}
-                    transition={{ duration: 0.8 }}
-                  >
-                    <Sparkles className="w-6 h-6 text-yellow-400" />
-                  </motion.div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <div className="relative z-10 mx-3 mb-20 rounded-[18px] bg-white/92 shadow-lg p-3 flex flex-col gap-2">
+        <div className="relative z-10 mx-3 mt-4 rounded-[18px] bg-white/92 shadow-lg p-3 flex flex-col gap-2">
           {HABITS.map((habit) => {
             const state = getHabitState(habit.id);
             const Icon = habit.icon;
@@ -165,6 +130,41 @@ export default function Garden() {
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="flex-1 relative">
+          <AnimatePresence>
+            {celebratingHabit && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 flex items-center justify-center pointer-events-none z-20"
+              >
+                {[...Array(12)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute"
+                    initial={{ 
+                      x: 0, 
+                      y: 0, 
+                      scale: 0,
+                      opacity: 1 
+                    }}
+                    animate={{ 
+                      x: (Math.random() - 0.5) * 200,
+                      y: (Math.random() - 0.5) * 200,
+                      scale: [0, 1.5, 0],
+                      opacity: [1, 1, 0],
+                    }}
+                    transition={{ duration: 0.8 }}
+                  >
+                    <Sparkles className="w-6 h-6 text-yellow-400" />
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         <BottomMenu />
