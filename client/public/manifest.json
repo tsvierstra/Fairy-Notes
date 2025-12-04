@@ -1,0 +1,22 @@
+{
+  "name": "Fairy Notes",
+  "short_name": "Fairy Notes",
+  "description": "A magical mobile planner with affirmations, tasks, journal, calendar, wishes, and a growing garden.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf4ff",
+  "theme_color": "#0fa5b8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
