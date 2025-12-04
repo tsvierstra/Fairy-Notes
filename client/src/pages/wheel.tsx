@@ -1,7 +1,8 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, X, RotateCcw } from "lucide-react";
-import wheelFairyImage from "@assets/16A47D69-F8F3-425E-A958-2A23547003F7_1764808286252.png";
+import forestBackground from "@assets/5AD5FC9C-2D27-4591-AA7D-5F8F86432924_1764810278684.png";
+import wheelImage from "@assets/EDFA9573-E8B2-4200-A6AE-1F6179E0A8CB_1764810278684.png";
 import BottomMenu from "@/components/BottomMenu";
 
 const tips = [
@@ -13,10 +14,6 @@ const tips = [
   "Choose one small task you've been avoiding and do just five minutes of it.",
   "Rest your eyes: put your phone down for five minutes and simply breathe.",
   "Do something cozy—wrap up in a blanket, light a candle, or make a warm drink.",
-  "Say one kind thing to yourself out loud, as if you were speaking to a dear friend.",
-  "Move your body gently for a few minutes: stretch, sway, or walk around the room.",
-  "Declutter one tiny spot to give your mind a bit more space.",
-  "Ask yourself: What do I need right now—comfort, support, or rest? Then give yourself a small piece of it."
 ];
 
 export default function Wheel() {
@@ -24,7 +21,6 @@ export default function Wheel() {
   const [rotation, setRotation] = useState(0);
   const [showTip, setShowTip] = useState(false);
   const [currentTip, setCurrentTip] = useState("");
-  const wheelRef = useRef<HTMLDivElement>(null);
 
   const spinWheel = () => {
     if (isSpinning) return;
@@ -43,7 +39,7 @@ export default function Wheel() {
       setCurrentTip(tips[randomSlot]);
       setShowTip(true);
       setIsSpinning(false);
-    }, 3000);
+    }, 3500);
   };
 
   const closeTip = () => {
@@ -56,70 +52,65 @@ export default function Wheel() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#4a7c6f] to-[#2d5a4e] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#8bc34a] to-[#4a7c31] p-4 font-sans relative overflow-hidden">
       
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-emerald-400/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-teal-400/20 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#5a9a8a] to-[#3d6b5e] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#4a8a7a] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[720px] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#6b9b3a] ring-1 ring-white/20">
         
-        <div className="absolute inset-0 pointer-events-none">
-          {[...Array(12)].map((_, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: [0.2, 0.8, 0.2] }}
-              transition={{ duration: 2 + Math.random() * 2, repeat: Infinity, delay: Math.random() * 2 }}
-              className="absolute w-1 h-1 bg-yellow-200 rounded-full shadow-[0_0_6px_#fef08a]"
-              style={{
-                top: `${Math.random() * 40 + 5}%`,
-                left: `${Math.random() * 80 + 10}%`,
-              }}
-            />
-          ))}
-        </div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${forestBackground})` }}
+        />
+        
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30" />
 
-        <div className="relative z-10 flex flex-col items-center h-full">
+        <div className="relative z-10 flex flex-col items-center h-full pt-6">
           
-          <div className="relative w-full flex-1 flex items-center justify-center overflow-hidden">
-            <img 
-              src={wheelFairyImage} 
-              alt="Self-Care Wheel Fairy" 
-              className="w-full h-full object-contain object-center"
-            />
-            
-            <div 
-              ref={wheelRef}
-              className="absolute"
-              style={{
-                width: '42%',
-                height: '42%',
-                top: '32%',
-                left: '35%',
-                transition: isSpinning ? 'transform 3s cubic-bezier(0.23, 0.9, 0.26, 1.01)' : 'none',
-                transform: `rotate(${rotation}deg)`,
-              }}
-            />
+          <div className="text-center mb-2">
+            <h1 className="text-2xl font-bold text-white drop-shadow-lg" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
+              Self-Care Wheel
+            </h1>
+            <p className="text-white/90 text-sm mt-1 drop-shadow-md">
+              Tap to spin for a gentle nudge
+            </p>
           </div>
 
-          <div className="w-full px-6 pb-20 pt-2">
-            <p className="text-white/80 text-xs text-center mb-3">
-              <Sparkles className="w-3 h-3 inline mr-1" />
-              Tap to spin and reveal a gentle self-care nudge
-              <Sparkles className="w-3 h-3 inline ml-1" />
-            </p>
-            
+          <div className="flex-1 flex items-center justify-center w-full px-4">
+            <div className="relative">
+              <div 
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 z-20"
+                style={{
+                  borderLeft: '15px solid transparent',
+                  borderRight: '15px solid transparent',
+                  borderTop: '25px solid #ffd700',
+                  filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.4))',
+                  transform: 'translate(-50%, -50%) translateY(-140px)',
+                }}
+              />
+              
+              <motion.img
+                src={wheelImage}
+                alt="Self-Care Wheel"
+                className="w-[280px] h-[280px] object-contain drop-shadow-2xl"
+                animate={{ rotate: rotation }}
+                transition={{
+                  duration: 3.5,
+                  ease: [0.23, 0.9, 0.26, 1.01],
+                }}
+                style={{ willChange: 'transform' }}
+              />
+            </div>
+          </div>
+
+          <div className="w-full px-6 pb-24 pt-4">
             <motion.button
               onClick={spinWheel}
               disabled={isSpinning}
               whileTap={{ scale: 0.95 }}
-              className="w-full py-3 rounded-full bg-gradient-to-br from-pink-100 to-pink-300 text-pink-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full py-3.5 rounded-full bg-gradient-to-br from-amber-100 to-amber-300 text-amber-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed border-2 border-amber-400/50"
               data-testid="button-spin-wheel"
             >
-              <Sparkles className="w-4 h-4 mr-2" />
-              <span className="text-sm font-bold uppercase tracking-wide">
+              <Sparkles className="w-5 h-5 mr-2" />
+              <span className="text-base font-bold uppercase tracking-wide">
                 {isSpinning ? "Spinning..." : "Tap to Spin"}
               </span>
             </motion.button>
@@ -132,47 +123,61 @@ export default function Wheel() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 z-20 bg-gradient-to-b from-[#5a7a9a]/98 to-[#3d4a6b]/98 flex flex-col p-4"
+              className="absolute inset-0 z-30 flex flex-col p-4"
+              style={{
+                backgroundImage: `url(${forestBackground})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
             >
-              <div className="text-center mb-4 pt-4">
-                <h2 className="text-lg font-bold text-white uppercase tracking-widest">Your Fairy Tip</h2>
-                <p className="text-white/80 text-xs mt-1">A little nudge of kindness just for you</p>
-              </div>
-
-              <div className="flex-1 flex flex-col items-center justify-center gap-4">
-                <motion.div
-                  initial={{ scale: 0.9, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.2 }}
-                  className="w-full max-w-[320px] bg-white/95 rounded-2xl p-5 shadow-2xl"
-                >
-                  <div className="text-xs font-bold uppercase tracking-widest text-purple-600 mb-3">
-                    Today's Self-Care
-                  </div>
-                  <p className="text-gray-800 text-base leading-relaxed" style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontSize: "1.3rem" }}>
-                    {currentTip}
+              <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
+              
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="text-center mb-6 pt-8">
+                  <h2 className="text-xl font-bold text-white uppercase tracking-widest drop-shadow-lg">
+                    Your Self-Care Tip
+                  </h2>
+                  <p className="text-white/90 text-sm mt-2 drop-shadow-md">
+                    A little nudge of kindness just for you ✨
                   </p>
-                </motion.div>
+                </div>
 
-                <div className="flex gap-3 mt-4">
-                  <motion.button
-                    onClick={spinAgain}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-5 py-2.5 rounded-full bg-gradient-to-br from-pink-100 to-pink-300 text-pink-900 shadow-lg flex items-center gap-2 font-semibold text-sm uppercase tracking-wide"
-                    data-testid="button-spin-again"
+                <div className="flex-1 flex flex-col items-center justify-center gap-6">
+                  <motion.div
+                    initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                    className="w-full max-w-[320px] bg-white/95 rounded-2xl p-6 shadow-2xl border-2 border-amber-200/50"
                   >
-                    <RotateCcw className="w-4 h-4" />
-                    Spin Again
-                  </motion.button>
-                  <motion.button
-                    onClick={closeTip}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-5 py-2.5 rounded-full bg-gray-800/90 text-white shadow-lg flex items-center gap-2 font-semibold text-sm uppercase tracking-wide"
-                    data-testid="button-close-tip"
-                  >
-                    <X className="w-4 h-4" />
-                    Close
-                  </motion.button>
+                    <div className="text-xs font-bold uppercase tracking-widest text-amber-600 mb-4 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4" />
+                      Today's Self-Care
+                    </div>
+                    <p className="text-gray-800 leading-relaxed" style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontSize: "1.4rem" }}>
+                      {currentTip}
+                    </p>
+                  </motion.div>
+
+                  <div className="flex gap-3 mt-2">
+                    <motion.button
+                      onClick={spinAgain}
+                      whileTap={{ scale: 0.95 }}
+                      className="px-6 py-3 rounded-full bg-gradient-to-br from-amber-100 to-amber-300 text-amber-900 shadow-lg flex items-center gap-2 font-semibold text-sm uppercase tracking-wide border-2 border-amber-400/50"
+                      data-testid="button-spin-again"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      Spin Again
+                    </motion.button>
+                    <motion.button
+                      onClick={closeTip}
+                      whileTap={{ scale: 0.95 }}
+                      className="px-6 py-3 rounded-full bg-gray-800/90 text-white shadow-lg flex items-center gap-2 font-semibold text-sm uppercase tracking-wide border border-white/20"
+                      data-testid="button-close-tip"
+                    >
+                      <X className="w-4 h-4" />
+                      Close
+                    </motion.button>
+                  </div>
                 </div>
               </div>
             </motion.div>
