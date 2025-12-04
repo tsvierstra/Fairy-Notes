@@ -4,7 +4,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Droplets, Heart, Footprints, Sparkles } from "lucide-react";
 import BottomMenu from "@/components/BottomMenu";
 import gardenImage from "@assets/A1187E40-23B5-471F-8266-4DEABA48A1FD_1764814061906.png";
-import backgroundImage from "@assets/EBEC9FEB-3B4F-4CCB-B449-74C65441DEB0_1764814764525.png";
 
 const HABITS = [
   {
@@ -88,24 +87,9 @@ export default function Garden() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#c7f4ff] via-[#f6ffe5] to-[#ffe8c9] flex items-center justify-center p-2">
-      <div className="w-full max-w-[390px] min-h-[720px] rounded-[26px] shadow-2xl overflow-hidden relative flex flex-col">
-        <img 
-          src={backgroundImage}
-          alt="Background"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20" />
-        
-        <div className="relative z-10 text-center pt-4 pb-2 px-4">
-          <h1 className="text-xl font-bold uppercase tracking-widest text-[#2f3a22] drop-shadow-sm">
-            Garden Growth
-          </h1>
-          <p className="text-sm text-[#2f3a22]/90 mt-1 drop-shadow-sm">
-            Complete habits to grow your flowers
-          </p>
-        </div>
+      <div className="w-full max-w-[390px] min-h-[720px] rounded-[26px] bg-gradient-to-b from-[#f7fff7] via-[#fdfbf4] to-[#fbe9dd] shadow-2xl overflow-hidden relative flex flex-col">
 
-        <div className="relative z-10 flex-1 mx-3 mb-2 rounded-[20px] overflow-hidden">
+        <div className="relative z-10 flex-1 mx-3 mt-4 mb-2 rounded-[20px] overflow-hidden">
           <img 
             src={gardenImage}
             alt="Garden"
