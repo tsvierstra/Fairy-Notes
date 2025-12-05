@@ -45,7 +45,7 @@ export default function BottomMenu() {
               className="absolute bottom-20 left-1/2 -translate-x-1/2 z-50"
             >
               <div className="bg-gradient-to-br from-purple-100/95 to-pink-100/95 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-4 shadow-2xl">
-                <div className="grid grid-cols-4 gap-3">
+                <div className="flex justify-center gap-2">
                   {secondaryItems.map((item) => {
                     const isActive = location === item.href;
                     const Icon = item.icon;
