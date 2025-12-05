@@ -254,8 +254,8 @@ export default function Period() {
         <img
           src="/images/fairy-rose.png"
           alt="Fairy"
-          className="absolute left-0 w-36 opacity-95 pointer-events-none z-20"
-          style={{ bottom: "15%", filter: "drop-shadow(0px 4px 8px rgba(0,0,0,0.25))" }}
+          className="absolute bottom-12 left-0 w-36 opacity-95 pointer-events-none"
+          style={{ filter: "drop-shadow(0px 4px 8px rgba(0,0,0,0.25))" }}
         />
 
         <BottomMenu />
