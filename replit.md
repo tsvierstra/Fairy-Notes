@@ -1,6 +1,6 @@
 # Fairy Notes
 
-A magical mobile-first planner app with eight main features: daily affirmations, task management (with habit tracker), journal entries, calendar events, self-help tips, floating lantern wishes, spinning wheel for self-care tips, and an animated garden growth tracker. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for tasks, pink for journal, cyan for calendar, yellow for tips, amber for wishes). Design is optimized for 390px width with compact layout.
+A magical mobile-first planner app with nine main features: daily affirmations, task management (with habit tracker), journal entries, calendar events, self-help tips, floating lantern wishes, spinning wheel for self-care tips, animated garden growth tracker, and period tracker. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for tasks, pink for journal, cyan for calendar, yellow for tips, amber for wishes, rose pink for period tracker). Design is optimized for 390px width with compact layout.
 
 # User Preferences
 
@@ -17,13 +17,16 @@ Lighter gradient colors at the top of each page (20% lighter).
 
 **Framework**: React with TypeScript running on Vite as the build tool and dev server.
 
-**Routing**: Uses Wouter for client-side routing. Six main routes:
+**Routing**: Uses Wouter for client-side routing. Nine main routes:
 - `/` - Home page with affirmations (teal theme)
 - `/tasks` - Task management page (purple theme)
 - `/journal` - Journal entries page (pink theme)
 - `/calendar` - Calendar events page (cyan theme)
 - `/tips` - Self-help tips page (yellow theme)
 - `/lantern` - Floating lantern wishes page (amber theme)
+- `/wheel` - Spinning wheel for self-care tips
+- `/garden` - Animated garden growth tracker
+- `/period` - Period tracker page (rose pink theme)
 
 **UI Component Library**: Shadcn UI with Radix UI primitives. Components follow the "new-york" style variant with neutral base colors and extensive use of Tailwind CSS with custom CSS variables for theming.
 
@@ -71,6 +74,8 @@ Lighter gradient colors at the top of each page (20% lighter).
 - `fairyCustomizations` table: Per-page fairy customization settings (glowColor, dressColor, wingColor, wingStyle)
 - `moodEntries` table: Daily mood tracking with date (unique), mood (emoji-based enum), and optional note
 - `wishes` table: Floating lantern wishes with text and createdAt timestamp
+- `habits` table: Habit tracking with habitId (unique), name, level (0-3), and count
+- `periodEntries` table: Period tracking with date (unique) and flowType (period/light/heavy enum)
 
 **Migration Strategy**: Schema defined in `shared/schema.ts` with migrations stored in `/migrations` directory. Uses `drizzle-kit push` for schema synchronization.
 
