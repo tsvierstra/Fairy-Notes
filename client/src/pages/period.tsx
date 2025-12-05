@@ -245,10 +245,6 @@ export default function Period() {
               </div>
             </div>
           </div>
-
-          <p className="text-center text-xs text-black/60">
-            Your data is saved privately on this device.
-          </p>
         </div>
 
         <img
