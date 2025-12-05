@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit, type PeriodEntry, type InsertPeriodEntry } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -45,10 +45,16 @@ export interface IStorage {
   getHabits(): Promise<Habit[]>;
   getHabit(habitId: string): Promise<Habit | undefined>;
   saveHabit(habit: InsertHabit): Promise<Habit>;
+  
+  // Period entry operations
+  getPeriodEntries(): Promise<PeriodEntry[]>;
+  getPeriodEntry(date: string): Promise<PeriodEntry | undefined>;
+  savePeriodEntry(entry: InsertPeriodEntry): Promise<PeriodEntry>;
+  deletePeriodEntry(date: string): Promise<boolean>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits, periodEntries } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -230,6 +236,35 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return result;
+  }
+
+  async getPeriodEntries(): Promise<PeriodEntry[]> {
+    return db.select().from(periodEntries).orderBy(desc(periodEntries.date));
+  }
+
+  async getPeriodEntry(date: string): Promise<PeriodEntry | undefined> {
+    const [entry] = await db.select().from(periodEntries).where(eq(periodEntries.date, date));
+    return entry || undefined;
+  }
+
+  async savePeriodEntry(entry: InsertPeriodEntry): Promise<PeriodEntry> {
+    const [result] = await db
+      .insert(periodEntries)
+      .values(entry)
+      .onConflictDoUpdate({
+        target: periodEntries.date,
+        set: { flowType: entry.flowType },
+      })
+      .returning();
+    return result;
+  }
+
+  async deletePeriodEntry(date: string): Promise<boolean> {
+    const result = await db
+      .delete(periodEntries)
+      .where(eq(periodEntries.date, date))
+      .returning();
+    return result.length > 0;
   }
 }
 

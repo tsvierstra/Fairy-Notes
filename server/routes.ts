@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema, insertHabitSchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema, insertHabitSchema, insertPeriodEntrySchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -325,6 +325,65 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error saving habit:", error);
       res.status(400).json({ error: "Invalid habit data" });
+    }
+  });
+
+  // Period entry routes
+  
+  // Get all period entries
+  app.get("/api/period", async (req, res) => {
+    try {
+      const entries = await storage.getPeriodEntries();
+      res.json(entries);
+    } catch (error) {
+      console.error("Error fetching period entries:", error);
+      res.status(500).json({ error: "Failed to fetch period entries" });
+    }
+  });
+
+  // Get period entry by date
+  app.get("/api/period/:date", async (req, res) => {
+    try {
+      const { date } = req.params;
+      const entry = await storage.getPeriodEntry(date);
+      if (!entry) {
+        res.json({ date, flowType: null });
+        return;
+      }
+      res.json(entry);
+    } catch (error) {
+      console.error("Error fetching period entry:", error);
+      res.status(500).json({ error: "Failed to fetch period entry" });
+    }
+  });
+
+  // Save period entry (upsert by date)
+  app.post("/api/period", async (req, res) => {
+    try {
+      const validatedEntry = insertPeriodEntrySchema.parse(req.body);
+      const entry = await storage.savePeriodEntry(validatedEntry);
+      res.status(201).json(entry);
+    } catch (error) {
+      console.error("Error saving period entry:", error);
+      res.status(400).json({ error: "Invalid period entry data" });
+    }
+  });
+
+  // Delete period entry
+  app.delete("/api/period/:date", async (req, res) => {
+    try {
+      const { date } = req.params;
+      const success = await storage.deletePeriodEntry(date);
+      
+      if (!success) {
+        res.status(404).json({ error: "Period entry not found" });
+        return;
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting period entry:", error);
+      res.status(500).json({ error: "Failed to delete period entry" });
     }
   });
 
