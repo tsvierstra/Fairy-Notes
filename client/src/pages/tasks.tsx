@@ -372,7 +372,7 @@ export default function Tasks() {
             </div>
 
             {/* Task List */}
-            <div className="flex-1 overflow-y-auto pr-1 mt-2 space-y-2 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+            <div className="flex-1 min-h-0 overflow-y-auto pr-1 mt-2 space-y-2 scrollbar-thin scrollbar-thumb-purple-300/30 scrollbar-track-transparent">
               <AnimatePresence mode="popLayout">
                 {isLoading ? (
                   <motion.div 
