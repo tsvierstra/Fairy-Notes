@@ -116,3 +116,16 @@ export const insertHabitSchema = createInsertSchema(habits).omit({
 
 export type InsertHabit = z.infer<typeof insertHabitSchema>;
 export type Habit = typeof habits.$inferSelect;
+
+export const periodEntries = pgTable("period_entries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  date: text("date").notNull().unique(),
+  flowType: text("flow_type", { enum: ["period", "light", "heavy"] }).notNull(),
+});
+
+export const insertPeriodEntrySchema = createInsertSchema(periodEntries).omit({
+  id: true,
+});
+
+export type InsertPeriodEntry = z.infer<typeof insertPeriodEntrySchema>;
+export type PeriodEntry = typeof periodEntries.$inferSelect;
