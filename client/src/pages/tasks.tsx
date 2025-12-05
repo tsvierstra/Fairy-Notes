@@ -282,7 +282,7 @@ export default function Tasks() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="relative w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 overflow-hidden"
+            className="relative w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 min-h-0"
           >
             {/* Seasonal Particles on Card */}
             <SeasonalParticles particleCount={8} />
@@ -290,7 +290,7 @@ export default function Tasks() {
             <h2 className="text-black text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
 
             {/* Add Task Input */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 flex-shrink-0">
               <div className="flex gap-2">
                 <input
                   type="text"
@@ -333,7 +333,7 @@ export default function Tasks() {
             </div>
 
             {/* Habit Tracker */}
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-2 space-y-1.5 flex-shrink-0">
               <span className="text-xs text-purple-200/60 font-medium pl-2">Daily Habits:</span>
               {HABITS.map((habit) => {
                 const state = getHabitState(habit.id);
