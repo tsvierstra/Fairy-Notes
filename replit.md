@@ -1,6 +1,6 @@
 # Fairy Notes
 
-A magical mobile-first planner app with nine main features: daily affirmations, task management (with habit tracker), journal entries, calendar events, self-help tips, floating lantern wishes, spinning wheel for self-care tips, animated garden growth tracker, and period tracker. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for tasks, pink for journal, cyan for calendar, yellow for tips, amber for wishes, rose pink for period tracker). Design is optimized for 390px width with compact layout.
+A magical mobile-first planner app with ten main features: daily affirmations, bullet journal weekly spread (with daily task columns, habit tracker grid, and notes), journal entries with mood/sleep tracking, calendar events, self-help tips, floating lantern wishes, spinning wheel for self-care, animated garden growth tracker, period tracker, and food journal. Each section features a unique fairy character with customizable visual effects. The app uses a fairy-themed aesthetic with pastel color schemes (teal for affirmations, purple for weekly spread, pink for journal, cyan for calendar, yellow for tips, amber for wishes and food, rose pink for period tracker). Design is optimized for 390px width with compact layout.
 
 # User Preferences
 
@@ -17,16 +17,17 @@ Lighter gradient colors at the top of each page (20% lighter).
 
 **Framework**: React with TypeScript running on Vite as the build tool and dev server.
 
-**Routing**: Uses Wouter for client-side routing. Nine main routes:
+**Routing**: Uses Wouter for client-side routing. Ten main routes:
 - `/` - Home page with affirmations (teal theme)
-- `/tasks` - Task management page (purple theme)
-- `/journal` - Journal entries page (pink theme)
+- `/tasks` - Bullet journal weekly spread (purple theme) with daily task columns, habit tracker grid, and notes
+- `/journal` - Journal entries page with mood/sleep tracking (pink theme)
 - `/calendar` - Calendar events page (cyan theme)
 - `/tips` - Self-help tips page (yellow theme)
 - `/lantern` - Floating lantern wishes page (amber theme)
 - `/wheel` - Spinning wheel for self-care tips
 - `/garden` - Animated garden growth tracker
 - `/period` - Period tracker page (rose pink theme)
+- `/food` - Food journal for meal tracking (amber theme)
 
 **UI Component Library**: Shadcn UI with Radix UI primitives. Components follow the "new-york" style variant with neutral base colors and extensive use of Tailwind CSS with custom CSS variables for theming.
 
@@ -76,6 +77,10 @@ Lighter gradient colors at the top of each page (20% lighter).
 - `wishes` table: Floating lantern wishes with text and createdAt timestamp
 - `habits` table: Habit tracking with habitId (unique), name, level (0-3), and count
 - `periodEntries` table: Period tracking with date (unique) and flowType (period/light/heavy enum)
+- `habitCompletions` table: Daily habit completion tracking with habitName and date
+- `weeklyTasks` table: Tasks for weekly spread with text, date, and completion status
+- `notes` table: Weekly notes with text, done status, and weekStart (for week-scoping)
+- `foodEntries` table: Food journal entries with date, mealType (breakfast/lunch/dinner/snack), foodName, calories, and notes
 
 **Migration Strategy**: Schema defined in `shared/schema.ts` with migrations stored in `/migrations` directory. Uses `drizzle-kit push` for schema synchronization.
 
