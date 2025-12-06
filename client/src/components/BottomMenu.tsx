@@ -3,10 +3,12 @@ import { Link, useLocation } from "wouter";
 import { Sparkles, ListTodo, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Flower2, Heart, MoreHorizontal, X, UtensilsCrossed } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { useVisualViewportOffset } from "@/hooks/useVisualViewportOffset";
 
 export default function BottomMenu() {
   const [location] = useLocation();
   const [showMore, setShowMore] = useState(false);
+  const keyboardOffset = useVisualViewportOffset();
 
   const primaryItems = [
     { href: "/calendar", icon: CalendarDays, label: "Calendar" },
@@ -90,7 +92,10 @@ export default function BottomMenu() {
         )}
       </AnimatePresence>
 
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[95%] max-w-[340px] z-50">
+      <div 
+        className="absolute bottom-4 left-1/2 w-[95%] max-w-[340px] z-50 transition-transform duration-100"
+        style={{ transform: `translateX(-50%) translateY(-${keyboardOffset}px)` }}
+      >
         <div className="flex items-center justify-around bg-amber-50/95 backdrop-blur-xl border border-amber-200/30 rounded-full px-3 py-1.5 shadow-2xl">
           {primaryItems.map((item) => {
             const isActive = location === item.href;
