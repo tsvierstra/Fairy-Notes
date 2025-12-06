@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit, type PeriodEntry, type InsertPeriodEntry } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit, type PeriodEntry, type InsertPeriodEntry, type HabitCompletion, type InsertHabitCompletion, type WeeklyTask, type InsertWeeklyTask, type Note, type InsertNote } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -51,12 +51,28 @@ export interface IStorage {
   getPeriodEntry(date: string): Promise<PeriodEntry | undefined>;
   savePeriodEntry(entry: InsertPeriodEntry): Promise<PeriodEntry>;
   deletePeriodEntry(date: string): Promise<boolean>;
+  
+  // Habit completion operations
+  getHabitCompletions(): Promise<HabitCompletion[]>;
+  toggleHabitCompletion(habitName: string, date: string): Promise<boolean>;
+  
+  // Weekly task operations
+  getWeeklyTasks(): Promise<WeeklyTask[]>;
+  createWeeklyTask(task: InsertWeeklyTask): Promise<WeeklyTask>;
+  updateWeeklyTask(id: string, updates: Partial<InsertWeeklyTask>): Promise<WeeklyTask | undefined>;
+  deleteWeeklyTask(id: string): Promise<boolean>;
+  
+  // Notes operations
+  getNotes(): Promise<Note[]>;
+  createNote(note: InsertNote): Promise<Note>;
+  updateNote(id: string, updates: Partial<InsertNote>): Promise<Note | undefined>;
+  deleteNote(id: string): Promise<boolean>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits, periodEntries } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits, periodEntries, habitCompletions, weeklyTasks, notes } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 
 export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
@@ -263,6 +279,79 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(periodEntries)
       .where(eq(periodEntries.date, date))
+      .returning();
+    return result.length > 0;
+  }
+
+  async getHabitCompletions(): Promise<HabitCompletion[]> {
+    return db.select().from(habitCompletions);
+  }
+
+  async toggleHabitCompletion(habitName: string, date: string): Promise<boolean> {
+    const [existing] = await db
+      .select()
+      .from(habitCompletions)
+      .where(and(eq(habitCompletions.habitName, habitName), eq(habitCompletions.date, date)));
+    
+    if (existing) {
+      await db
+        .delete(habitCompletions)
+        .where(eq(habitCompletions.id, existing.id));
+      return false;
+    } else {
+      await db.insert(habitCompletions).values({ habitName, date });
+      return true;
+    }
+  }
+
+  async getWeeklyTasks(): Promise<WeeklyTask[]> {
+    return db.select().from(weeklyTasks);
+  }
+
+  async createWeeklyTask(task: InsertWeeklyTask): Promise<WeeklyTask> {
+    const [result] = await db.insert(weeklyTasks).values(task).returning();
+    return result;
+  }
+
+  async updateWeeklyTask(id: string, updates: Partial<InsertWeeklyTask>): Promise<WeeklyTask | undefined> {
+    const [task] = await db
+      .update(weeklyTasks)
+      .set(updates)
+      .where(eq(weeklyTasks.id, id))
+      .returning();
+    return task || undefined;
+  }
+
+  async deleteWeeklyTask(id: string): Promise<boolean> {
+    const result = await db
+      .delete(weeklyTasks)
+      .where(eq(weeklyTasks.id, id))
+      .returning();
+    return result.length > 0;
+  }
+
+  async getNotes(): Promise<Note[]> {
+    return db.select().from(notes);
+  }
+
+  async createNote(note: InsertNote): Promise<Note> {
+    const [result] = await db.insert(notes).values(note).returning();
+    return result;
+  }
+
+  async updateNote(id: string, updates: Partial<InsertNote>): Promise<Note | undefined> {
+    const [result] = await db
+      .update(notes)
+      .set(updates)
+      .where(eq(notes.id, id))
+      .returning();
+    return result || undefined;
+  }
+
+  async deleteNote(id: string): Promise<boolean> {
+    const result = await db
+      .delete(notes)
+      .where(eq(notes.id, id))
       .returning();
     return result.length > 0;
   }
