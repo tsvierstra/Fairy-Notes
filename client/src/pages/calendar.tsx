@@ -190,7 +190,7 @@ export default function Calendar() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-teal-200/40 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#e6f8fb] to-[#8be5ef] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b8eff5] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[min(100svh,700px)] bg-gradient-to-b from-[#e6f8fb] to-[#8be5ef] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b8eff5] ring-1 ring-white/20">
         
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(15)].map((_, i) => (
