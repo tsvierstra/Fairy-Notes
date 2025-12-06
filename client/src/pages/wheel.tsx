@@ -66,10 +66,12 @@ export default function Wheel() {
             <h1 className="text-2xl font-bold text-white drop-shadow-lg" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
               Self-Care Wheel
             </h1>
-            <p className="text-white/90 text-sm mt-1 drop-shadow-md">Tap the mushroom to spin!</p>
+            <p className="text-white text-sm mt-2 px-4 py-1.5 bg-black/40 backdrop-blur-sm rounded-full inline-block">
+              Tap the mushroom to spin!
+            </p>
           </div>
 
-          <div className="flex-1 flex items-center justify-center w-full px-4 mt-4">
+          <div className="flex-1 flex items-center justify-center w-full px-4 -mt-[10%]">
             <div className="relative">
               <img 
                 src={pointerImage}
@@ -161,7 +163,7 @@ export default function Wheel() {
                     </p>
                   </motion.div>
 
-                  <div className="flex gap-3 mt-2 mb-24">
+                  <div className="flex gap-3 mt-2 mb-32">
                     <motion.button
                       onClick={closeTip}
                       whileTap={{ scale: 0.95 }}
