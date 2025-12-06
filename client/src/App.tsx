@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Tasks from "@/pages/tasks";
+import Weekly from "@/pages/weekly";
 import Journal from "@/pages/journal";
 import Calendar from "@/pages/calendar";
 import Tips from "@/pages/tips";
@@ -19,6 +20,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/tasks" component={Tasks} />
+      <Route path="/weekly" component={Weekly} />
       <Route path="/journal" component={Journal} />
       <Route path="/calendar" component={Calendar} />
       <Route path="/tips" component={Tips} />

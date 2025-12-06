@@ -63,7 +63,7 @@ export interface IStorage {
   deleteWeeklyTask(id: string): Promise<boolean>;
   
   // Notes operations
-  getNotes(): Promise<Note[]>;
+  getNotes(weekStart?: string): Promise<Note[]>;
   createNote(note: InsertNote): Promise<Note>;
   updateNote(id: string, updates: Partial<InsertNote>): Promise<Note | undefined>;
   deleteNote(id: string): Promise<boolean>;
@@ -330,7 +330,10 @@ export class DatabaseStorage implements IStorage {
     return result.length > 0;
   }
 
-  async getNotes(): Promise<Note[]> {
+  async getNotes(weekStart?: string): Promise<Note[]> {
+    if (weekStart) {
+      return db.select().from(notes).where(eq(notes.weekStart, weekStart));
+    }
     return db.select().from(notes);
   }
 

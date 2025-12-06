@@ -479,10 +479,11 @@ export async function registerRoutes(
 
   // Notes routes
   
-  // Get all notes
+  // Get notes for a specific week
   app.get("/api/notes", async (req, res) => {
     try {
-      const notes = await storage.getNotes();
+      const { weekStart } = req.query;
+      const notes = await storage.getNotes(weekStart as string | undefined);
       res.json(notes);
     } catch (error) {
       console.error("Error fetching notes:", error);

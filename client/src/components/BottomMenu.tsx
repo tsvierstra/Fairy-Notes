@@ -10,7 +10,7 @@ export default function BottomMenu() {
 
   const primaryItems = [
     { href: "/calendar", icon: CalendarDays, label: "Calendar" },
-    { href: "/tasks", icon: ListTodo, label: "Tasks" },
+    { href: "/weekly", icon: ListTodo, label: "Weekly" },
     { href: "/journal", icon: BookHeart, label: "Journal" },
     { href: "/", icon: Sparkles, label: "Affirm" },
     { href: "/garden", icon: Flower2, label: "Garden" },

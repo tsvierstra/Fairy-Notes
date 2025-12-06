@@ -161,6 +161,7 @@ export const notes = pgTable("notes", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   text: text("text").notNull(),
   done: boolean("done").notNull().default(false),
+  weekStart: text("week_start").notNull(),
 });
 
 export const insertNoteSchema = createInsertSchema(notes).omit({
