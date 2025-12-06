@@ -5,6 +5,7 @@ import forestBackground from "@assets/5AD5FC9C-2D27-4591-AA7D-5F8F86432924_17648
 import wheelImage from "@assets/EDFA9573-E8B2-4200-A6AE-1F6179E0A8CB_1764810278684.png";
 import pointerImage from "@assets/D14C2AA3-9990-4932-8C48-487E3C2659A0_1764811660461.png";
 import fairyImage from "@assets/2F10D1D6-80EC-4C3C-B92C-A6E4E09AF50A_1764729356450.png";
+import mushroomImage from "@assets/B8473BF0-07CF-4F96-9AF4-6DE55C0D2915_1765029889703.png";
 import BottomMenu from "@/components/BottomMenu";
 
 const tips = [
@@ -100,31 +101,28 @@ export default function Wheel() {
             </div>
           </div>
 
-          <div className="w-full px-6 pb-24 pt-2 flex flex-col items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="w-[100px] h-[100px] mb-2"
-            >
-              <img 
-                src={fairyImage}
-                alt="Fairy"
-                className="w-full h-full object-contain drop-shadow-[0_5px_15px_rgba(0,0,0,0.3)]"
-              />
-            </motion.div>
-            <motion.button
-              onClick={spinWheel}
-              disabled={isSpinning}
-              whileTap={{ scale: 0.95 }}
-              className="w-full py-3.5 rounded-full bg-gradient-to-br from-amber-100 to-amber-300 text-amber-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed border-2 border-amber-400/50"
-              data-testid="button-spin-wheel"
-            >
-              <Sparkles className="w-5 h-5 mr-2" />
-              <span className="text-base font-bold uppercase tracking-wide">
-                {isSpinning ? "Spinning..." : "Tap to Spin"}
-              </span>
-            </motion.button>
-          </div>
+          <motion.button
+            onClick={spinWheel}
+            disabled={isSpinning}
+            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.05 }}
+            className="absolute bottom-24 right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
+            data-testid="button-spin-wheel"
+          >
+            <motion.img
+              src={mushroomImage}
+              alt="Tap mushroom to spin"
+              className="w-28 h-28 object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.4)]"
+              animate={isSpinning ? { 
+                y: [0, -5, 0],
+                rotate: [0, -3, 3, 0]
+              } : {}}
+              transition={isSpinning ? { 
+                duration: 0.5,
+                repeat: Infinity
+              } : {}}
+            />
+          </motion.button>
         </div>
 
         <AnimatePresence>
