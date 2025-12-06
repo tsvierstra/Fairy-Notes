@@ -71,7 +71,7 @@ export default function Wheel() {
             </p>
           </div>
 
-          <div className="flex-1 flex items-center justify-center w-full px-4 -mt-[10%]">
+          <div className="flex-1 flex items-center justify-center w-full px-4 -mt-[20%]">
             <div className="relative">
               <img 
                 src={pointerImage}
@@ -109,7 +109,7 @@ export default function Wheel() {
             <motion.img
               src={mushroomImage}
               alt="Tap mushroom to spin"
-              className="w-28 h-28 object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.4)]"
+              className="w-28 h-28 object-contain"
               animate={isSpinning ? { 
                 y: [0, -5, 0],
                 rotate: [0, -3, 3, 0]
