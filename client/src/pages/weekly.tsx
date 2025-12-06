@@ -1,13 +1,11 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Check, Sparkles, Palette, ChevronLeft, ChevronRight, Droplets, Heart, Footprints, Circle, StickyNote } from "lucide-react";
-import fairyImage from "@assets/BE1E0D61-DA00-444A-A13D-0B6E0836C136_1764727971813.png";
+import { Plus, Trash2, Check, Sparkles, ChevronLeft, ChevronRight, Droplets, Heart, Footprints, StickyNote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
-import FairyCustomizer from "@/components/FairyCustomizer";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format, startOfWeek, addDays, addWeeks, subWeeks, isSameDay, parseISO } from "date-fns";
-import type { FairyCustomization, Habit, HabitCompletion, WeeklyTask, Note } from "@shared/schema";
+import type { Habit, HabitCompletion, WeeklyTask, Note } from "@shared/schema";
 
 const HABITS = [
   { id: "water", name: "Water", icon: Droplets, color: "bg-blue-400" },
@@ -22,8 +20,7 @@ export default function Weekly() {
   const [currentWeekStart, setCurrentWeekStart] = useState(() => 
     startOfWeek(new Date(), { weekStartsOn: 1 })
   );
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
-  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+    const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [newTaskText, setNewTaskText] = useState("");
   const [newNoteText, setNewNoteText] = useState("");
 
@@ -31,15 +28,6 @@ export default function Weekly() {
     Array.from({ length: 7 }, (_, i) => addDays(currentWeekStart, i)),
     [currentWeekStart]
   );
-
-  const { data: customization } = useQuery<FairyCustomization>({
-    queryKey: ["fairy-customization", "tasks"],
-    queryFn: async () => {
-      const res = await fetch("/api/fairy-customizations/tasks");
-      if (!res.ok) throw new Error("Failed to fetch customization");
-      return res.json();
-    },
-  });
 
   const { data: habits = [] } = useQuery<Habit[]>({
     queryKey: ["/api/habits"],
@@ -275,44 +263,10 @@ export default function Weekly() {
 
       <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#e6d5f5] to-[#a288c4] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b99bdb] ring-1 ring-white/20">
         
-        <div className="absolute inset-0 pointer-events-none">
-          {[...Array(10)].map((_, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0.2, scale: 0.5 }}
-              animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.5, 1, 0.5] }}
-              transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_8px_white]"
-              style={{
-                top: `${Math.random() * 80 + 10}%`,
-                left: `${Math.random() * 80 + 10}%`,
-              }}
-            />
-          ))}
-        </div>
-
+        
         <div className="relative z-10 flex flex-col p-3 h-full">
           
-          <div className="flex items-center justify-between mb-2">
-            <div className="relative w-14 h-14">
-              <div 
-                className="absolute inset-0 rounded-full blur-xl opacity-30"
-                style={{ backgroundColor: customization?.glowColor || "#ede9fe" }}
-              />
-              <img 
-                src={fairyImage} 
-                alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-lg"
-              />
-              <button
-                onClick={() => setIsCustomizerOpen(true)}
-                className="absolute -bottom-1 -right-1 w-5 h-5 bg-white/90 rounded-full shadow-lg flex items-center justify-center"
-                data-testid="button-customize-fairy-weekly"
-              >
-                <Palette className="w-3 h-3 text-purple-600" />
-              </button>
-            </div>
-            
+          <div className="flex items-center justify-center mb-2">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => navigateWeek('prev')}
@@ -332,13 +286,11 @@ export default function Weekly() {
                 <ChevronRight className="w-4 h-4 text-black" />
               </button>
             </div>
-            
-            <div className="w-14" />
           </div>
 
           <h1 className="text-center text-lg font-bold text-black tracking-wide mb-2">Weekly Spread</h1>
 
-          <div className="flex-1 bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-2 mb-14 overflow-hidden flex flex-col">
+          <div className="flex-1 bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-2 mb-14 -mt-[3%] overflow-hidden flex flex-col">
             
             <div className="mb-2">
               <div className="flex items-center gap-1 mb-1.5">
@@ -556,12 +508,6 @@ export default function Weekly() {
         
         <BottomMenu />
       </div>
-
-      <FairyCustomizer
-        page="tasks"
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-      />
     </div>
   );
 }
