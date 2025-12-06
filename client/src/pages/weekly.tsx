@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Check, Sparkles, ChevronLeft, ChevronRight, Droplets, Heart, Footprints, StickyNote } from "lucide-react";
+import { Plus, Trash2, Check, Sparkles, ChevronLeft, ChevronRight, Droplets, Heart, Footprints, Circle, StickyNote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
