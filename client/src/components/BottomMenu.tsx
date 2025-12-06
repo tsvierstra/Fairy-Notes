@@ -93,8 +93,7 @@ export default function BottomMenu() {
       </AnimatePresence>
 
       <div 
-        className="absolute bottom-4 left-1/2 w-[95%] max-w-[340px] z-50 transition-transform duration-100"
-        style={{ transform: `translateX(-50%) translateY(-${keyboardOffset}px)` }}
+        className={`absolute bottom-4 left-1/2 -translate-x-1/2 w-[95%] max-w-[340px] z-50 transition-opacity duration-200 ${keyboardOffset > 50 ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
       >
         <div className="flex items-center justify-around bg-amber-50/95 backdrop-blur-xl border border-amber-200/30 rounded-full px-3 py-1.5 shadow-2xl">
           {primaryItems.map((item) => {
