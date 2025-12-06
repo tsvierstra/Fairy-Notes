@@ -129,3 +129,43 @@ export const insertPeriodEntrySchema = createInsertSchema(periodEntries).omit({
 
 export type InsertPeriodEntry = z.infer<typeof insertPeriodEntrySchema>;
 export type PeriodEntry = typeof periodEntries.$inferSelect;
+
+export const habitCompletions = pgTable("habit_completions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  habitName: text("habit_name").notNull(),
+  date: text("date").notNull(),
+});
+
+export const insertHabitCompletionSchema = createInsertSchema(habitCompletions).omit({
+  id: true,
+});
+
+export type InsertHabitCompletion = z.infer<typeof insertHabitCompletionSchema>;
+export type HabitCompletion = typeof habitCompletions.$inferSelect;
+
+export const weeklyTasks = pgTable("weekly_tasks", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  text: text("text").notNull(),
+  date: text("date").notNull(),
+  done: boolean("done").notNull().default(false),
+});
+
+export const insertWeeklyTaskSchema = createInsertSchema(weeklyTasks).omit({
+  id: true,
+});
+
+export type InsertWeeklyTask = z.infer<typeof insertWeeklyTaskSchema>;
+export type WeeklyTask = typeof weeklyTasks.$inferSelect;
+
+export const notes = pgTable("notes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  text: text("text").notNull(),
+  done: boolean("done").notNull().default(false),
+});
+
+export const insertNoteSchema = createInsertSchema(notes).omit({
+  id: true,
+});
+
+export type InsertNote = z.infer<typeof insertNoteSchema>;
+export type Note = typeof notes.$inferSelect;
