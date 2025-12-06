@@ -35,7 +35,7 @@ export default function BottomMenu() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
+              className="absolute inset-0 bg-black/20 backdrop-blur-sm z-40"
               onClick={() => setShowMore(false)}
             />
             <motion.div
@@ -43,7 +43,7 @@ export default function BottomMenu() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
               transition={{ type: "spring", bounce: 0.3, duration: 0.4 }}
-              className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50"
+              className="absolute bottom-20 left-1/2 -translate-x-1/2 z-50"
             >
               <div className="bg-gradient-to-br from-purple-100/95 to-pink-100/95 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-4 shadow-2xl">
                 <div className="flex justify-center gap-2">
@@ -90,7 +90,7 @@ export default function BottomMenu() {
         )}
       </AnimatePresence>
 
-      <div className="shrink-0 w-full flex justify-center pb-4 pt-2 mt-auto">
+      <div className="sticky bottom-0 left-0 right-0 z-50 mt-auto pb-4 pt-2 flex justify-center">
         <div className="w-[95%] max-w-[340px]">
           <div className="flex items-center justify-around bg-amber-50/95 backdrop-blur-xl border border-amber-200/30 rounded-full px-3 py-1.5 shadow-2xl">
             {primaryItems.map((item) => {
