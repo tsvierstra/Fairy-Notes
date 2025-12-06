@@ -13,7 +13,7 @@ export default function BottomMenu() {
     { href: "/weekly", icon: ListTodo, label: "Weekly" },
     { href: "/journal", icon: BookHeart, label: "Journal" },
     { href: "/", icon: Sparkles, label: "Affirm" },
-    { href: "/garden", icon: Flower2, label: "Garden" },
+    { href: "/tips", icon: Lightbulb, label: "Tips" },
   ];
 
   const secondaryItems = [
@@ -21,7 +21,7 @@ export default function BottomMenu() {
     { href: "/wheel", icon: Disc, label: "Wheel" },
     { href: "/period", icon: Heart, label: "Period" },
     { href: "/food", icon: UtensilsCrossed, label: "Food" },
-    { href: "/tips", icon: Lightbulb, label: "Tips" },
+    { href: "/garden", icon: Flower2, label: "Garden" },
   ];
 
   const isSecondaryActive = secondaryItems.some(item => item.href === location);
