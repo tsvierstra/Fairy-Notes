@@ -178,7 +178,7 @@ export default function Journal() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#fcdcec] to-[#ed9dc2] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7a5c1] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[min(100svh,700px)] bg-gradient-to-b from-[#fcdcec] to-[#ed9dc2] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7a5c1] ring-1 ring-white/20">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
