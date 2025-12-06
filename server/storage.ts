@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit, type PeriodEntry, type InsertPeriodEntry, type HabitCompletion, type InsertHabitCompletion, type WeeklyTask, type InsertWeeklyTask, type Note, type InsertNote } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit, type PeriodEntry, type InsertPeriodEntry, type HabitCompletion, type InsertHabitCompletion, type WeeklyTask, type InsertWeeklyTask, type Note, type InsertNote, type FoodEntry, type InsertFoodEntry } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -67,10 +67,16 @@ export interface IStorage {
   createNote(note: InsertNote): Promise<Note>;
   updateNote(id: string, updates: Partial<InsertNote>): Promise<Note | undefined>;
   deleteNote(id: string): Promise<boolean>;
+  
+  // Food entry operations
+  getFoodEntries(date?: string): Promise<FoodEntry[]>;
+  createFoodEntry(entry: InsertFoodEntry): Promise<FoodEntry>;
+  updateFoodEntry(id: string, updates: Partial<InsertFoodEntry>): Promise<FoodEntry | undefined>;
+  deleteFoodEntry(id: string): Promise<boolean>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits, periodEntries, habitCompletions, weeklyTasks, notes } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits, periodEntries, habitCompletions, weeklyTasks, notes, foodEntries } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
 
@@ -355,6 +361,35 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(notes)
       .where(eq(notes.id, id))
+      .returning();
+    return result.length > 0;
+  }
+
+  async getFoodEntries(date?: string): Promise<FoodEntry[]> {
+    if (date) {
+      return db.select().from(foodEntries).where(eq(foodEntries.date, date));
+    }
+    return db.select().from(foodEntries).orderBy(desc(foodEntries.date));
+  }
+
+  async createFoodEntry(entry: InsertFoodEntry): Promise<FoodEntry> {
+    const [result] = await db.insert(foodEntries).values(entry).returning();
+    return result;
+  }
+
+  async updateFoodEntry(id: string, updates: Partial<InsertFoodEntry>): Promise<FoodEntry | undefined> {
+    const [result] = await db
+      .update(foodEntries)
+      .set(updates)
+      .where(eq(foodEntries.id, id))
+      .returning();
+    return result || undefined;
+  }
+
+  async deleteFoodEntry(id: string): Promise<boolean> {
+    const result = await db
+      .delete(foodEntries)
+      .where(eq(foodEntries.id, id))
       .returning();
     return result.length > 0;
   }

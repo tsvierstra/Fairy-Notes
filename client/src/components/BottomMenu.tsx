@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Sparkles, ListTodo, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Flower2, Heart, MoreHorizontal, X } from "lucide-react";
+import { Sparkles, ListTodo, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Flower2, Heart, MoreHorizontal, X, UtensilsCrossed } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -20,6 +20,7 @@ export default function BottomMenu() {
     { href: "/lantern", icon: Flame, label: "Wishes" },
     { href: "/wheel", icon: Disc, label: "Wheel" },
     { href: "/period", icon: Heart, label: "Period" },
+    { href: "/food", icon: UtensilsCrossed, label: "Food" },
     { href: "/tips", icon: Lightbulb, label: "Tips" },
   ];
 

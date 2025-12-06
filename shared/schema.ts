@@ -170,3 +170,18 @@ export const insertNoteSchema = createInsertSchema(notes).omit({
 
 export type InsertNote = z.infer<typeof insertNoteSchema>;
 export type Note = typeof notes.$inferSelect;
+
+export const foodEntries = pgTable("food_entries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  date: text("date").notNull(),
+  mealType: text("meal_type", { enum: ["breakfast", "lunch", "dinner", "snack"] }).notNull(),
+  foodName: text("food_name").notNull(),
+  notes: text("notes"),
+});
+
+export const insertFoodEntrySchema = createInsertSchema(foodEntries).omit({
+  id: true,
+});
+
+export type InsertFoodEntry = z.infer<typeof insertFoodEntrySchema>;
+export type FoodEntry = typeof foodEntries.$inferSelect;

@@ -252,6 +252,7 @@ export default function Weekly() {
     createNoteMutation.mutate({
       text: newNoteText,
       done: false,
+      weekStart: weekStartStr,
     });
     setNewNoteText("");
   };
@@ -538,7 +539,7 @@ export default function Weekly() {
                     onClick={() => {
                       const text = prompt("Enter note:");
                       if (text) {
-                        createNoteMutation.mutate({ text, done: false });
+                        createNoteMutation.mutate({ text, done: false, weekStart: weekStartStr });
                       }
                     }}
                     className="inline-flex items-center gap-0.5 bg-purple-400/30 rounded-full px-2 py-0.5 text-[9px] text-white/70 hover:bg-purple-400/50 transition-colors"

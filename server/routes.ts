@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema, insertHabitSchema, insertPeriodEntrySchema, insertWeeklyTaskSchema, insertNoteSchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema, insertHabitSchema, insertPeriodEntrySchema, insertWeeklyTaskSchema, insertNoteSchema, insertFoodEntrySchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -536,6 +536,68 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error deleting note:", error);
       res.status(500).json({ error: "Failed to delete note" });
+    }
+  });
+
+  // Food entry routes
+  
+  // Get food entries (optionally by date)
+  app.get("/api/food", async (req, res) => {
+    try {
+      const { date } = req.query;
+      const entries = await storage.getFoodEntries(date as string | undefined);
+      res.json(entries);
+    } catch (error) {
+      console.error("Error fetching food entries:", error);
+      res.status(500).json({ error: "Failed to fetch food entries" });
+    }
+  });
+
+  // Create a food entry
+  app.post("/api/food", async (req, res) => {
+    try {
+      const validatedEntry = insertFoodEntrySchema.parse(req.body);
+      const entry = await storage.createFoodEntry(validatedEntry);
+      res.status(201).json(entry);
+    } catch (error) {
+      console.error("Error creating food entry:", error);
+      res.status(400).json({ error: "Invalid food entry data" });
+    }
+  });
+
+  // Update a food entry
+  app.patch("/api/food/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const entry = await storage.updateFoodEntry(id, req.body);
+      
+      if (!entry) {
+        res.status(404).json({ error: "Food entry not found" });
+        return;
+      }
+      
+      res.json(entry);
+    } catch (error) {
+      console.error("Error updating food entry:", error);
+      res.status(400).json({ error: "Failed to update food entry" });
+    }
+  });
+
+  // Delete a food entry
+  app.delete("/api/food/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const success = await storage.deleteFoodEntry(id);
+      
+      if (!success) {
+        res.status(404).json({ error: "Food entry not found" });
+        return;
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting food entry:", error);
+      res.status(500).json({ error: "Failed to delete food entry" });
     }
   });
 
