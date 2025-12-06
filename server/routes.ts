@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema, insertHabitSchema, insertPeriodEntrySchema } from "@shared/schema";
+import { insertTaskSchema, insertJournalEntrySchema, insertCalendarEventSchema, insertFairyCustomizationSchema, insertMoodEntrySchema, insertWishSchema, insertHabitSchema, insertPeriodEntrySchema, insertWeeklyTaskSchema, insertNoteSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -384,6 +384,157 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error deleting period entry:", error);
       res.status(500).json({ error: "Failed to delete period entry" });
+    }
+  });
+
+  // Habit completion routes
+  
+  // Get all habit completions
+  app.get("/api/habit-completions", async (req, res) => {
+    try {
+      const completions = await storage.getHabitCompletions();
+      res.json(completions);
+    } catch (error) {
+      console.error("Error fetching habit completions:", error);
+      res.status(500).json({ error: "Failed to fetch habit completions" });
+    }
+  });
+
+  // Toggle habit completion for a date
+  app.post("/api/habit-completions/toggle", async (req, res) => {
+    try {
+      const { habitName, date } = req.body;
+      if (!habitName || !date) {
+        res.status(400).json({ error: "habitName and date are required" });
+        return;
+      }
+      const isCompleted = await storage.toggleHabitCompletion(habitName, date);
+      res.json({ habitName, date, completed: isCompleted });
+    } catch (error) {
+      console.error("Error toggling habit completion:", error);
+      res.status(500).json({ error: "Failed to toggle habit completion" });
+    }
+  });
+
+  // Weekly task routes
+  
+  // Get all weekly tasks
+  app.get("/api/weekly-tasks", async (req, res) => {
+    try {
+      const tasks = await storage.getWeeklyTasks();
+      res.json(tasks);
+    } catch (error) {
+      console.error("Error fetching weekly tasks:", error);
+      res.status(500).json({ error: "Failed to fetch weekly tasks" });
+    }
+  });
+
+  // Create a weekly task
+  app.post("/api/weekly-tasks", async (req, res) => {
+    try {
+      const validatedTask = insertWeeklyTaskSchema.parse(req.body);
+      const task = await storage.createWeeklyTask(validatedTask);
+      res.status(201).json(task);
+    } catch (error) {
+      console.error("Error creating weekly task:", error);
+      res.status(400).json({ error: "Invalid weekly task data" });
+    }
+  });
+
+  // Update a weekly task
+  app.patch("/api/weekly-tasks/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const task = await storage.updateWeeklyTask(id, req.body);
+      
+      if (!task) {
+        res.status(404).json({ error: "Weekly task not found" });
+        return;
+      }
+      
+      res.json(task);
+    } catch (error) {
+      console.error("Error updating weekly task:", error);
+      res.status(400).json({ error: "Failed to update weekly task" });
+    }
+  });
+
+  // Delete a weekly task
+  app.delete("/api/weekly-tasks/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const success = await storage.deleteWeeklyTask(id);
+      
+      if (!success) {
+        res.status(404).json({ error: "Weekly task not found" });
+        return;
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting weekly task:", error);
+      res.status(500).json({ error: "Failed to delete weekly task" });
+    }
+  });
+
+  // Notes routes
+  
+  // Get all notes
+  app.get("/api/notes", async (req, res) => {
+    try {
+      const notes = await storage.getNotes();
+      res.json(notes);
+    } catch (error) {
+      console.error("Error fetching notes:", error);
+      res.status(500).json({ error: "Failed to fetch notes" });
+    }
+  });
+
+  // Create a note
+  app.post("/api/notes", async (req, res) => {
+    try {
+      const validatedNote = insertNoteSchema.parse(req.body);
+      const note = await storage.createNote(validatedNote);
+      res.status(201).json(note);
+    } catch (error) {
+      console.error("Error creating note:", error);
+      res.status(400).json({ error: "Invalid note data" });
+    }
+  });
+
+  // Update a note
+  app.patch("/api/notes/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const note = await storage.updateNote(id, req.body);
+      
+      if (!note) {
+        res.status(404).json({ error: "Note not found" });
+        return;
+      }
+      
+      res.json(note);
+    } catch (error) {
+      console.error("Error updating note:", error);
+      res.status(400).json({ error: "Failed to update note" });
+    }
+  });
+
+  // Delete a note
+  app.delete("/api/notes/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const success = await storage.deleteNote(id);
+      
+      if (!success) {
+        res.status(404).json({ error: "Note not found" });
+        return;
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting note:", error);
+      res.status(500).json({ error: "Failed to delete note" });
     }
   });
 
