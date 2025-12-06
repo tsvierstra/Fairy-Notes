@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, X, RotateCcw } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import forestBackground from "@assets/5AD5FC9C-2D27-4591-AA7D-5F8F86432924_1764810278684.png";
 import wheelImage from "@assets/EDFA9573-E8B2-4200-A6AE-1F6179E0A8CB_1764810278684.png";
 import pointerImage from "@assets/D14C2AA3-9990-4932-8C48-487E3C2659A0_1764811660461.png";
-import fairyImage from "@assets/2F10D1D6-80EC-4C3C-B92C-A6E4E09AF50A_1764729356450.png";
 import mushroomImage from "@assets/B8473BF0-07CF-4F96-9AF4-6DE55C0D2915_1765029889703.png";
 import BottomMenu from "@/components/BottomMenu";
 
@@ -49,11 +48,6 @@ export default function Wheel() {
     setShowTip(false);
   };
 
-  const spinAgain = () => {
-    setShowTip(false);
-    setTimeout(spinWheel, 200);
-  };
-
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#8bc34a] to-[#4a7c31] p-4 font-sans relative overflow-hidden">
       
@@ -72,6 +66,7 @@ export default function Wheel() {
             <h1 className="text-2xl font-bold text-white drop-shadow-lg" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
               Self-Care Wheel
             </h1>
+            <p className="text-white/90 text-sm mt-1 drop-shadow-md">Tap the mushroom to spin!</p>
           </div>
 
           <div className="flex-1 flex items-center justify-center w-full px-4 mt-4">
@@ -106,7 +101,7 @@ export default function Wheel() {
             disabled={isSpinning}
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
-            className="absolute bottom-24 right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
+            className="absolute bottom-[26%] right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
             data-testid="button-spin-wheel"
           >
             <motion.img
@@ -166,24 +161,15 @@ export default function Wheel() {
                     </p>
                   </motion.div>
 
-                  <div className="flex gap-3 mt-2">
-                    <motion.button
-                      onClick={spinAgain}
-                      whileTap={{ scale: 0.95 }}
-                      className="px-6 py-3 rounded-full bg-gradient-to-br from-amber-100 to-amber-300 text-amber-900 shadow-lg flex items-center gap-2 font-semibold text-sm uppercase tracking-wide border-2 border-amber-400/50"
-                      data-testid="button-spin-again"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                      Spin Again
-                    </motion.button>
+                  <div className="flex gap-3 mt-2 mb-24">
                     <motion.button
                       onClick={closeTip}
                       whileTap={{ scale: 0.95 }}
-                      className="px-6 py-3 rounded-full bg-gray-800/90 text-white shadow-lg flex items-center gap-2 font-semibold text-sm uppercase tracking-wide border border-white/20"
+                      className="px-8 py-3 rounded-full bg-gray-800/90 text-white shadow-lg flex items-center gap-2 font-semibold text-sm uppercase tracking-wide border border-white/20"
                       data-testid="button-close-tip"
                     >
                       <X className="w-4 h-4" />
-                      Close
+                      Back
                     </motion.button>
                   </div>
                 </div>
