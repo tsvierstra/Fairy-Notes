@@ -178,10 +178,10 @@ export default function Journal() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[min(100svh,700px)] bg-gradient-to-b from-[#fcdcec] to-[#ed9dc2] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7a5c1] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] h-[min(100svh,700px)] bg-gradient-to-b from-[#fcdcec] to-[#ed9dc2] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f7a5c1] ring-1 ring-white/20 flex flex-col">
         
         {/* Decorative Sparkles */}
-        <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 pointer-events-none z-0">
           {[...Array(15)].map((_, i) => (
             <motion.div
               key={i}
@@ -197,7 +197,7 @@ export default function Journal() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col p-4 h-full">
+        <div className="relative z-10 flex flex-col p-4 flex-1 overflow-y-auto">
           
           {/* Header Section */}
           <motion.div 
@@ -354,7 +354,7 @@ export default function Journal() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-[#d85a8c]/50 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-4 mb-16"
+            className="bg-[#d85a8c]/50 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-4"
           >
             <Moon className="w-6 h-6 text-pink-100 flex-shrink-0" />
             <div className="flex-1 flex flex-col gap-2">

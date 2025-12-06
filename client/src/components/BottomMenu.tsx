@@ -3,12 +3,10 @@ import { Link, useLocation } from "wouter";
 import { Sparkles, ListTodo, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Flower2, Heart, MoreHorizontal, X, UtensilsCrossed } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { useVisualViewportOffset } from "@/hooks/useVisualViewportOffset";
 
 export default function BottomMenu() {
   const [location] = useLocation();
   const [showMore, setShowMore] = useState(false);
-  const keyboardOffset = useVisualViewportOffset();
 
   const primaryItems = [
     { href: "/calendar", icon: CalendarDays, label: "Calendar" },
@@ -37,7 +35,7 @@ export default function BottomMenu() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/20 backdrop-blur-sm z-40"
+              className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
               onClick={() => setShowMore(false)}
             />
             <motion.div
@@ -45,7 +43,7 @@ export default function BottomMenu() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
               transition={{ type: "spring", bounce: 0.3, duration: 0.4 }}
-              className="absolute bottom-20 left-1/2 -translate-x-1/2 z-50"
+              className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50"
             >
               <div className="bg-gradient-to-br from-purple-100/95 to-pink-100/95 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-4 shadow-2xl">
                 <div className="flex justify-center gap-2">
@@ -92,89 +90,89 @@ export default function BottomMenu() {
         )}
       </AnimatePresence>
 
-      <div 
-        className={`absolute bottom-4 left-1/2 -translate-x-1/2 w-[95%] max-w-[340px] z-50 transition-opacity duration-200 ${keyboardOffset > 50 ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-      >
-        <div className="flex items-center justify-around bg-amber-50/95 backdrop-blur-xl border border-amber-200/30 rounded-full px-3 py-1.5 shadow-2xl">
-          {primaryItems.map((item) => {
-            const isActive = location === item.href;
-            const Icon = item.icon;
-            
-            return (
-              <Link key={item.href} href={item.href}>
-                <div 
-                  className="relative flex flex-col items-center justify-center w-12 h-10 cursor-pointer group"
-                  data-testid={`nav-${item.label.toLowerCase()}`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeTab"
-                      className="absolute inset-0 bg-white/30 rounded-lg -z-10"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+      <div className="shrink-0 w-full flex justify-center pb-4 pt-2 mt-auto">
+        <div className="w-[95%] max-w-[340px]">
+          <div className="flex items-center justify-around bg-amber-50/95 backdrop-blur-xl border border-amber-200/30 rounded-full px-3 py-1.5 shadow-2xl">
+            {primaryItems.map((item) => {
+              const isActive = location === item.href;
+              const Icon = item.icon;
+              
+              return (
+                <Link key={item.href} href={item.href}>
+                  <div 
+                    className="relative flex flex-col items-center justify-center w-12 h-10 cursor-pointer group"
+                    data-testid={`nav-${item.label.toLowerCase()}`}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeTab"
+                        className="absolute inset-0 bg-white/30 rounded-lg -z-10"
+                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                      />
+                    )}
+                    
+                    <Icon 
+                      className={cn(
+                        "w-4 h-4 transition-all duration-300 mb-0.5",
+                        isActive 
+                          ? "text-black scale-110 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]" 
+                          : "text-black/50 group-hover:text-black/80"
+                      )} 
                     />
-                  )}
-                  
-                  <Icon 
+                    
+                    <span className={cn(
+                      "text-[8px] font-medium tracking-wide transition-colors duration-300",
+                      isActive ? "text-black" : "text-black/50"
+                    )}>
+                      {item.label}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+
+            <div 
+              className="relative flex flex-col items-center justify-center w-12 h-10 cursor-pointer group"
+              data-testid="nav-more"
+              onClick={() => setShowMore(!showMore)}
+            >
+              {isSecondaryActive && (
+                <motion.div
+                  layoutId="activeTab"
+                  className="absolute inset-0 bg-white/30 rounded-lg -z-10"
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                />
+              )}
+              
+              <motion.div
+                animate={{ rotate: showMore ? 90 : 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {showMore ? (
+                  <X className="w-4 h-4 text-purple-600 mb-0.5" />
+                ) : (
+                  <MoreHorizontal 
                     className={cn(
                       "w-4 h-4 transition-all duration-300 mb-0.5",
-                      isActive 
-                        ? "text-black scale-110 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]" 
+                      isSecondaryActive 
+                        ? "text-purple-600 scale-110" 
                         : "text-black/50 group-hover:text-black/80"
                     )} 
                   />
-                  
-                  <span className={cn(
-                    "text-[8px] font-medium tracking-wide transition-colors duration-300",
-                    isActive ? "text-black" : "text-black/50"
-                  )}>
-                    {item.label}
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+                )}
+              </motion.div>
+              
+              <span className={cn(
+                "text-[8px] font-medium tracking-wide transition-colors duration-300",
+                isSecondaryActive ? "text-purple-600" : "text-black/50"
+              )}>
+                More
+              </span>
 
-          <div 
-            className="relative flex flex-col items-center justify-center w-12 h-10 cursor-pointer group"
-            data-testid="nav-more"
-            onClick={() => setShowMore(!showMore)}
-          >
-            {isSecondaryActive && (
-              <motion.div
-                layoutId="activeTab"
-                className="absolute inset-0 bg-white/30 rounded-lg -z-10"
-                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-              />
-            )}
-            
-            <motion.div
-              animate={{ rotate: showMore ? 90 : 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              {showMore ? (
-                <X className="w-4 h-4 text-purple-600 mb-0.5" />
-              ) : (
-                <MoreHorizontal 
-                  className={cn(
-                    "w-4 h-4 transition-all duration-300 mb-0.5",
-                    isSecondaryActive 
-                      ? "text-purple-600 scale-110" 
-                      : "text-black/50 group-hover:text-black/80"
-                  )} 
-                />
+              {isSecondaryActive && !showMore && (
+                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-purple-500 rounded-full" />
               )}
-            </motion.div>
-            
-            <span className={cn(
-              "text-[8px] font-medium tracking-wide transition-colors duration-300",
-              isSecondaryActive ? "text-purple-600" : "text-black/50"
-            )}>
-              More
-            </span>
-
-            {isSecondaryActive && !showMore && (
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-purple-500 rounded-full" />
-            )}
+            </div>
           </div>
         </div>
       </div>
