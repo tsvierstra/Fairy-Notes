@@ -1,6 +1,6 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from "framer-motion";
-import { Plus, Pencil } from "lucide-react";
+import { Plus, Pencil, Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -9,6 +9,15 @@ import type { HabitCompletion } from "@shared/schema";
 
 const DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
 
+const STAR_COLORS = [
+  { name: "Gold", color: "#f6b13f", shadow: "rgba(246,177,63,0.7)" },
+  { name: "Pink", color: "#f472b6", shadow: "rgba(244,114,182,0.7)" },
+  { name: "Purple", color: "#a78bfa", shadow: "rgba(167,139,250,0.7)" },
+  { name: "Blue", color: "#60a5fa", shadow: "rgba(96,165,250,0.7)" },
+  { name: "Green", color: "#4ade80", shadow: "rgba(74,222,128,0.7)" },
+  { name: "Red", color: "#f87171", shadow: "rgba(248,113,113,0.7)" },
+];
+
 interface CustomHabit {
   id: string;
   name: string;
@@ -16,20 +25,22 @@ interface CustomHabit {
 
 function SwipeableHabitRow({ 
   habit, 
-  index, 
   weekDays, 
   isToday, 
   isHabitCompleted, 
   handleToggle, 
-  editHabit 
+  editHabit,
+  starColor,
+  starShadow,
 }: {
   habit: CustomHabit;
-  index: number;
   weekDays: Date[];
   isToday: (date: Date) => boolean;
   isHabitCompleted: (habitName: string, date: Date) => boolean;
   handleToggle: (habitName: string, date: Date) => void;
   editHabit: (habit: CustomHabit) => void;
+  starColor: string;
+  starShadow: string;
 }) {
   const x = useMotionValue(0);
   const editOpacity = useTransform(x, [-80, -40], [1, 0]);
@@ -78,12 +89,12 @@ function SwipeableHabitRow({
                 <motion.span
                   animate={completed ? { scale: [1, 1.3, 1] } : {}}
                   transition={{ duration: 0.3 }}
-                  className={cn(
-                    "text-xl transition-all",
-                    completed 
-                      ? "text-amber-400 drop-shadow-[0_0_5px_rgba(246,177,63,0.7)]" 
-                      : "text-purple-300"
-                  )}
+                  className="transition-all"
+                  style={{ 
+                    fontSize: '22px',
+                    color: completed ? starColor : '#c4b5fd',
+                    filter: completed ? `drop-shadow(0 0 5px ${starShadow})` : 'none',
+                  }}
                 >
                   {completed ? "★" : "☆"}
                 </motion.span>
@@ -94,7 +105,7 @@ function SwipeableHabitRow({
                     transition={{ duration: 0.5 }}
                     className="absolute inset-0 flex items-center justify-center pointer-events-none"
                   >
-                    <span className="text-amber-300 text-xs">✨</span>
+                    <span style={{ color: starColor }} className="text-xs">✨</span>
                   </motion.div>
                 )}
               </button>
@@ -109,6 +120,10 @@ function SwipeableHabitRow({
 export default function Habits() {
   const queryClient = useQueryClient();
   const [newHabitName, setNewHabitName] = useState("");
+  const [selectedColorIndex, setSelectedColorIndex] = useState(() => {
+    const saved = localStorage.getItem("habitStarColor");
+    return saved ? parseInt(saved, 10) : 0;
+  });
   
   const currentWeekStart = useMemo(() => 
     startOfWeek(new Date(), { weekStartsOn: 0 }), 
@@ -119,6 +134,13 @@ export default function Habits() {
     Array.from({ length: 7 }, (_, i) => addDays(currentWeekStart, i)),
     [currentWeekStart]
   );
+
+  useEffect(() => {
+    localStorage.setItem("habitStarColor", selectedColorIndex.toString());
+  }, [selectedColorIndex]);
+
+  const starColor = STAR_COLORS[selectedColorIndex].color;
+  const starShadow = STAR_COLORS[selectedColorIndex].shadow;
 
   const { data: customHabits = [] } = useQuery<CustomHabit[]>({
     queryKey: ["/api/custom-habits"],
@@ -247,7 +269,7 @@ export default function Habits() {
             </button>
           </div>
 
-          <div className="flex-1 bg-[#ede4f7] rounded-2xl shadow-inner overflow-hidden flex flex-col mb-14">
+          <div className="flex-1 bg-[#ede4f7] rounded-2xl shadow-inner overflow-hidden flex flex-col mb-2">
             <div className="flex items-baseline justify-between px-4 py-3 border-b border-purple-200/50">
               <span className="font-semibold text-[#4a3b5f]">Your Habits</span>
               <span className="text-xs text-[#4a3b5f]/70">This Week</span>
@@ -272,7 +294,7 @@ export default function Habits() {
 
             <div className="flex-1 overflow-y-auto px-2 space-y-1.5" style={{ scrollbarWidth: 'thin' }}>
               <AnimatePresence mode="popLayout">
-                {customHabits.map((habit, index) => (
+                {customHabits.map((habit) => (
                   <motion.div
                     key={habit.id}
                     initial={{ opacity: 0, y: -10 }}
@@ -281,12 +303,13 @@ export default function Habits() {
                   >
                     <SwipeableHabitRow
                       habit={habit}
-                      index={index}
                       weekDays={weekDays}
                       isToday={isToday}
                       isHabitCompleted={isHabitCompleted}
                       handleToggle={handleToggle}
                       editHabit={editHabit}
+                      starColor={starColor}
+                      starShadow={starShadow}
                     />
                   </motion.div>
                 ))}
@@ -302,6 +325,30 @@ export default function Habits() {
             <p className="text-center text-xs text-[#4a3b5f]/70 py-2 border-t border-purple-200/50">
               🌟 Tap a star to complete • Swipe left to edit
             </p>
+          </div>
+
+          <div className="flex items-center justify-center gap-2 py-2 mb-10">
+            <Palette className="w-4 h-4 text-[#4a3b5f]/60" />
+            <span className="text-xs text-[#4a3b5f]/60 mr-1">Star Color:</span>
+            {STAR_COLORS.map((colorOption, idx) => (
+              <button
+                key={colorOption.name}
+                onClick={() => setSelectedColorIndex(idx)}
+                className={cn(
+                  "w-6 h-6 rounded-full transition-all flex items-center justify-center",
+                  selectedColorIndex === idx 
+                    ? "ring-2 ring-offset-1 ring-purple-400 scale-110" 
+                    : "hover:scale-105"
+                )}
+                style={{ backgroundColor: colorOption.color }}
+                title={colorOption.name}
+                data-testid={`color-${colorOption.name.toLowerCase()}`}
+              >
+                {selectedColorIndex === idx && (
+                  <span className="text-white text-xs font-bold drop-shadow">✓</span>
+                )}
+              </button>
+            ))}
           </div>
 
           <BottomMenu />
