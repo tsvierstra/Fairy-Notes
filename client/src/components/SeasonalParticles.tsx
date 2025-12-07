@@ -115,7 +115,7 @@ function Snowflake({ particle }: { particle: Particle }) {
   return (
     <motion.div
       key={particle.id}
-      className="absolute pointer-events-none"
+      className="absolute pointer-events-none drop-shadow-[0_2px_4px_rgba(100,150,200,0.5)]"
       style={{
         left: `${particle.x}%`,
         top: `${particle.y}%`,
@@ -127,7 +127,7 @@ function Snowflake({ particle }: { particle: Particle }) {
         y: ["0vh", "110vh"],
         x: [0, Math.sin(particle.id * 0.5) * 20, 0],
         rotate: [0, 180, 360],
-        opacity: [0, 0.9, 0.9, 0],
+        opacity: [0, 1, 1, 0],
       }}
       transition={{
         duration: particle.duration * 1.5,
@@ -139,12 +139,11 @@ function Snowflake({ particle }: { particle: Particle }) {
       <svg viewBox="0 0 24 24" className="w-full h-full">
         <path
           d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19"
-          stroke="#bae6fd"
-          strokeWidth="2"
+          stroke="#60a5fa"
+          strokeWidth="2.5"
           strokeLinecap="round"
-          opacity={0.8}
         />
-        <circle cx="12" cy="12" r="2" fill="#e0f2fe" />
+        <circle cx="12" cy="12" r="2.5" fill="#93c5fd" />
       </svg>
     </motion.div>
   );
