@@ -228,12 +228,6 @@ export default function Calendar() {
                 className="w-full h-auto object-contain"
               />
             </div>
-            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Calendar</h1>
-            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
-              <Sparkles className="w-3 h-3" />
-              Plan your magical days
-              <Sparkles className="w-3 h-3" />
-            </p>
           </motion.div>
 
           <CardColorPicker
@@ -241,6 +235,7 @@ export default function Calendar() {
             onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
             selectedTheme={selectedTheme}
             onSelectTheme={setSelectedTheme}
+            label=""
           />
 
           <motion.div 
@@ -309,7 +304,7 @@ export default function Calendar() {
               </div>
             </div>
 
-            <div className="bg-[#00838f]/50 rounded-xl p-3 flex flex-col gap-2 flex-1 overflow-hidden">
+            <div className={`${currentTheme.accentBg} rounded-xl p-3 flex flex-col gap-2 flex-1 overflow-hidden`}>
               <div className="flex justify-between items-baseline">
                 <span className="text-black text-xs font-bold uppercase tracking-widest">Events</span>
                 <span className="text-black/70 text-xs">{formatDateLabel(selectedDate)}</span>
