@@ -85,6 +85,12 @@ export default function Home() {
                 alt="Enchanted Forest" 
                 className="w-full h-auto object-contain"
               />
+              <img 
+                src="/images/fairy-rose.png" 
+                alt="Fairy" 
+                className="absolute bottom-[10%] right-[20%] w-16 h-auto pointer-events-none drop-shadow-lg"
+                style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))', transform: 'scaleX(-1)' }}
+              />
             </div>
             <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Affirmations</h1>
             <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
