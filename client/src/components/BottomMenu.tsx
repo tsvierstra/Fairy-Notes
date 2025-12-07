@@ -47,8 +47,8 @@ export default function BottomMenu() {
               transition={{ type: "spring", bounce: 0.3, duration: 0.4 }}
               className="absolute bottom-20 left-1/2 -translate-x-1/2 z-50"
             >
-              <div className="bg-gradient-to-br from-purple-100/95 to-pink-100/95 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-4 shadow-2xl">
-                <div className="flex justify-center gap-2">
+              <div className="bg-gradient-to-br from-purple-100/95 to-pink-100/95 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-3 shadow-2xl">
+                <div className="grid grid-cols-4 gap-1">
                   {secondaryItems.map((item) => {
                     const isActive = location === item.href;
                     const Icon = item.icon;
@@ -56,19 +56,19 @@ export default function BottomMenu() {
                     return (
                       <Link key={item.href} href={item.href}>
                         <div 
-                          className="flex flex-col items-center justify-center w-14 h-14 cursor-pointer group"
+                          className="flex flex-col items-center justify-center w-12 h-12 cursor-pointer group"
                           data-testid={`nav-${item.label.toLowerCase()}`}
                           onClick={() => setShowMore(false)}
                         >
                           <div className={cn(
-                            "p-2 rounded-xl transition-all duration-300",
+                            "p-1.5 rounded-lg transition-all duration-300",
                             isActive 
                               ? "bg-white/80 shadow-lg" 
                               : "bg-white/40 group-hover:bg-white/60"
                           )}>
                             <Icon 
                               className={cn(
-                                "w-5 h-5 transition-all duration-300",
+                                "w-4 h-4 transition-all duration-300",
                                 isActive 
                                   ? "text-purple-600 scale-110" 
                                   : "text-black/60 group-hover:text-black/80"
@@ -76,7 +76,7 @@ export default function BottomMenu() {
                             />
                           </div>
                           <span className={cn(
-                            "text-[9px] font-medium mt-1 transition-colors duration-300",
+                            "text-[8px] font-medium mt-0.5 transition-colors duration-300",
                             isActive ? "text-purple-700" : "text-black/60"
                           )}>
                             {item.label}
