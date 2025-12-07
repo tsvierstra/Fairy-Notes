@@ -9,6 +9,42 @@ import nightSkyBackground from "@assets/D2071DD4-8D53-4226-AE05-30A7882978AC_176
 import BottomMenu from "@/components/BottomMenu";
 import type { Wish } from "@shared/schema";
 
+function BackgroundLantern({ delay, startX, size }: { delay: number; startX: number; size: number }) {
+  return (
+    <motion.div
+      className="absolute pointer-events-none"
+      style={{ left: `${startX}%`, bottom: '-20%' }}
+      initial={{ y: 0, opacity: 0 }}
+      animate={{ 
+        y: [0, -800],
+        x: [0, Math.sin(delay) * 30, Math.cos(delay) * 20, 0],
+        opacity: [0, 0.6, 0.6, 0],
+      }}
+      transition={{ 
+        duration: 15 + delay * 2,
+        delay: delay,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    >
+      <div className="relative" style={{ width: size, height: size * 1.3 }}>
+        <motion.div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-amber-500/20 rounded-full blur-xl"
+          style={{ width: size * 0.8, height: size * 0.8 }}
+          animate={{ opacity: [0.2, 0.4, 0.2], scale: [0.9, 1.1, 0.9] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <img 
+          src={floatingLanternImage} 
+          alt="" 
+          className="w-full h-full object-contain"
+          style={{ filter: 'drop-shadow(0 0 15px rgba(255,165,0,0.5))' }}
+        />
+      </div>
+    </motion.div>
+  );
+}
+
 function FloatingLantern({ wish }: { wish: Wish; index?: number }) {
   return (
     <motion.div
@@ -112,6 +148,13 @@ export default function Lantern() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${nightSkyBackground})` }}
         />
+
+        {/* Background floating lanterns */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-5">
+          <BackgroundLantern delay={0} startX={15} size={35} />
+          <BackgroundLantern delay={4} startX={75} size={28} />
+          <BackgroundLantern delay={8} startX={45} size={32} />
+        </div>
 
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-20 flex items-center justify-center">
           {wishes.length > 0 && (
