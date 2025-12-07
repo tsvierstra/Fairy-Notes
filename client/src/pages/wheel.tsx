@@ -100,9 +100,9 @@ export default function Wheel() {
               <img 
                 src={unicornImage}
                 alt="Unicorn"
-                className="absolute w-32 h-32 object-contain drop-shadow-lg"
+                className="absolute w-[122px] h-[122px] object-contain drop-shadow-lg"
                 style={{
-                  bottom: '-60px',
+                  bottom: '-80px',
                   left: '50%',
                   transform: 'translateX(-50%)',
                 }}
