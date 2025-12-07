@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from "
 import { Plus, Pencil, Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
+import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format, startOfWeek, addDays, isSameDay } from "date-fns";
 import type { HabitCompletion } from "@shared/schema";
@@ -241,6 +242,8 @@ export default function Habits() {
       style={{ background: "linear-gradient(180deg, #ffe0f2 0%, #f3e7ff 50%, #f9f5ff 100%)" }}
     >
       <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-[#f8f4fc] rounded-[20px] shadow-[0_12px_30px_rgba(100,72,138,0.18)] overflow-hidden flex flex-col">
+        
+        <SeasonalParticles particleCount={8} />
         
         <div className="relative z-10 flex flex-col p-4 h-full">
           

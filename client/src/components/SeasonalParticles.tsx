@@ -111,16 +111,22 @@ function FallingLeaf({ particle }: { particle: Particle }) {
   );
 }
 
-function Snowflake({ particle }: { particle: Particle }) {
+function Snowflake({ particle, variant = "light" }: { particle: Particle; variant?: "light" | "dark" }) {
+  const isWhite = variant === "dark";
+  const strokeColor = isWhite ? "#ffffff" : "#60a5fa";
+  const fillColor = isWhite ? "#f0f9ff" : "#93c5fd";
+  const shadowColor = isWhite ? "rgba(255,255,255,0.6)" : "rgba(100,150,200,0.5)";
+  
   return (
     <motion.div
       key={particle.id}
-      className="absolute pointer-events-none drop-shadow-[0_2px_4px_rgba(100,150,200,0.5)]"
+      className="absolute pointer-events-none"
       style={{
         left: `${particle.x}%`,
         top: `${particle.y}%`,
         width: particle.size * 1.1,
         height: particle.size * 1.1,
+        filter: `drop-shadow(0 2px 4px ${shadowColor})`,
       }}
       initial={{ y: 0, opacity: 0 }}
       animate={{
@@ -139,11 +145,11 @@ function Snowflake({ particle }: { particle: Particle }) {
       <svg viewBox="0 0 24 24" className="w-full h-full">
         <path
           d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19"
-          stroke="#60a5fa"
+          stroke={strokeColor}
           strokeWidth="2.5"
           strokeLinecap="round"
         />
-        <circle cx="12" cy="12" r="2.5" fill="#93c5fd" />
+        <circle cx="12" cy="12" r="2.5" fill={fillColor} />
       </svg>
     </motion.div>
   );
@@ -179,11 +185,13 @@ function SunRay({ particle }: { particle: Particle }) {
 interface SeasonalParticlesProps {
   particleCount?: number;
   season?: Season;
+  variant?: "light" | "dark";
 }
 
 export default function SeasonalParticles({ 
   particleCount = 12,
-  season: overrideSeason 
+  season: overrideSeason,
+  variant = "light"
 }: SeasonalParticlesProps) {
   const season = overrideSeason || getCurrentSeason();
   const particles = useMemo(() => generateParticles(particleCount), [particleCount]);
@@ -197,7 +205,7 @@ export default function SeasonalParticles({
           case "autumn":
             return <FallingLeaf key={particle.id} particle={particle} />;
           case "winter":
-            return <Snowflake key={particle.id} particle={particle} />;
+            return <Snowflake key={particle.id} particle={particle} variant={variant} />;
           case "summer":
             return <SunRay key={particle.id} particle={particle} />;
           default:

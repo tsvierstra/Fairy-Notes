@@ -271,7 +271,7 @@ export default function Journal() {
             className="relative bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-2 h-[50%] overflow-hidden"
           >
             {/* Seasonal Particles on Card */}
-            <SeasonalParticles particleCount={8} />
+            <SeasonalParticles particleCount={8} variant="dark" />
             
             {/* Header */}
             <div className="flex justify-between items-baseline">

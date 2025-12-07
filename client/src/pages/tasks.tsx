@@ -331,7 +331,7 @@ export default function Tasks() {
             className="relative w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 min-h-0"
           >
             {/* Seasonal Particles on Card */}
-            <SeasonalParticles particleCount={8} />
+            <SeasonalParticles particleCount={8} variant="dark" />
             
             <h2 className="text-black text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
 
