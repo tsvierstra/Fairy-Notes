@@ -671,5 +671,69 @@ export async function registerRoutes(
     }
   });
 
+  // Progress Report - get all stats for sharing
+  app.get("/api/progress-report", async (req, res) => {
+    try {
+      const [tasks, wishes, habits, habitCompletions, moodEntries, journalDates, foodEntries] = await Promise.all([
+        storage.getTasks(),
+        storage.getWishes(),
+        storage.getHabits(),
+        storage.getHabitCompletions(),
+        storage.getMoodEntries(),
+        storage.getWeeklyTasks(),
+        storage.getFoodEntries()
+      ]);
+
+      const completedTasks = tasks.filter(t => t.done).length;
+      const totalTasks = tasks.length;
+      const totalWishes = wishes.length;
+      const totalHabitCompletions = habitCompletions.length;
+      const journalEntryCount = journalDates.length;
+      const totalMealsLogged = foodEntries.length;
+      
+      // Find most common mood
+      const moodCounts: Record<string, number> = {};
+      moodEntries.forEach(entry => {
+        moodCounts[entry.mood] = (moodCounts[entry.mood] || 0) + 1;
+      });
+      const topMood = Object.entries(moodCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+
+      // Calculate streak (consecutive days with any activity)
+      const today = new Date();
+      let streak = 0;
+      const activityDates = new Set([
+        ...habitCompletions.map(h => h.date),
+        ...moodEntries.map(m => m.date),
+        ...journalDates.map(j => j.date)
+      ]);
+      
+      for (let i = 0; i < 365; i++) {
+        const checkDate = new Date(today);
+        checkDate.setDate(checkDate.getDate() - i);
+        const dateStr = checkDate.toISOString().split('T')[0];
+        if (activityDates.has(dateStr)) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+      }
+
+      res.json({
+        completedTasks,
+        totalTasks,
+        totalWishes,
+        totalHabitCompletions,
+        journalEntryCount,
+        totalMealsLogged,
+        topMood,
+        streak,
+        generatedAt: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error("Error generating progress report:", error);
+      res.status(500).json({ error: "Failed to generate progress report" });
+    }
+  });
+
   return httpServer;
 }
