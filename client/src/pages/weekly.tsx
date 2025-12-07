@@ -50,6 +50,7 @@ function SwipeableTaskRow({
         <button
           onClick={(e) => {
             e.stopPropagation();
+            x.set(0);
             onEdit();
           }}
           className="bg-purple-400 rounded-full p-2 hover:bg-purple-500 transition-colors"
