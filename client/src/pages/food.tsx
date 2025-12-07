@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, Sparkles, Palette, ChevronLeft, ChevronRight, Coffee, Sun, Moon, Cookie, UtensilsCrossed } from "lucide-react";
-import fairyImage from "@assets/BE1E0D61-DA00-444A-A13D-0B6E0836C136_1764727971813.png";
+import fairyImage from "@assets/5D06855F-8293-4B44-96C4-97219B5C8468_1765074109135.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
