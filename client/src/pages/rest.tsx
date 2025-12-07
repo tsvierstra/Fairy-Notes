@@ -31,6 +31,7 @@ export default function Rest() {
   const queryClient = useQueryClient();
   const todayDate = getTodayDate();
   const [selectedEnergy, setSelectedEnergy] = useState<string | null>(null);
+  const [tookNap, setTookNap] = useState<boolean | null>(null);
   const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("rest"));
   const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
 
@@ -93,8 +94,19 @@ export default function Rest() {
       if (stored) {
         setSelectedEnergy(stored);
       }
+      const napStored = localStorage.getItem(`nap-${todayDate}`);
+      if (napStored !== null) {
+        setTookNap(napStored === 'true');
+      }
     }
   }, [todayDate]);
+
+  const handleNapSelect = (didNap: boolean) => {
+    setTookNap(didNap);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(`nap-${todayDate}`, String(didNap));
+    }
+  };
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e8e0f0] to-[#9b7bb8] p-4 font-sans relative overflow-hidden">
@@ -211,6 +223,39 @@ export default function Rest() {
                   Feeling <span className="font-semibold">{ENERGY_OPTIONS.find(e => e.value === selectedEnergy)?.label}</span>
                 </p>
               )}
+            </div>
+
+            <div className={`${currentTheme.accentBg} rounded-xl p-3`}>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-lg">😴</span>
+                  <span className="text-xs font-semibold text-black uppercase tracking-wide">Did you nap today?</span>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handleNapSelect(true)}
+                    className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
+                      tookNap === true
+                        ? "bg-purple-500 text-white shadow-md scale-105"
+                        : "bg-white/50 text-black/70 hover:bg-white/70"
+                    }`}
+                    data-testid="button-nap-yes"
+                  >
+                    Yes
+                  </button>
+                  <button
+                    onClick={() => handleNapSelect(false)}
+                    className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
+                      tookNap === false
+                        ? "bg-purple-500 text-white shadow-md scale-105"
+                        : "bg-white/50 text-black/70 hover:bg-white/70"
+                    }`}
+                    data-testid="button-nap-no"
+                  >
+                    No
+                  </button>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
