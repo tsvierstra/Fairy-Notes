@@ -150,7 +150,7 @@ export default function Period() {
             <p className="text-sm text-black/70">Tap a day to mark your flow</p>
           </div>
 
-          <div className="bg-white/95 rounded-2xl p-2.5 shadow-lg relative overflow-hidden" style={{ transform: 'scale(1.05)', transformOrigin: 'top center' }}>
+          <div className="bg-white/95 rounded-2xl p-2.5 shadow-lg relative overflow-hidden mt-4" style={{ transform: 'scale(1.05)', transformOrigin: 'top center' }}>
             <div className="flex items-center justify-between mb-2 relative z-10">
               <button
                 onClick={prevMonth}
