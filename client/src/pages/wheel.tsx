@@ -5,6 +5,7 @@ import forestBackground from "@assets/5AD5FC9C-2D27-4591-AA7D-5F8F86432924_17648
 import wheelImage from "@assets/EDFA9573-E8B2-4200-A6AE-1F6179E0A8CB_1764810278684.png";
 import pointerImage from "@assets/D14C2AA3-9990-4932-8C48-487E3C2659A0_1764811660461.png";
 import mushroomImage from "@assets/B8473BF0-07CF-4F96-9AF4-6DE55C0D2915_1765029889703.png";
+import unicornImage from "@assets/F0FD6B55-6314-4446-AAF4-1DF3CCECC541_1765073021687.png";
 import BottomMenu from "@/components/BottomMenu";
 
 const tips = [
@@ -95,6 +96,17 @@ export default function Wheel() {
                 }}
                 style={{ willChange: 'transform' }}
               />
+              
+              <img 
+                src={unicornImage}
+                alt="Unicorn"
+                className="absolute w-32 h-32 object-contain drop-shadow-lg"
+                style={{
+                  bottom: '-60px',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                }}
+              />
             </div>
           </div>
 
@@ -103,7 +115,7 @@ export default function Wheel() {
             disabled={isSpinning}
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
-            className="absolute bottom-[26%] right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
+            className="absolute bottom-[11%] right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
             data-testid="button-spin-wheel"
           >
             <motion.img
