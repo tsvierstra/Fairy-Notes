@@ -102,7 +102,7 @@ export default function Food() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-amber-300/30 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#ffe8d4] to-[#f5c08a] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f0b878] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#ffe8d4] to-[#f5c08a] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f0b878] ring-1 ring-white/20 flex flex-col">
         
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(12)].map((_, i) => (

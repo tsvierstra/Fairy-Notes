@@ -106,7 +106,7 @@ export default function Lantern() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#2d3a5f] to-[#1a1f3a] p-4 font-sans relative overflow-hidden">
 
-      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,720px)] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#3d4a6d] ring-1 ring-purple-900/30 flex flex-col">
+      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#3d4a6d] ring-1 ring-purple-900/30 flex flex-col">
         
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"

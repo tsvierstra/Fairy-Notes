@@ -53,7 +53,7 @@ export default function Home() {
       </div>
 
       {/* Phone Frame */}
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[700px] bg-gradient-to-b from-[#d9f0ed] to-[#6dc4ba] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99d6d0] ring-1 ring-white/20">
+      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#d9f0ed] to-[#6dc4ba] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99d6d0] ring-1 ring-white/20 flex flex-col">
         
         {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none">
