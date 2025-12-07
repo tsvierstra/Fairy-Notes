@@ -5,7 +5,7 @@ import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_17650797
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import CardColorPicker from "@/components/CardColorPicker";
-import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
+import { getStoredTheme, setStoredTheme, getThemeById, loadStoredTheme } from "@/lib/cardThemes";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { MoodEntry } from "@shared/schema";
 
@@ -41,6 +41,13 @@ export default function Journal() {
   const [content, setContent] = useState("");
   const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("journal"));
   const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    const stored = loadStoredTheme("journal");
+    if (stored !== selectedTheme) {
+      setSelectedTheme(stored);
+    }
+  }, []);
 
   useEffect(() => {
     setStoredTheme("journal", selectedTheme);

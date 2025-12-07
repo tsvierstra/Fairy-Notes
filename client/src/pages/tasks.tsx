@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import CardColorPicker from "@/components/CardColorPicker";
-import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
+import { getStoredTheme, setStoredTheme, getThemeById, loadStoredTheme } from "@/lib/cardThemes";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Task, InsertTask } from "@shared/schema";
 
@@ -125,6 +125,13 @@ export default function Tasks() {
   const [editTaskText, setEditTaskText] = useState("");
   const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("tasks"));
   const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    const stored = loadStoredTheme("tasks");
+    if (stored !== selectedTheme) {
+      setSelectedTheme(stored);
+    }
+  }, []);
 
   useEffect(() => {
     setStoredTheme("tasks", selectedTheme);

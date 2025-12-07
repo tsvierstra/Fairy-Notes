@@ -5,7 +5,7 @@ import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_17650797
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import CardColorPicker from "@/components/CardColorPicker";
-import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
+import { getStoredTheme, setStoredTheme, getThemeById, loadStoredTheme } from "@/lib/cardThemes";
 
 const tips = [
   "Take three slow, deep breaths and unclench your jaw. You don't have to hold everything at once.",
@@ -24,6 +24,13 @@ export default function Tips() {
   const [currentTip, setCurrentTip] = useState(tips[0]);
   const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("tips"));
   const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    const stored = loadStoredTheme("tips");
+    if (stored !== selectedTheme) {
+      setSelectedTheme(stored);
+    }
+  }, []);
 
   useEffect(() => {
     setStoredTheme("tips", selectedTheme);
@@ -109,9 +116,9 @@ export default function Tips() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="bg-white/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl"
+                  className={`${currentTheme.accentBg} backdrop-blur-xl p-6 rounded-2xl shadow-xl`}
                 >
-                  <p className="text-amber-900 text-base font-medium leading-relaxed text-center">
+                  <p className={`${currentTheme.buttonText} text-base font-medium leading-relaxed text-center`}>
                     {currentTip}
                   </p>
                 </motion.div>

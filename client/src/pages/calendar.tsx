@@ -5,7 +5,7 @@ import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_17650797
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import CardColorPicker from "@/components/CardColorPicker";
-import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
+import { getStoredTheme, setStoredTheme, getThemeById, loadStoredTheme } from "@/lib/cardThemes";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { CalendarEvent, InsertCalendarEvent } from "@shared/schema";
 import { cn } from "@/lib/utils";
@@ -65,6 +65,13 @@ export default function Calendar() {
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
   const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("calendar"));
   const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    const stored = loadStoredTheme("calendar");
+    if (stored !== selectedTheme) {
+      setSelectedTheme(stored);
+    }
+  }, []);
 
   useEffect(() => {
     setStoredTheme("calendar", selectedTheme);

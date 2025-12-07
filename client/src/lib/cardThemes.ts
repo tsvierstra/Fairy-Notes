@@ -64,6 +64,13 @@ export function getStoredTheme(pageKey: string): string {
   return 'rainbow';
 }
 
+export function loadStoredTheme(pageKey: string): string {
+  if (typeof window !== 'undefined') {
+    return localStorage.getItem(`${pageKey}-card-theme`) || 'rainbow';
+  }
+  return 'rainbow';
+}
+
 export function setStoredTheme(pageKey: string, themeId: string): void {
   localStorage.setItem(`${pageKey}-card-theme`, themeId);
 }

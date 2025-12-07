@@ -5,7 +5,7 @@ import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_17650797
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import CardColorPicker from "@/components/CardColorPicker";
-import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
+import { getStoredTheme, setStoredTheme, getThemeById, loadStoredTheme } from "@/lib/cardThemes";
 
 const affirmations = [
   "I choose peace today.",
@@ -24,6 +24,13 @@ export default function Home() {
   const [isButtonHovered, setIsButtonHovered] = useState(false);
   const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("affirmations"));
   const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    const stored = loadStoredTheme("affirmations");
+    if (stored !== selectedTheme) {
+      setSelectedTheme(stored);
+    }
+  }, []);
 
   useEffect(() => {
     setStoredTheme("affirmations", selectedTheme);
@@ -113,9 +120,9 @@ export default function Home() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
-                    className="bg-white/95 backdrop-blur-xl p-7 rounded-2xl shadow-xl text-center"
+                    className={`${currentTheme.accentBg} backdrop-blur-xl p-7 rounded-2xl shadow-xl text-center`}
                   >
-                    <p className="text-teal-800 text-2xl leading-relaxed" style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontWeight: 500 }}>
+                    <p className={`${currentTheme.buttonText} text-2xl leading-relaxed`} style={{ fontFamily: "'Caveat', 'Outfit', sans-serif", fontWeight: 500 }}>
                       "{currentAffirmation}"
                     </p>
                   </motion.div>
