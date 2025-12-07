@@ -169,7 +169,7 @@ export default function Rest() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 pb-4 flex flex-col gap-2 flex-1 mb-14 mt-1`}
+            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 pb-4 flex flex-col gap-2 flex-1 mb-14 mt-[20%]`}
           >
             <div className={`${currentTheme.accentBg} rounded-xl p-3 flex items-center gap-3`}>
               <Moon className="w-5 h-5 text-purple-200 flex-shrink-0" />
