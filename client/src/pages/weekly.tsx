@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Check, ChevronLeft, ChevronRight, Circle, StickyNote, Calendar } from "lucide-react";
+import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from "framer-motion";
+import { Plus, Trash2, Check, ChevronLeft, ChevronRight, Circle, StickyNote, Calendar, Pencil } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -8,6 +8,79 @@ import { format, startOfWeek, addDays, addWeeks, subWeeks, isSameDay, parseISO }
 import type { WeeklyTask, Note } from "@shared/schema";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+function SwipeableTaskRow({
+  task,
+  onToggle,
+  onEdit,
+  onDelete,
+}: {
+  task: WeeklyTask;
+  onToggle: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const x = useMotionValue(0);
+  const editOpacity = useTransform(x, [-120, -60], [1, 0]);
+  const deleteOpacity = useTransform(x, [-120, -60], [1, 0]);
+
+  const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.x < -100) {
+      onDelete();
+    } else if (info.offset.x < -40) {
+      onEdit();
+    }
+  };
+
+  return (
+    <div className="relative overflow-hidden rounded-lg">
+      <motion.div
+        className="absolute right-0 top-0 bottom-0 flex items-center gap-2 px-3"
+        style={{ opacity: editOpacity }}
+      >
+        <div className="bg-purple-400 rounded-full p-2">
+          <Pencil className="w-3 h-3 text-white" />
+        </div>
+        <div className="bg-red-400 rounded-full p-2">
+          <Trash2 className="w-3 h-3 text-white" />
+        </div>
+      </motion.div>
+
+      <motion.div
+        drag="x"
+        dragConstraints={{ left: -120, right: 0 }}
+        dragElastic={0.1}
+        onDragEnd={handleDragEnd}
+        style={{ x }}
+        className={cn(
+          "bg-white/20 backdrop-blur-sm rounded-lg p-2 flex items-center gap-2 cursor-grab active:cursor-grabbing",
+          task.done && "opacity-60"
+        )}
+      >
+        <button
+          onClick={onToggle}
+          className="flex-shrink-0"
+          data-testid={`checkbox-task-${task.id}`}
+        >
+          <div className={cn(
+            "w-4 h-4 rounded-full border-2 transition-all flex items-center justify-center",
+            task.done
+              ? "bg-purple-400 border-purple-400"
+              : "border-white/50 hover:border-white"
+          )}>
+            {task.done && <Check className="w-2.5 h-2.5 text-white" />}
+          </div>
+        </button>
+        <span className={cn(
+          "flex-1 text-xs text-black",
+          task.done && "line-through opacity-60"
+        )}>
+          {task.text}
+        </span>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function Weekly() {
   const queryClient = useQueryClient();
@@ -26,6 +99,8 @@ export default function Weekly() {
   });
   const [newTaskText, setNewTaskText] = useState("");
   const [newNoteText, setNewNoteText] = useState("");
+  const [editingTask, setEditingTask] = useState<WeeklyTask | null>(null);
+  const [editTaskText, setEditTaskText] = useState("");
 
   const weekDays = useMemo(() => 
     Array.from({ length: 7 }, (_, i) => addDays(currentWeekStart, i)),
@@ -249,41 +324,19 @@ export default function Weekly() {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: -50 }}
-                    className={cn(
-                      "bg-white/20 backdrop-blur-sm rounded-lg p-2 flex items-center gap-2 group",
-                      task.done && "opacity-60"
-                    )}
                   >
-                    <button
-                      onClick={() => updateWeeklyTaskMutation.mutate({
+                    <SwipeableTaskRow
+                      task={task}
+                      onToggle={() => updateWeeklyTaskMutation.mutate({
                         id: task.id,
                         updates: { done: !task.done },
                       })}
-                      className="flex-shrink-0"
-                      data-testid={`checkbox-task-${task.id}`}
-                    >
-                      <div className={cn(
-                        "w-4 h-4 rounded-full border-2 transition-all flex items-center justify-center",
-                        task.done 
-                          ? "bg-purple-400 border-purple-400" 
-                          : "border-white/50 hover:border-white"
-                      )}>
-                        {task.done && <Check className="w-2.5 h-2.5 text-white" />}
-                      </div>
-                    </button>
-                    <span className={cn(
-                      "flex-1 text-xs text-black",
-                      task.done && "line-through opacity-60"
-                    )}>
-                      {task.text}
-                    </span>
-                    <button
-                      onClick={() => deleteWeeklyTaskMutation.mutate(task.id)}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity p-1"
-                      data-testid={`button-delete-task-${task.id}`}
-                    >
-                      <Trash2 className="w-4 h-4 text-red-300 hover:text-red-400" />
-                    </button>
+                      onEdit={() => {
+                        setEditingTask(task);
+                        setEditTaskText(task.text);
+                      }}
+                      onDelete={() => deleteWeeklyTaskMutation.mutate(task.id)}
+                    />
                   </motion.div>
                 ))}
               </AnimatePresence>
@@ -375,6 +428,57 @@ export default function Weekly() {
           </div>
 
           <BottomMenu />
+
+          {editingTask && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+              onClick={() => setEditingTask(null)}
+            >
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="bg-[#e6d5f5] rounded-2xl p-4 w-full max-w-[300px] shadow-xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <h3 className="text-lg font-bold text-[#4a3b5f] mb-3">Edit Task</h3>
+                <input
+                  type="text"
+                  value={editTaskText}
+                  onChange={(e) => setEditTaskText(e.target.value)}
+                  className="w-full bg-white rounded-lg px-3 py-2 text-sm text-black mb-3 focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  data-testid="input-edit-task"
+                  autoFocus
+                />
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setEditingTask(null)}
+                    className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg py-2 text-sm font-medium transition-colors"
+                    data-testid="button-cancel-edit"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (editTaskText.trim()) {
+                        updateWeeklyTaskMutation.mutate({
+                          id: editingTask.id,
+                          updates: { text: editTaskText.trim() },
+                        });
+                        setEditingTask(null);
+                      }
+                    }}
+                    className="flex-1 bg-purple-500 hover:bg-purple-600 text-white rounded-lg py-2 text-sm font-medium transition-colors"
+                    data-testid="button-save-edit"
+                  >
+                    Save
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
         </div>
       </div>
     </div>
