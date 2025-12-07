@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Sparkles, Palette, ChevronLeft, ChevronRight, Coffee, Sun, Moon, Cookie, UtensilsCrossed } from "lucide-react";
-import fairyImage from "@assets/5D06855F-8293-4B44-96C4-97219B5C8468_1765074109135.png";
+import { Plus, Trash2, Sparkles, ChevronLeft, ChevronRight, Coffee, Sun, Moon, Cookie, UtensilsCrossed } from "lucide-react";
+import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
-import FairyCustomizer from "@/components/FairyCustomizer";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format, addDays, subDays } from "date-fns";
-import type { FairyCustomization, FoodEntry } from "@shared/schema";
+import type { FoodEntry } from "@shared/schema";
 
 const MEAL_TYPES = [
   { id: "breakfast", label: "Breakfast", icon: Coffee, color: "from-orange-200 to-orange-400" },
@@ -22,19 +21,9 @@ type MealType = typeof MEAL_TYPES[number]["id"];
 export default function Food() {
   const queryClient = useQueryClient();
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
   const [selectedMealType, setSelectedMealType] = useState<MealType | null>(null);
 
   const dateStr = format(currentDate, "yyyy-MM-dd");
-
-  const { data: customization } = useQuery<FairyCustomization>({
-    queryKey: ["fairy-customization", "food"],
-    queryFn: async () => {
-      const res = await fetch("/api/fairy-customizations/food");
-      if (!res.ok) throw new Error("Failed to fetch customization");
-      return res.json();
-    },
-  });
 
   const { data: foodEntries = [], isLoading } = useQuery<FoodEntry[]>({
     queryKey: ["/api/food", dateStr],
@@ -114,53 +103,13 @@ export default function Food() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mb-3"
           >
-            <div className="relative w-[101px] h-[101px] mb-1">
-              <div 
-                className="absolute inset-0 rounded-full blur-2xl opacity-30"
-                style={{ backgroundColor: customization?.glowColor || "#a5d6a7" }}
-              />
-              <motion.div
-                className="absolute inset-6 rounded-full opacity-40"
-                style={{ backgroundColor: customization?.dressColor || "#66bb6a" }}
-                animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-              {[...Array(8)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute"
-                  style={{
-                    top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 48}%`,
-                    left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 48}%`,
-                    backgroundColor: customization?.wingColor || "#81c784",
-                    width: 6,
-                    height: 6,
-                    borderRadius: "50%",
-                  }}
-                  animate={{
-                    opacity: [0.5, 1, 0.5],
-                    scale: [0.5, 1.2, 0.5],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    delay: i * 0.25,
-                    ease: "easeInOut",
-                  }}
-                />
-              ))}
+            <div className="relative w-full h-24 mb-2 rounded-2xl overflow-hidden">
               <img 
-                src={fairyImage} 
-                alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
+                src={forestArtwork} 
+                alt="Enchanted Forest" 
+                className="w-full h-full object-cover"
               />
-              <button
-                onClick={() => setIsCustomizerOpen(true)}
-                className="absolute bottom-0 right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
-                data-testid="button-customize-fairy-food"
-              >
-                <Palette className="w-3 h-3 text-green-600" />
-              </button>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#e8f5e9]/80 to-transparent" />
             </div>
             
             <h1 className="text-lg font-bold text-black tracking-wider uppercase drop-shadow-sm flex items-center gap-2">
@@ -262,12 +211,6 @@ export default function Food() {
         
         <BottomMenu />
       </div>
-
-      <FairyCustomizer
-        page="food"
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-      />
     </div>
   );
 }

@@ -1,12 +1,11 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Save, Trash2, Sparkles, Palette, Moon } from "lucide-react";
-import fairyImage from "@assets/IMG_9356_1764727971812.png";
+import { Save, Trash2, Sparkles, Moon } from "lucide-react";
+import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
-import FairyCustomizer from "@/components/FairyCustomizer";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { FairyCustomization, MoodEntry } from "@shared/schema";
+import type { MoodEntry } from "@shared/schema";
 
 const MOOD_OPTIONS = [
   { value: "happy", emoji: "😊", label: "Happy" },
@@ -38,18 +37,7 @@ export default function Journal() {
   const queryClient = useQueryClient();
   const todayDate = getTodayDate();
   const [content, setContent] = useState("");
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
 
-  const { data: customization } = useQuery<FairyCustomization>({
-    queryKey: ["fairy-customization", "journal"],
-    queryFn: async () => {
-      const res = await fetch("/api/fairy-customizations/journal");
-      if (!res.ok) throw new Error("Failed to fetch customization");
-      return res.json();
-    },
-  });
-
-  // Fetch today's mood entry
   const { data: moodEntry } = useQuery<MoodEntry & { mood: string | null }>({
     queryKey: ["mood", todayDate],
     queryFn: async () => {
@@ -59,7 +47,6 @@ export default function Journal() {
     },
   });
 
-  // Save mood mutation
   const moodMutation = useMutation({
     mutationFn: async ({ mood, sleepQuality }: { mood?: string; sleepQuality?: number }) => {
       const currentMood = mood || moodEntry?.mood;
@@ -95,7 +82,6 @@ export default function Journal() {
     }
   };
 
-  // Fetch today's journal entry
   const { data: entry, isLoading } = useQuery({
     queryKey: ["journal", todayDate],
     queryFn: async () => {
@@ -105,14 +91,12 @@ export default function Journal() {
     },
   });
 
-  // Update local content when entry loads
   useEffect(() => {
     if (entry?.content) {
       setContent(entry.content);
     }
   }, [entry]);
 
-  // Save mutation
   const saveMutation = useMutation({
     mutationFn: async (content: string) => {
       const res = await fetch("/api/journal", {
@@ -128,7 +112,6 @@ export default function Journal() {
     },
   });
 
-  // Delete mutation
   const deleteMutation = useMutation({
     mutationFn: async () => {
       const res = await fetch(`/api/journal/${todayDate}`, {
@@ -142,7 +125,6 @@ export default function Journal() {
     },
   });
 
-  // Auto-save with debounce
   const autoSave = useCallback(() => {
     if (content.trim()) {
       saveMutation.mutate(content);
@@ -171,16 +153,13 @@ export default function Journal() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fef3f6] to-[#f7a5c1] p-4 font-sans relative overflow-hidden">
       
-      {/* Background Ambient Light */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-pink-300/40 rounded-full blur-[120px]" />
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-rose-300/40 rounded-full blur-[120px]" />
       </div>
 
-      {/* Phone Frame */}
       <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#fcdcec] to-[#ed9dc2] rounded-[40px] shadow-2xl border-[8px] border-[#f7a5c1] ring-1 ring-white/20 flex flex-col overflow-hidden">
         
-        {/* Decorative Sparkles */}
         <div className="absolute inset-0 pointer-events-none z-0">
           {[...Array(15)].map((_, i) => (
             <motion.div
@@ -199,94 +178,45 @@ export default function Journal() {
 
         <div className="relative z-10 flex flex-col p-4 flex-1 overflow-y-auto">
           
-          {/* Header Section */}
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-4 mb-1"
           >
-            <div className="relative w-28 h-28 mb-0">
-              <div 
-                className="absolute inset-0 rounded-full blur-2xl opacity-30"
-                style={{ backgroundColor: customization?.glowColor || "#fce7f3" }}
-              />
-              {/* Dress color ring effect */}
-              <motion.div
-                className="absolute inset-7 rounded-full opacity-40"
-                style={{ backgroundColor: customization?.dressColor || "#ec4899" }}
-                animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-              {/* Animated Sparkles around fairy */}
-              {[...Array(8)].map((_, i) => {
-                const wingStyle = customization?.wingStyle || "butterfly";
-                return (
-                  <motion.div
-                    key={i}
-                    className="absolute"
-                    style={{
-                      top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 60}%`,
-                      left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 60}%`,
-                      backgroundColor: customization?.wingColor || "#f9a8d4",
-                      width: wingStyle === "sparkle" ? 8 : 6,
-                      height: wingStyle === "sparkle" ? 8 : 6,
-                      borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
-                    }}
-                    animate={{
-                      opacity: [0.3, 1, 0.3],
-                      scale: wingStyle === "sparkle" ? [0.3, 1.5, 0.3] : [0.5, 1.2, 0.5],
-                      rotate: wingStyle === "dragonfly" ? [0, 180, 360] : 0,
-                      boxShadow: [`0 0 4px ${customization?.wingColor || "#f9a8d4"}`, `0 0 12px ${customization?.wingColor || "#f9a8d4"}`, `0 0 4px ${customization?.wingColor || "#f9a8d4"}`],
-                    }}
-                    transition={{
-                      duration: wingStyle === "sparkle" ? 1.5 : 2,
-                      repeat: Infinity,
-                      delay: i * 0.25,
-                      ease: "easeInOut",
-                    }}
-                  />
-                );
-              })}
+            <div className="relative w-full h-24 mb-2 rounded-2xl overflow-hidden">
               <img 
-                src={fairyImage} 
-                alt="Fairy" 
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
+                src={forestArtwork} 
+                alt="Enchanted Forest" 
+                className="w-full h-full object-cover"
               />
-              {/* Edit button */}
-              <button
-                onClick={() => setIsCustomizerOpen(true)}
-                className="absolute -bottom-1 -right-1 w-7 h-7 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
-                data-testid="button-customize-fairy-journal"
-              >
-                <Palette className="w-4 h-4 text-pink-600" />
-              </button>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#fcdcec]/80 to-transparent" />
             </div>
+            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Journal</h1>
+            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
+              <Sparkles className="w-3 h-3" />
+              Capture your thoughts
+              <Sparkles className="w-3 h-3" />
+            </p>
           </motion.div>
 
-          {/* Journal Card */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="relative bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-2 h-[50%] overflow-hidden"
           >
-            {/* Seasonal Particles on Card */}
             <SeasonalParticles particleCount={8} variant="dark" />
             
-            {/* Header */}
             <div className="flex justify-between items-baseline">
               <h2 className="text-black text-xs font-bold uppercase tracking-widest">Today's Journal</h2>
               <span className="text-black/70 text-xs">{formatDate(new Date())}</span>
             </div>
 
-            {/* Prompt */}
             <p className="text-black/70 text-sm italic">
               What do I want to remember from this moment?
             </p>
 
-            {/* Textarea with vertical mood slider */}
             <div className="flex-1 flex gap-2 min-h-0 overflow-hidden">
-              {/* Vertical Mood Slider */}
               <div className="bg-white/30 rounded-xl p-1.5 overflow-y-auto scrollbar-thin scrollbar-thumb-pink-300 scrollbar-track-transparent">
                 <div className="flex flex-col gap-0.5">
                   {MOOD_OPTIONS.map((mood) => (
@@ -308,7 +238,6 @@ export default function Journal() {
                 </div>
               </div>
 
-              {/* Textarea */}
               <div className="flex-1 relative min-h-0">
                 {isLoading ? (
                   <div className="w-full h-full bg-white/95 rounded-xl flex items-center justify-center text-pink-600/50">
@@ -326,7 +255,6 @@ export default function Journal() {
               </div>
             </div>
 
-            {/* Actions */}
             <div className="flex gap-2">
               <button
                 onClick={handleSave}
@@ -349,7 +277,6 @@ export default function Journal() {
             </div>
           </motion.div>
 
-          {/* Sleep Quality Slider - Below Card */}
           <motion.div 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -383,12 +310,6 @@ export default function Journal() {
         
         <BottomMenu />
       </div>
-
-      <FairyCustomizer
-        page="journal"
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-      />
     </div>
   );
 }

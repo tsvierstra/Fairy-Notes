@@ -1,12 +1,11 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Plus, Trash2, Pencil, Palette } from "lucide-react";
-import fairyImage from "@assets/2F10D1D6-80EC-4C3C-B92C-A6E4E09AF50A_1764729356450.png";
+import { ChevronLeft, ChevronRight, Plus, Trash2, Pencil, Sparkles } from "lucide-react";
+import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
-import FairyCustomizer from "@/components/FairyCustomizer";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { CalendarEvent, InsertCalendarEvent, FairyCustomization } from "@shared/schema";
+import type { CalendarEvent, InsertCalendarEvent } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -62,16 +61,6 @@ export default function Calendar() {
   const [newEventTitle, setNewEventTitle] = useState("");
   const [newEventTime, setNewEventTime] = useState("");
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
-
-  const { data: customization } = useQuery<FairyCustomization>({
-    queryKey: ["fairy-customization", "calendar"],
-    queryFn: async () => {
-      const res = await fetch("/api/fairy-customizations/calendar");
-      if (!res.ok) throw new Error("Failed to fetch customization");
-      return res.json();
-    },
-  });
 
   const selectedDateKey = formatDateKey(
     selectedDate.getFullYear(),
@@ -210,231 +199,184 @@ export default function Calendar() {
 
         <div className="relative z-10 flex flex-col p-3 flex-1 overflow-y-auto">
 
-          <div className="relative flex-1 mt-12">
-            <motion.div 
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="absolute -top-14 left-1/2 -translate-x-1/2 z-20"
-            >
-              <div className="relative w-[7.7rem] h-[7.7rem]">
-                <div 
-                  className="absolute inset-0 rounded-full blur-2xl opacity-30"
-                  style={{ backgroundColor: customization?.glowColor || "#cffafe" }}
-                />
-                <motion.div
-                  className="absolute inset-9 rounded-full opacity-40"
-                  style={{ backgroundColor: customization?.dressColor || "#06b6d4" }}
-                  animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                />
-                {[...Array(8)].map((_, i) => {
-                  const wingStyle = customization?.wingStyle || "butterfly";
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center mt-2 mb-2"
+          >
+            <div className="relative w-full h-24 mb-2 rounded-2xl overflow-hidden">
+              <img 
+                src={forestArtwork} 
+                alt="Enchanted Forest" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#e6f8fb]/80 to-transparent" />
+            </div>
+            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Calendar</h1>
+            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
+              <Sparkles className="w-3 h-3" />
+              Plan your magical days
+              <Sparkles className="w-3 h-3" />
+            </p>
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="relative flex-1 bg-[#22b8c9]/30 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-3 overflow-hidden"
+          >
+            <SeasonalParticles particleCount={8} />
+          
+            <div className="flex items-center justify-between">
+              <button
+                onClick={handlePrevWeek}
+                className="bg-white/15 hover:bg-white/25 text-black rounded-full p-2 transition-colors"
+                data-testid="button-prev-week"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="text-black font-semibold tracking-wide text-sm">
+                {formatWeekRange(weekStart)}
+              </span>
+              <button
+                onClick={handleNextWeek}
+                className="bg-white/15 hover:bg-white/25 text-black rounded-full p-2 transition-colors"
+                data-testid="button-next-week"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="bg-white/20 rounded-xl p-2">
+              <div className="grid grid-cols-7 gap-1">
+                {weekDays.map((date, index) => {
+                  const dateKey = formatDateKey(date.getFullYear(), date.getMonth(), date.getDate());
+                  const isSelected = dateKey === selectedDateKey;
+                  const hasEvents = eventDates.has(dateKey);
+                  const isToday = dateKey === formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+                  
                   return (
-                    <motion.div
-                      key={i}
-                      className="absolute"
-                      style={{
-                        top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 45}%`,
-                        left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 45}%`,
-                        backgroundColor: customization?.wingColor || "#67e8f9",
-                        width: wingStyle === "sparkle" ? 8 : 6,
-                        height: wingStyle === "sparkle" ? 8 : 6,
-                        borderRadius: wingStyle === "dragonfly" ? "2px" : "50%",
-                      }}
-                      animate={{
-                        opacity: [0.3, 1, 0.3],
-                        scale: wingStyle === "sparkle" ? [0.3, 1.5, 0.3] : [0.5, 1.2, 0.5],
-                        rotate: wingStyle === "dragonfly" ? [0, 180, 360] : 0,
-                        boxShadow: [`0 0 4px ${customization?.wingColor || "#67e8f9"}`, `0 0 12px ${customization?.wingColor || "#67e8f9"}`, `0 0 4px ${customization?.wingColor || "#67e8f9"}`],
-                      }}
-                      transition={{
-                        duration: wingStyle === "sparkle" ? 1.5 : 2,
-                        repeat: Infinity,
-                        delay: i * 0.25,
-                        ease: "easeInOut",
-                      }}
-                    />
+                    <button
+                      key={index}
+                      onClick={() => setSelectedDate(date)}
+                      className={cn(
+                        "flex flex-col items-center py-2 px-1 rounded-xl transition-all",
+                        isSelected && "bg-white/50 ring-2 ring-cyan-500 shadow-lg",
+                        !isSelected && "hover:bg-white/30",
+                        isToday && !isSelected && "bg-cyan-200/50"
+                      )}
+                      data-testid={`day-${dateKey}`}
+                    >
+                      <span className="text-[10px] text-black/60 font-medium mb-1">
+                        {WEEKDAYS[date.getDay()]}
+                      </span>
+                      <span className={cn(
+                        "text-lg font-bold",
+                        isSelected ? "text-cyan-700" : "text-black"
+                      )}>
+                        {date.getDate()}
+                      </span>
+                      {hasEvents && (
+                        <div className="w-1.5 h-1.5 rounded-full bg-cyan-600 mt-1 shadow-[0_0_4px_rgba(6,182,212,0.9)]" />
+                      )}
+                    </button>
                   );
                 })}
-                <img 
-                  src={fairyImage} 
-                  alt="Fairy" 
-                  className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
+              </div>
+            </div>
+
+            <div className="bg-[#00838f]/50 rounded-xl p-3 flex flex-col gap-2 flex-1 overflow-hidden">
+              <div className="flex justify-between items-baseline">
+                <span className="text-black text-xs font-bold uppercase tracking-widest">Events</span>
+                <span className="text-black/70 text-xs">{formatDateLabel(selectedDate)}</span>
+              </div>
+
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  value={newEventTitle}
+                  onChange={(e) => setNewEventTitle(e.target.value)}
+                  placeholder="New event..."
+                  className="flex-1 rounded-full border-none px-3 py-2 text-sm outline-none text-cyan-900 bg-white/95"
+                  data-testid="input-event-title"
+                />
+                <input
+                  type="time"
+                  value={newEventTime}
+                  onChange={(e) => setNewEventTime(e.target.value)}
+                  className="w-20 rounded-full border-none px-2 py-2 text-xs outline-none text-cyan-900 bg-white/95"
+                  data-testid="input-event-time"
                 />
                 <button
-                  onClick={() => setIsCustomizerOpen(true)}
-                  className="absolute bottom-5 -right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
-                  data-testid="button-customize-fairy-calendar"
+                  onClick={handleAddEvent}
+                  disabled={createEventMutation.isPending}
+                  className="bg-gradient-to-br from-cyan-100 to-cyan-300 text-cyan-900 rounded-full px-3 py-2 text-sm font-semibold shadow-lg hover:brightness-105 transition-all disabled:opacity-50"
+                  data-testid="button-add-event"
                 >
-                  <Palette className="w-3 h-3 text-cyan-600" />
-                </button>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="relative h-full bg-[#22b8c9]/30 backdrop-blur-md border border-white/20 rounded-2xl p-3 pt-12 flex flex-col gap-3 overflow-hidden"
-            >
-              <SeasonalParticles particleCount={8} />
-            
-              <div className="flex items-center justify-between">
-                <button
-                  onClick={handlePrevWeek}
-                  className="bg-white/15 hover:bg-white/25 text-black rounded-full p-2 transition-colors"
-                  data-testid="button-prev-week"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-black font-semibold tracking-wide text-sm">
-                  {formatWeekRange(weekStart)}
-                </span>
-                <button
-                  onClick={handleNextWeek}
-                  className="bg-white/15 hover:bg-white/25 text-black rounded-full p-2 transition-colors"
-                  data-testid="button-next-week"
-                >
-                  <ChevronRight className="w-4 h-4" />
+                  <Plus className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="bg-white/20 rounded-xl p-2">
-                <div className="grid grid-cols-7 gap-1">
-                  {weekDays.map((date, index) => {
-                    const dateKey = formatDateKey(date.getFullYear(), date.getMonth(), date.getDate());
-                    const isSelected = dateKey === selectedDateKey;
-                    const hasEvents = eventDates.has(dateKey);
-                    const isToday = dateKey === formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
-                    
-                    return (
-                      <button
-                        key={index}
-                        onClick={() => setSelectedDate(date)}
-                        className={cn(
-                          "flex flex-col items-center py-2 px-1 rounded-xl transition-all",
-                          isSelected && "bg-white/50 ring-2 ring-cyan-500 shadow-lg",
-                          !isSelected && "hover:bg-white/30",
-                          isToday && !isSelected && "bg-cyan-200/50"
-                        )}
-                        data-testid={`day-${dateKey}`}
-                      >
-                        <span className="text-[10px] text-black/60 font-medium mb-1">
-                          {WEEKDAYS[date.getDay()]}
-                        </span>
-                        <span className={cn(
-                          "text-lg font-bold",
-                          isSelected ? "text-cyan-700" : "text-black"
-                        )}>
-                          {date.getDate()}
-                        </span>
-                        {hasEvents && (
-                          <div className="w-1.5 h-1.5 rounded-full bg-cyan-600 mt-1 shadow-[0_0_4px_rgba(6,182,212,0.9)]" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="flex-1 overflow-y-auto flex flex-col gap-1.5">
+                {selectedDateEvents.length === 0 ? (
+                  <p className="text-white/50 text-sm text-center py-4">No events for this day</p>
+                ) : (
+                  selectedDateEvents.map(event => (
+                    <div
+                      key={event.id}
+                      className="flex items-center gap-2 bg-white/10 rounded-xl px-3 py-2.5"
+                      data-testid={`event-${event.id}`}
+                    >
+                      {editingEvent?.id === event.id ? (
+                        <>
+                          <input
+                            type="text"
+                            value={editingEvent.title}
+                            onChange={(e) => setEditingEvent({ ...editingEvent, title: e.target.value })}
+                            className="flex-1 bg-white rounded px-2 py-1 text-sm text-[#173247] outline-none"
+                          />
+                          <button
+                            onClick={handleUpdateEvent}
+                            className="bg-[#e4f6ff] text-[#062438] rounded-full px-3 py-1 text-xs font-semibold"
+                          >
+                            Save
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex-1 flex flex-col">
+                            <span className="text-white font-medium text-sm">{event.title}</span>
+                            {event.time && (
+                              <span className="text-white/70 text-xs">{formatTime12Hour(event.time)}</span>
+                            )}
+                          </div>
+                          <button
+                            onClick={() => setEditingEvent(event)}
+                            className="bg-[#e4f6ff] text-[#062438] rounded-full p-1.5"
+                            data-testid={`button-edit-event-${event.id}`}
+                          >
+                            <Pencil className="w-3 h-3" />
+                          </button>
+                          <button
+                            onClick={() => deleteEventMutation.mutate(event.id)}
+                            className="bg-[#ffd4d4] text-[#062438] rounded-full p-1.5"
+                            data-testid={`button-delete-event-${event.id}`}
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  ))
+                )}
               </div>
-
-              <div className="bg-[#00838f]/50 rounded-xl p-3 flex flex-col gap-2 flex-1 overflow-hidden">
-                <div className="flex justify-between items-baseline">
-                  <span className="text-black text-xs font-bold uppercase tracking-widest">Events</span>
-                  <span className="text-black/70 text-xs">{formatDateLabel(selectedDate)}</span>
-                </div>
-
-                <div className="flex gap-1.5">
-                  <input
-                    type="text"
-                    value={newEventTitle}
-                    onChange={(e) => setNewEventTitle(e.target.value)}
-                    placeholder="New event..."
-                    className="flex-1 rounded-full border-none px-3 py-2 text-sm outline-none text-cyan-900 bg-white/95"
-                    data-testid="input-event-title"
-                  />
-                  <input
-                    type="time"
-                    value={newEventTime}
-                    onChange={(e) => setNewEventTime(e.target.value)}
-                    className="w-20 rounded-full border-none px-2 py-2 text-xs outline-none text-cyan-900 bg-white/95"
-                    data-testid="input-event-time"
-                  />
-                  <button
-                    onClick={handleAddEvent}
-                    disabled={createEventMutation.isPending}
-                    className="bg-gradient-to-br from-cyan-100 to-cyan-300 text-cyan-900 rounded-full px-3 py-2 text-sm font-semibold shadow-lg hover:brightness-105 transition-all disabled:opacity-50"
-                    data-testid="button-add-event"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <div className="flex-1 overflow-y-auto flex flex-col gap-1.5">
-                  {selectedDateEvents.length === 0 ? (
-                    <p className="text-white/50 text-sm text-center py-4">No events for this day</p>
-                  ) : (
-                    selectedDateEvents.map(event => (
-                      <div
-                        key={event.id}
-                        className="flex items-center gap-2 bg-white/10 rounded-xl px-3 py-2.5"
-                        data-testid={`event-${event.id}`}
-                      >
-                        {editingEvent?.id === event.id ? (
-                          <>
-                            <input
-                              type="text"
-                              value={editingEvent.title}
-                              onChange={(e) => setEditingEvent({ ...editingEvent, title: e.target.value })}
-                              className="flex-1 bg-white rounded px-2 py-1 text-sm text-[#173247] outline-none"
-                            />
-                            <button
-                              onClick={handleUpdateEvent}
-                              className="bg-[#e4f6ff] text-[#062438] rounded-full px-3 py-1 text-xs font-semibold"
-                            >
-                              Save
-                            </button>
-                          </>
-                        ) : (
-                          <>
-                            <div className="flex-1 flex flex-col">
-                              <span className="text-white font-medium text-sm">{event.title}</span>
-                              {event.time && (
-                                <span className="text-white/70 text-xs">{formatTime12Hour(event.time)}</span>
-                              )}
-                            </div>
-                            <button
-                              onClick={() => setEditingEvent(event)}
-                              className="bg-[#e4f6ff] text-[#062438] rounded-full p-1.5"
-                              data-testid={`button-edit-event-${event.id}`}
-                            >
-                              <Pencil className="w-3 h-3" />
-                            </button>
-                            <button
-                              onClick={() => deleteEventMutation.mutate(event.id)}
-                              className="bg-[#ffd4d4] text-[#062438] rounded-full p-1.5"
-                              data-testid={`button-delete-event-${event.id}`}
-                            >
-                              <Trash2 className="w-3 h-3" />
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
         
         <BottomMenu />
       </div>
-
-      <FairyCustomizer
-        page="calendar"
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-      />
     </div>
   );
 }
