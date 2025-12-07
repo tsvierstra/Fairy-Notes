@@ -72,14 +72,14 @@ function SwipeableHabitRow({
               <button
                 key={dayIdx}
                 onClick={() => handleToggle(habit.name, day)}
-                className="relative flex items-center justify-center h-7"
+                className="relative flex items-center justify-center h-8"
                 data-testid={`star-${habit.id}-${dayIdx}`}
               >
                 <motion.span
                   animate={completed ? { scale: [1, 1.3, 1] } : {}}
                   transition={{ duration: 0.3 }}
                   className={cn(
-                    "text-lg transition-all",
+                    "text-xl transition-all",
                     completed 
                       ? "text-amber-400 drop-shadow-[0_0_5px_rgba(246,177,63,0.7)]" 
                       : "text-purple-300"
