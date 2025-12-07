@@ -38,12 +38,26 @@ function SwipeableTaskRow({
         className="absolute right-0 top-0 bottom-0 flex items-center gap-2 px-3"
         style={{ opacity: editOpacity }}
       >
-        <div className="bg-purple-400 rounded-full p-2">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onEdit();
+          }}
+          className="bg-purple-400 rounded-full p-2 hover:bg-purple-500 transition-colors"
+          data-testid={`button-edit-task-${task.id}`}
+        >
           <Pencil className="w-3 h-3 text-white" />
-        </div>
-        <div className="bg-red-400 rounded-full p-2">
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete();
+          }}
+          className="bg-red-400 rounded-full p-2 hover:bg-red-500 transition-colors"
+          data-testid={`button-delete-task-${task.id}`}
+        >
           <Trash2 className="w-3 h-3 text-white" />
-        </div>
+        </button>
       </motion.div>
 
       <motion.div
