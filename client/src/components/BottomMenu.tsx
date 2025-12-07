@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Sparkles, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Heart, MoreHorizontal, X, UtensilsCrossed, Star, CheckSquare } from "lucide-react";
+import { Sparkles, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Heart, MoreHorizontal, X, UtensilsCrossed, Star, CheckSquare, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -22,6 +22,7 @@ export default function BottomMenu() {
     { href: "/habits", icon: Star, label: "Habits" },
     { href: "/period", icon: Heart, label: "Period" },
     { href: "/food", icon: UtensilsCrossed, label: "Food" },
+    { href: "/progress", icon: Share2, label: "Share" },
   ];
 
   const isSecondaryActive = secondaryItems.some(item => item.href === location);
