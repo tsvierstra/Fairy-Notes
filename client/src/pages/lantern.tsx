@@ -107,7 +107,7 @@ export default function Lantern() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#2d3a5f] to-[#1a1f3a] p-4 font-sans relative overflow-hidden">
 
-      <div className="relative w-full max-w-[390px] h-[100dvh] max-h-[720px] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#3d4a6d] ring-1 ring-purple-900/30">
+      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,720px)] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#3d4a6d] ring-1 ring-purple-900/30 flex flex-col">
         
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -120,7 +120,7 @@ export default function Lantern() {
           )}
         </div>
 
-        <div className="relative z-10 flex flex-col items-center p-4 h-full">
+        <div className="relative z-10 flex flex-col items-center p-4 flex-1 overflow-y-auto">
           
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
@@ -148,7 +148,7 @@ export default function Lantern() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.5 }}
-            className="relative w-full bg-[#1a1f3a]/70 backdrop-blur-md border border-purple-800/40 rounded-2xl p-4 flex flex-col items-center flex-1 mb-16 overflow-hidden"
+            className="relative w-full bg-[#1a1f3a]/70 backdrop-blur-md border border-purple-800/40 rounded-2xl p-4 flex flex-col items-center flex-1 overflow-hidden"
           >
             <h2 className="text-purple-200 text-xs font-bold uppercase tracking-widest mb-3">Make a Wish</h2>
 
