@@ -232,8 +232,8 @@ export default function Period() {
             <img
               src="/images/fairy-rose.png"
               alt="Fairy"
-              className="absolute bottom-0 left-1/2 w-24 pointer-events-none"
-              style={{ transform: 'translateX(-50%)', opacity: 0.35 }}
+              className="absolute bottom-0 left-1/2 w-28 pointer-events-none"
+              style={{ transform: 'translateX(-35%)', opacity: 0.35 }}
             />
             <h2 className="font-semibold text-[#9b436d] text-sm mb-2 relative z-10" data-testid="text-summary-title">
               Cycle Summary
