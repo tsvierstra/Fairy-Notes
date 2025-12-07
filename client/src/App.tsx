@@ -19,10 +19,10 @@ import Progress from "@/pages/progress";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={Calendar} />
+      <Route path="/affirmations" component={Home} />
       <Route path="/tasks" component={Tasks} />
       <Route path="/journal" component={Journal} />
-      <Route path="/calendar" component={Calendar} />
       <Route path="/tips" component={Tips} />
       <Route path="/lantern" component={Lantern} />
       <Route path="/wheel" component={Wheel} />

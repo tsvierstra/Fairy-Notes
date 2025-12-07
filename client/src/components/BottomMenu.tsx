@@ -9,10 +9,10 @@ export default function BottomMenu() {
   const [showMore, setShowMore] = useState(false);
 
   const primaryItems = [
-    { href: "/calendar", icon: CalendarDays, label: "Calendar" },
+    { href: "/", icon: CalendarDays, label: "Calendar" },
     { href: "/tasks", icon: CheckSquare, label: "Tasks" },
     { href: "/journal", icon: BookHeart, label: "Journal" },
-    { href: "/", icon: Sparkles, label: "Affirm" },
+    { href: "/affirmations", icon: Sparkles, label: "Affirm" },
     { href: "/tips", icon: Lightbulb, label: "Tips" },
   ];
 
