@@ -154,12 +154,12 @@ export default function Rest() {
           >
             <SeasonalParticles particleCount={8} />
 
-            <div className={`${currentTheme.accentBg} rounded-xl p-4 flex items-center gap-4`}>
-              <Moon className="w-6 h-6 text-purple-200 flex-shrink-0" />
-              <div className="flex-1 flex flex-col gap-2">
+            <div className={`${currentTheme.accentBg} rounded-xl p-3 flex items-center gap-3`}>
+              <Moon className="w-5 h-5 text-purple-200 flex-shrink-0" />
+              <div className="flex-1 flex flex-col gap-1.5">
                 <div className="flex justify-between items-center">
                   <span className="text-xs font-semibold text-black uppercase tracking-wide">Sleep Quality</span>
-                  <span className="text-sm font-bold text-purple-800 bg-white/60 px-2.5 py-1 rounded-full" data-testid="text-sleep-value">
+                  <span className="text-sm font-bold text-purple-800 bg-white/80 px-2.5 py-1 rounded-full shadow-sm" data-testid="text-sleep-value">
                     {moodEntry?.sleepQuality ?? 5}/10
                   </span>
                 </div>
@@ -171,7 +171,7 @@ export default function Rest() {
                     max="10"
                     value={moodEntry?.sleepQuality ?? 5}
                     onChange={(e) => handleSleepChange(parseInt(e.target.value))}
-                    className="flex-1 h-2.5 appearance-none bg-white/40 rounded-full cursor-pointer accent-purple-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gradient-to-br [&::-webkit-slider-thumb]:from-purple-200 [&::-webkit-slider-thumb]:to-purple-400 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white"
+                    className="flex-1 h-3 appearance-none bg-white/70 rounded-full cursor-pointer shadow-inner [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gradient-to-br [&::-webkit-slider-thumb]:from-purple-300 [&::-webkit-slider-thumb]:to-purple-500 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white"
                     data-testid="slider-sleep-quality"
                   />
                   <span className="text-sm">✨</span>
@@ -179,18 +179,17 @@ export default function Rest() {
               </div>
             </div>
 
-            <div className={`${currentTheme.accentBg} rounded-xl p-4`}>
-              <div className="flex items-center gap-2 mb-3">
-                <Zap className="w-5 h-5 text-yellow-300" />
+            <div className={`${currentTheme.accentBg} rounded-xl p-3`}>
+              <div className="flex items-center gap-2 mb-2">
+                <Zap className="w-4 h-4 text-yellow-300" />
                 <span className="text-xs font-semibold text-black uppercase tracking-wide">Energy Check-in</span>
               </div>
-              <p className="text-black/70 text-sm mb-3">How's your energy today?</p>
               <div className="grid grid-cols-7 gap-1">
                 {ENERGY_OPTIONS.map((energy) => (
                   <button
                     key={energy.value}
                     onClick={() => handleEnergySelect(energy.value)}
-                    className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all ${
+                    className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
                       selectedEnergy === energy.value
                         ? "bg-white shadow-md scale-110 ring-2 ring-purple-300"
                         : "bg-white/30 hover:bg-white/50 hover:scale-105"
@@ -198,13 +197,13 @@ export default function Rest() {
                     data-testid={`energy-${energy.value}`}
                     title={energy.label}
                   >
-                    <span className="text-xl">{energy.emoji}</span>
+                    <span className="text-lg">{energy.emoji}</span>
                   </button>
                 ))}
               </div>
               {selectedEnergy && (
-                <p className="text-center text-sm text-black/70 mt-3">
-                  You're feeling <span className="font-semibold">{ENERGY_OPTIONS.find(e => e.value === selectedEnergy)?.label}</span> today
+                <p className="text-center text-xs text-black/70 mt-2">
+                  Feeling <span className="font-semibold">{ENERGY_OPTIONS.find(e => e.value === selectedEnergy)?.label}</span>
                 </p>
               )}
             </div>
