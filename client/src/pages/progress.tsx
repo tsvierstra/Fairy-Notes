@@ -134,7 +134,7 @@ export default function Progress() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-2 mb-4"
           >
-            <div className="relative w-20 h-20 mb-2">
+            <div className="relative w-[88px] h-[88px] mb-2">
               <div className="absolute inset-0 rounded-full blur-2xl opacity-40 bg-purple-300" />
               <motion.div
                 className="absolute inset-4 rounded-full opacity-40 bg-pink-400"
@@ -145,6 +145,7 @@ export default function Progress() {
                 src={unicornImage}
                 alt="Unicorn"
                 className="relative z-10 w-full h-full object-contain drop-shadow-lg"
+                style={{ transform: 'scaleX(-1)' }}
               />
             </div>
             <h1 
