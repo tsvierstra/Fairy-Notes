@@ -241,7 +241,7 @@ export default function Weekly() {
               </span>
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-2 mb-2" style={{ scrollbarWidth: 'thin' }}>
+            <div className="flex-1 min-h-0 overflow-y-auto space-y-2 mb-2" style={{ scrollbarWidth: 'thin' }}>
               <AnimatePresence mode="popLayout">
                 {selectedDayTasks.map((task: WeeklyTask) => (
                   <motion.div
@@ -250,7 +250,7 @@ export default function Weekly() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: -50 }}
                     className={cn(
-                      "bg-white/20 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 group",
+                      "bg-white/20 backdrop-blur-sm rounded-lg p-2 flex items-center gap-2 group",
                       task.done && "opacity-60"
                     )}
                   >
@@ -263,16 +263,16 @@ export default function Weekly() {
                       data-testid={`checkbox-task-${task.id}`}
                     >
                       <div className={cn(
-                        "w-5 h-5 rounded-full border-2 transition-all flex items-center justify-center",
+                        "w-4 h-4 rounded-full border-2 transition-all flex items-center justify-center",
                         task.done 
                           ? "bg-purple-400 border-purple-400" 
                           : "border-white/50 hover:border-white"
                       )}>
-                        {task.done && <Check className="w-3 h-3 text-white" />}
+                        {task.done && <Check className="w-2.5 h-2.5 text-white" />}
                       </div>
                     </button>
                     <span className={cn(
-                      "flex-1 text-sm text-black",
+                      "flex-1 text-xs text-black",
                       task.done && "line-through opacity-60"
                     )}>
                       {task.text}
@@ -316,7 +316,7 @@ export default function Weekly() {
               </div>
             )}
 
-            <div className="mt-3 pt-2 border-t border-white/20">
+            <div className="mt-2 pt-2 border-t border-white/20 flex-shrink-0">
               <div className="flex items-center gap-1 mb-2">
                 <StickyNote className="w-3 h-3 text-purple-200" />
                 <span className="text-[10px] font-bold text-purple-200 uppercase tracking-wider">Weekly Notes</span>
@@ -341,7 +341,7 @@ export default function Weekly() {
                 </button>
               </div>
               
-              <div className="flex flex-wrap gap-1 max-h-[40px] overflow-y-auto" style={{ scrollbarWidth: 'thin' }}>
+              <div className="flex flex-wrap gap-1 max-h-[30px] overflow-y-auto" style={{ scrollbarWidth: 'thin' }}>
                 {notes.map((note: Note) => (
                   <motion.div
                     key={note.id}
