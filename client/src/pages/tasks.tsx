@@ -1,82 +1,126 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Check, Sparkles, Palette, Droplets, Heart, Footprints } from "lucide-react";
+import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from "framer-motion";
+import { Plus, Trash2, Check, Sparkles, Palette, Pencil } from "lucide-react";
 import fairyImage from "@assets/BE1E0D61-DA00-444A-A13D-0B6E0836C136_1764727971813.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { Task, InsertTask, FairyCustomization, Habit } from "@shared/schema";
-
-const HABITS = [
-  { id: "water", name: "Drink Water", icon: Droplets },
-  { id: "movement", name: "Move Your Body", icon: Footprints },
-  { id: "me-time", name: "Me Time", icon: Heart },
-];
-
-const MAX_LEVEL = 3;
-
-function getStageLabel(level: number): string {
-  if (level === 0) return "Seedling";
-  if (level === 1) return "Sprout";
-  if (level === 2) return "Bud";
-  return "Bloom";
-}
+import type { Task, InsertTask, FairyCustomization } from "@shared/schema";
 
 type Priority = "low" | "medium" | "high";
+
+function SwipeableTaskRow({
+  task,
+  onToggle,
+  onEdit,
+  onDelete,
+  getPriorityColor,
+}: {
+  task: Task;
+  onToggle: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+  getPriorityColor: (p: Priority) => string;
+}) {
+  const [isDeleting, setIsDeleting] = useState(false);
+  const x = useMotionValue(0);
+  const editOpacity = useTransform(x, [-120, -60], [1, 0]);
+
+  const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (isDeleting) return;
+    if (info.offset.x < -100) {
+      setIsDeleting(true);
+      onDelete();
+    } else if (info.offset.x < -40) {
+      x.set(0);
+      onEdit();
+    }
+    x.set(0);
+  };
+
+  const handleDelete = () => {
+    if (isDeleting) return;
+    setIsDeleting(true);
+    onDelete();
+  };
+
+  return (
+    <div className="relative overflow-hidden rounded-2xl">
+      <motion.div
+        className="absolute right-0 top-0 bottom-0 flex items-center gap-2 px-3"
+        style={{ opacity: editOpacity }}
+      >
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            x.set(0);
+            onEdit();
+          }}
+          className="bg-purple-400 rounded-full p-2 hover:bg-purple-500 transition-colors"
+        >
+          <Pencil className="w-3 h-3 text-white" />
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            handleDelete();
+          }}
+          className="bg-red-400 rounded-full p-2 hover:bg-red-500 transition-colors"
+          disabled={isDeleting}
+        >
+          <Trash2 className="w-3 h-3 text-white" />
+        </button>
+      </motion.div>
+
+      <motion.div
+        drag="x"
+        dragConstraints={{ left: -120, right: 0 }}
+        dragElastic={0.1}
+        onDragEnd={handleDragEnd}
+        style={{ x }}
+        className="group flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl p-3 transition-all cursor-grab active:cursor-grabbing"
+      >
+        <button
+          onClick={onToggle}
+          className={cn(
+            "w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-300",
+            task.done 
+              ? "bg-purple-400 border-purple-400 scale-110" 
+              : "border-purple-300/50 hover:border-purple-300"
+          )}
+        >
+          {task.done && <Check className="w-3.5 h-3.5 text-[#2D1B4E] stroke-[3]" />}
+        </button>
+        
+        <div className="flex-1 min-w-0">
+          <p className={cn(
+            "text-sm font-medium transition-all duration-300 truncate",
+            task.done ? "text-white/30 line-through" : "text-white"
+          )}>
+            {task.text}
+          </p>
+        </div>
+
+        <div className={cn(
+          "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border",
+          getPriorityColor(task.priority)
+        )}>
+          {task.priority}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function Tasks() {
   const queryClient = useQueryClient();
   const [newTask, setNewTask] = useState("");
   const [priority, setPriority] = useState<Priority>("medium");
   const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
-
-  const { data: habits = [] } = useQuery<Habit[]>({
-    queryKey: ["/api/habits"],
-    queryFn: async () => {
-      const res = await fetch("/api/habits");
-      if (!res.ok) throw new Error("Failed to fetch habits");
-      return res.json();
-    },
-  });
-
-  const saveHabitMutation = useMutation({
-    mutationFn: async (habit: { habitId: string; name: string; level: number; count: number }) => {
-      const res = await fetch("/api/habits", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(habit),
-      });
-      if (!res.ok) throw new Error("Failed to save habit");
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/habits"] });
-    },
-  });
-
-  const getHabitState = (habitId: string) => {
-    const habit = habits.find((h: any) => h.habitId === habitId);
-    return habit || { level: 0, count: 0 };
-  };
-
-  const handleHabitComplete = (habitId: string, habitName: string) => {
-    const currentState = getHabitState(habitId);
-    let newLevel = currentState.level;
-    const newCount = currentState.count + 1;
-
-    if (newLevel < MAX_LEVEL && newCount % 3 === 0) {
-      newLevel += 1;
-    }
-
-    saveHabitMutation.mutate({
-      habitId,
-      name: habitName,
-      level: newLevel,
-      count: newCount,
-    });
-  };
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [editTaskText, setEditTaskText] = useState("");
 
   const { data: customization } = useQuery<FairyCustomization>({
     queryKey: ["fairy-customization", "tasks"],
@@ -359,52 +403,82 @@ export default function Tasks() {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: 20 }}
-                      className="group flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl p-3 transition-all"
                     >
-                      <button
-                        onClick={() => toggleTask(task.id)}
-                        className={cn(
-                          "w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-300",
-                          task.done 
-                            ? "bg-purple-400 border-purple-400 scale-110" 
-                            : "border-purple-300/50 hover:border-purple-300"
-                        )}
-                      >
-                        {task.done && <Check className="w-3.5 h-3.5 text-[#2D1B4E] stroke-[3]" />}
-                      </button>
-                      
-                      <div className="flex-1 min-w-0">
-                        <p className={cn(
-                          "text-sm font-medium transition-all duration-300 truncate",
-                          task.done ? "text-white/30 line-through" : "text-white"
-                        )}>
-                          {task.text}
-                        </p>
-                      </div>
-
-                      <div className={cn(
-                        "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border",
-                        getPriorityColor(task.priority)
-                      )}>
-                        {task.priority}
-                      </div>
-
-                      <button
-                        onClick={() => deleteTask(task.id)}
-                        className="text-white/20 hover:text-rose-300 transition-colors p-1 opacity-0 group-hover:opacity-100"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <SwipeableTaskRow
+                        task={task}
+                        onToggle={() => toggleTask(task.id)}
+                        onEdit={() => {
+                          setEditingTask(task);
+                          setEditTaskText(task.text);
+                        }}
+                        onDelete={() => deleteTask(task.id)}
+                        getPriorityColor={getPriorityColor}
+                      />
                     </motion.div>
                   ))
                 )}
               </AnimatePresence>
             </div>
 
+            <p className="text-center text-[10px] text-white/40 mt-2">
+              Swipe left to edit or delete
+            </p>
+
           </motion.div>
         </div>
         
         <BottomMenu />
+
+        {editingTask && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            onClick={() => setEditingTask(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="bg-[#e6d5f5] rounded-2xl p-4 w-full max-w-[300px] shadow-xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h3 className="text-lg font-bold text-[#4a3b5f] mb-3">Edit Task</h3>
+              <input
+                type="text"
+                value={editTaskText}
+                onChange={(e) => setEditTaskText(e.target.value)}
+                className="w-full bg-white rounded-lg px-3 py-2 text-sm text-black mb-3 focus:outline-none focus:ring-2 focus:ring-purple-400"
+                data-testid="input-edit-task"
+                autoFocus
+              />
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setEditingTask(null)}
+                  className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg py-2 text-sm font-medium transition-colors"
+                  data-testid="button-cancel-edit"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => {
+                    if (editTaskText.trim()) {
+                      updateTaskMutation.mutate({
+                        id: editingTask.id,
+                        updates: { text: editTaskText.trim() },
+                      });
+                      setEditingTask(null);
+                    }
+                  }}
+                  className="flex-1 bg-purple-500 hover:bg-purple-600 text-white rounded-lg py-2 text-sm font-medium transition-colors"
+                  data-testid="button-save-edit"
+                >
+                  Save
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
       </div>
 
       <FairyCustomizer
