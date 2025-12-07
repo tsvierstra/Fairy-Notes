@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Sparkles, LogIn } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
-import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { useAuth } from "@/hooks/useAuth";
 import { useLocation } from "wouter";
@@ -13,7 +12,7 @@ export default function Login() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      setLocation("/profile");
+      setLocation("/");
     }
   }, [isLoading, isAuthenticated, setLocation]);
 
@@ -63,7 +62,7 @@ export default function Login() {
             transition={{ delay: 0.4 }}
             className="text-black/70 mb-6"
           >
-            Sign in to save your progress and sync across devices
+            Sign in to access your magical planner
           </motion.p>
 
           <motion.div
@@ -96,22 +95,24 @@ export default function Login() {
             <ul className="text-sm text-black/70 space-y-2 text-left">
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
-                Save your journal entries & tasks
+                Daily affirmations & journal
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
-                Sync across all your devices
+                Task planner & habit tracker
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                Access your profile & settings
+                Period & food tracking
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                Wishes, self-care wheel & more
               </li>
             </ul>
           </motion.div>
         </motion.div>
       </div>
-
-      <BottomMenu />
     </div>
   );
 }
