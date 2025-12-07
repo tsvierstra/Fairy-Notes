@@ -1,17 +1,11 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Check, Sparkles, ChevronLeft, ChevronRight, Droplets, Heart, Footprints, Circle, StickyNote } from "lucide-react";
+import { Plus, Trash2, Check, ChevronLeft, ChevronRight, Circle, StickyNote, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format, startOfWeek, addDays, addWeeks, subWeeks, isSameDay, parseISO } from "date-fns";
-import type { Habit, HabitCompletion, WeeklyTask, Note } from "@shared/schema";
-
-const HABITS = [
-  { id: "water", name: "Water", icon: Droplets, color: "bg-blue-400" },
-  { id: "movement", name: "Move", icon: Footprints, color: "bg-green-400" },
-  { id: "me-time", name: "Me", icon: Heart, color: "bg-pink-400" },
-];
+import type { WeeklyTask, Note } from "@shared/schema";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -20,7 +14,16 @@ export default function Weekly() {
   const [currentWeekStart, setCurrentWeekStart] = useState(() => 
     startOfWeek(new Date(), { weekStartsOn: 1 })
   );
-    const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [selectedDay, setSelectedDay] = useState<number | null>(() => {
+    const today = new Date();
+    const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+    for (let i = 0; i < 7; i++) {
+      if (isSameDay(addDays(weekStart, i), today)) {
+        return i;
+      }
+    }
+    return 0;
+  });
   const [newTaskText, setNewTaskText] = useState("");
   const [newNoteText, setNewNoteText] = useState("");
 
@@ -28,24 +31,6 @@ export default function Weekly() {
     Array.from({ length: 7 }, (_, i) => addDays(currentWeekStart, i)),
     [currentWeekStart]
   );
-
-  const { data: habits = [] } = useQuery<Habit[]>({
-    queryKey: ["/api/habits"],
-    queryFn: async () => {
-      const res = await fetch("/api/habits");
-      if (!res.ok) throw new Error("Failed to fetch habits");
-      return res.json();
-    },
-  });
-
-  const { data: habitCompletions = [] } = useQuery<HabitCompletion[]>({
-    queryKey: ["/api/habit-completions"],
-    queryFn: async () => {
-      const res = await fetch("/api/habit-completions");
-      if (!res.ok) throw new Error("Failed to fetch habit completions");
-      return res.json();
-    },
-  });
 
   const { data: weeklyTasks = [] } = useQuery<WeeklyTask[]>({
     queryKey: ["/api/weekly-tasks"],
@@ -64,37 +49,6 @@ export default function Weekly() {
       const res = await fetch(`/api/notes?weekStart=${weekStartStr}`);
       if (!res.ok) throw new Error("Failed to fetch notes");
       return res.json();
-    },
-  });
-
-  const toggleHabitMutation = useMutation({
-    mutationFn: async ({ habitName, date }: { habitName: string; date: string }) => {
-      const res = await fetch("/api/habit-completions/toggle", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ habitName, date }),
-      });
-      if (!res.ok) throw new Error("Failed to toggle habit");
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/habit-completions"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/habits"] });
-    },
-  });
-
-  const saveHabitMutation = useMutation({
-    mutationFn: async (habit: { habitId: string; name: string; level: number; count: number }) => {
-      const res = await fetch("/api/habits", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(habit),
-      });
-      if (!res.ok) throw new Error("Failed to save habit");
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/habits"] });
     },
   });
 
@@ -134,6 +88,7 @@ export default function Weekly() {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Failed to delete task");
+      return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/weekly-tasks"] });
@@ -176,63 +131,26 @@ export default function Weekly() {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Failed to delete note");
+      return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/notes", weekStartStr] });
     },
   });
 
-  const isHabitCompleted = (habitId: string, date: Date) => {
-    const dateStr = format(date, "yyyy-MM-dd");
-    return habitCompletions.some(
-      (c: HabitCompletion) => c.habitName === habitId && c.date === dateStr
-    );
-  };
-
-  const getHabitState = (habitId: string) => {
-    const habit = habits.find((h: any) => h.habitId === habitId);
-    return habit || { level: 0, count: 0 };
-  };
-
-  const handleHabitToggle = async (habitId: string, habitName: string, date: Date) => {
-    const dateStr = format(date, "yyyy-MM-dd");
-    const wasCompleted = isHabitCompleted(habitId, date);
-    
-    await toggleHabitMutation.mutateAsync({ habitName: habitId, date: dateStr });
-    
-    if (!wasCompleted) {
-      const currentState = getHabitState(habitId);
-      let newLevel = currentState.level;
-      const newCount = currentState.count + 1;
-      
-      if (newLevel < 3 && newCount % 3 === 0) {
-        newLevel += 1;
-      }
-      
-      saveHabitMutation.mutate({
-        habitId,
-        name: habitName,
-        level: newLevel,
-        count: newCount,
-      });
-    }
-  };
-
   const getTasksForDay = (date: Date) => {
     const dateStr = format(date, "yyyy-MM-dd");
-    return weeklyTasks.filter((t: WeeklyTask) => t.date === dateStr);
+    return weeklyTasks.filter((task: WeeklyTask) => task.date === dateStr);
   };
 
   const addTask = () => {
     if (!newTaskText.trim() || selectedDay === null) return;
-    const dateStr = format(weekDays[selectedDay], "yyyy-MM-dd");
     createWeeklyTaskMutation.mutate({
       text: newTaskText,
-      date: dateStr,
+      date: format(weekDays[selectedDay], "yyyy-MM-dd"),
       done: false,
     });
     setNewTaskText("");
-    setSelectedDay(null);
   };
 
   const addNote = () => {
@@ -253,6 +171,8 @@ export default function Weekly() {
 
   const isToday = (date: Date) => isSameDay(date, new Date());
 
+  const selectedDayTasks = selectedDay !== null ? getTasksForDay(weekDays[selectedDay]) : [];
+
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#f6edfc] to-[#af95d2] p-4 font-sans relative overflow-hidden">
       
@@ -262,7 +182,6 @@ export default function Weekly() {
       </div>
 
       <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#e6d5f5] to-[#a288c4] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b99bdb] ring-1 ring-white/20 flex flex-col">
-        
         
         <div className="relative z-10 flex flex-col p-3 h-full">
           
@@ -288,225 +207,175 @@ export default function Weekly() {
             </div>
           </div>
 
-          <h1 className="text-center text-lg font-bold text-black tracking-wide mb-2">Weekly Spread</h1>
+          <h1 className="text-center text-lg font-bold text-black tracking-wide mb-2">Weekly Tasks</h1>
 
-          <div className="flex-1 bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-2 mb-14 -mt-[3%] overflow-hidden flex flex-col">
+          <div className="flex-1 bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 mb-14 overflow-hidden flex flex-col">
             
-            <div className="mb-2">
-              <div className="flex items-center gap-1 mb-1.5">
-                <Sparkles className="w-3 h-3 text-purple-200" />
-                <span className="text-[10px] font-bold text-purple-200 uppercase tracking-wider">Habit Tracker</span>
-              </div>
-              
-              <div className="bg-white/10 rounded-xl p-2">
-                <div className="grid grid-cols-8 gap-1">
-                  <div className="col-span-1" />
-                  {DAY_LABELS.map((label, i) => (
-                    <div 
-                      key={label} 
-                      className={cn(
-                        "text-center text-[9px] font-bold",
-                        isToday(weekDays[i]) ? "text-yellow-300" : "text-white/60"
-                      )}
-                    >
-                      {label}
-                    </div>
-                  ))}
-                </div>
-                
-                {HABITS.map((habit) => {
-                  const Icon = habit.icon;
-                  return (
-                    <div key={habit.id} className="grid grid-cols-8 gap-1 mt-1.5 items-center">
-                      <div className="flex items-center justify-center">
-                        <div className={cn("w-5 h-5 rounded-full flex items-center justify-center", habit.color)}>
-                          <Icon className="w-3 h-3 text-white" />
-                        </div>
-                      </div>
-                      {weekDays.map((day, dayIdx) => {
-                        const completed = isHabitCompleted(habit.id, day);
-                        return (
-                          <button
-                            key={dayIdx}
-                            onClick={() => handleHabitToggle(habit.id, habit.name, day)}
-                            className="flex items-center justify-center h-6"
-                            data-testid={`habit-dot-${habit.id}-${dayIdx}`}
-                          >
-                            <motion.div
-                              animate={completed ? { scale: [1, 1.2, 1] } : {}}
-                              className={cn(
-                                "w-4 h-4 rounded-full border-2 transition-all",
-                                completed 
-                                  ? `${habit.color} border-transparent` 
-                                  : "border-white/30 bg-transparent hover:border-white/50"
-                              )}
-                            >
-                              {completed && (
-                                <Check className="w-full h-full p-0.5 text-white" />
-                              )}
-                            </motion.div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="flex gap-1 mb-3 overflow-x-auto pb-1" style={{ scrollbarWidth: 'thin' }}>
+              {weekDays.map((day, dayIdx) => (
+                <button
+                  key={dayIdx}
+                  onClick={() => setSelectedDay(dayIdx)}
+                  className={cn(
+                    "flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all",
+                    selectedDay === dayIdx
+                      ? "bg-white text-purple-600 shadow-md"
+                      : isToday(day)
+                        ? "bg-yellow-400/30 text-black hover:bg-yellow-400/50"
+                        : "bg-white/20 text-black hover:bg-white/30"
+                  )}
+                  data-testid={`day-tab-${dayIdx}`}
+                >
+                  <div className="flex flex-col items-center">
+                    <span>{DAY_LABELS[dayIdx]}</span>
+                    <span className="text-[10px] opacity-70">{format(day, "d")}</span>
+                  </div>
+                </button>
+              ))}
             </div>
 
-            <div className="flex-1 min-h-0 flex flex-col">
-              <div className="flex items-center gap-1 mb-1.5">
-                <Circle className="w-3 h-3 text-purple-200" />
-                <span className="text-[10px] font-bold text-purple-200 uppercase tracking-wider">Daily Tasks</span>
-              </div>
-              
-              <div className="grid grid-cols-7 gap-1 flex-1 min-h-0">
-                {weekDays.map((day, dayIdx) => {
-                  const dayTasks = getTasksForDay(day);
-                  const isSelected = selectedDay === dayIdx;
-                  
-                  return (
-                    <div 
-                      key={dayIdx}
-                      className={cn(
-                        "bg-white/10 rounded-lg p-1 flex flex-col transition-all cursor-pointer",
-                        isSelected && "ring-2 ring-purple-300",
-                        isToday(day) && "bg-yellow-400/20"
-                      )}
-                      onClick={() => setSelectedDay(isSelected ? null : dayIdx)}
-                      data-testid={`day-column-${dayIdx}`}
+            <div className="flex items-center gap-1 mb-2">
+              <Circle className="w-3 h-3 text-purple-200" />
+              <span className="text-[10px] font-bold text-purple-200 uppercase tracking-wider">
+                {selectedDay !== null ? format(weekDays[selectedDay], "EEEE") : "Select a day"}
+              </span>
+            </div>
+
+            <div className="flex-1 overflow-y-auto space-y-2 mb-2" style={{ scrollbarWidth: 'thin' }}>
+              <AnimatePresence mode="popLayout">
+                {selectedDayTasks.map((task: WeeklyTask) => (
+                  <motion.div
+                    key={task.id}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, x: -50 }}
+                    className={cn(
+                      "bg-white/20 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 group",
+                      task.done && "opacity-60"
+                    )}
+                  >
+                    <button
+                      onClick={() => updateWeeklyTaskMutation.mutate({
+                        id: task.id,
+                        updates: { done: !task.done },
+                      })}
+                      className="flex-shrink-0"
+                      data-testid={`checkbox-task-${task.id}`}
                     >
                       <div className={cn(
-                        "text-center text-[9px] font-bold mb-1",
-                        isToday(day) ? "text-yellow-300" : "text-white/70"
+                        "w-5 h-5 rounded-full border-2 transition-all flex items-center justify-center",
+                        task.done 
+                          ? "bg-purple-400 border-purple-400" 
+                          : "border-white/50 hover:border-white"
                       )}>
-                        {format(day, "d")}
+                        {task.done && <Check className="w-3 h-3 text-white" />}
                       </div>
-                      
-                      <div className="flex-1 space-y-0.5 overflow-y-auto" style={{ maxHeight: '80px' }}>
-                        {dayTasks.map((task: WeeklyTask) => (
-                          <motion.div
-                            key={task.id}
-                            className="flex items-start gap-0.5 group"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                          >
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                updateWeeklyTaskMutation.mutate({
-                                  id: task.id,
-                                  updates: { done: !task.done },
-                                });
-                              }}
-                              className="flex-shrink-0 mt-0.5"
-                            >
-                              <div className={cn(
-                                "w-2.5 h-2.5 rounded-sm border transition-all",
-                                task.done 
-                                  ? "bg-purple-400 border-purple-400" 
-                                  : "border-white/40"
-                              )}>
-                                {task.done && <Check className="w-full h-full text-white" />}
-                              </div>
-                            </button>
-                            <span className={cn(
-                              "text-[8px] leading-tight break-words",
-                              task.done ? "text-white/40 line-through" : "text-white"
-                            )}>
-                              {task.text}
-                            </span>
-                          </motion.div>
-                        ))}
-                      </div>
-                      
-                      {isSelected && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          className="mt-1"
-                        >
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              const text = prompt("Enter task:");
-                              if (text) {
-                                createWeeklyTaskMutation.mutate({
-                                  text,
-                                  date: format(day, "yyyy-MM-dd"),
-                                  done: false,
-                                });
-                              }
-                            }}
-                            className="w-full py-0.5 bg-purple-400/50 rounded text-[8px] text-white hover:bg-purple-400/70 transition-colors"
-                            data-testid={`button-add-task-${dayIdx}`}
-                          >
-                            <Plus className="w-3 h-3 mx-auto" />
-                          </button>
-                        </motion.div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                    </button>
+                    <span className={cn(
+                      "flex-1 text-sm text-black",
+                      task.done && "line-through opacity-60"
+                    )}>
+                      {task.text}
+                    </span>
+                    <button
+                      onClick={() => deleteWeeklyTaskMutation.mutate(task.id)}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity p-1"
+                      data-testid={`button-delete-task-${task.id}`}
+                    >
+                      <Trash2 className="w-4 h-4 text-red-300 hover:text-red-400" />
+                    </button>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+              
+              {selectedDayTasks.length === 0 && (
+                <div className="text-center text-white/50 text-sm py-4">
+                  No tasks for this day
+                </div>
+              )}
             </div>
 
-            <div className="mt-2">
-              <div className="flex items-center gap-1 mb-1">
+            {selectedDay !== null && (
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={newTaskText}
+                  onChange={(e) => setNewTaskText(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && addTask()}
+                  placeholder="Add a task..."
+                  className="flex-1 bg-white/20 border border-white/30 rounded-xl px-3 py-2 text-sm text-black placeholder-black/40 focus:outline-none focus:ring-2 focus:ring-purple-300"
+                  data-testid="input-new-task"
+                />
+                <button
+                  onClick={addTask}
+                  className="bg-purple-500 hover:bg-purple-600 text-white rounded-xl px-3 py-2 transition-colors"
+                  data-testid="button-add-task"
+                >
+                  <Plus className="w-5 h-5" />
+                </button>
+              </div>
+            )}
+
+            <div className="mt-3 pt-2 border-t border-white/20">
+              <div className="flex items-center gap-1 mb-2">
                 <StickyNote className="w-3 h-3 text-purple-200" />
-                <span className="text-[10px] font-bold text-purple-200 uppercase tracking-wider">Notes</span>
+                <span className="text-[10px] font-bold text-purple-200 uppercase tracking-wider">Weekly Notes</span>
               </div>
               
-              <div className="bg-white/10 rounded-lg p-2 max-h-[60px] overflow-y-auto" style={{ scrollbarWidth: 'thin' }}>
-                <div className="flex flex-wrap gap-1">
-                  {notes.map((note: Note) => (
-                    <motion.div
-                      key={note.id}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className={cn(
-                        "inline-flex items-center gap-1 bg-white/20 rounded-full px-2 py-0.5 text-[9px] group",
-                        note.done && "opacity-50"
-                      )}
-                    >
-                      <button
-                        onClick={() => updateNoteMutation.mutate({ id: note.id, updates: { done: !note.done } })}
-                        className="flex-shrink-0"
-                      >
-                        <div className={cn(
-                          "w-2 h-2 rounded-full border",
-                          note.done ? "bg-green-400 border-green-400" : "border-white/50"
-                        )} />
-                      </button>
-                      <span className={cn("text-white", note.done && "line-through")}>{note.text}</span>
-                      <button
-                        onClick={() => deleteNoteMutation.mutate(note.id)}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity"
-                      >
-                        <Trash2 className="w-2.5 h-2.5 text-white/50 hover:text-red-300" />
-                      </button>
-                    </motion.div>
-                  ))}
-                  <button
-                    onClick={() => {
-                      const text = prompt("Enter note:");
-                      if (text) {
-                        createNoteMutation.mutate({ text, done: false, weekStart: weekStartStr });
-                      }
-                    }}
-                    className="inline-flex items-center gap-0.5 bg-purple-400/30 rounded-full px-2 py-0.5 text-[9px] text-white/70 hover:bg-purple-400/50 transition-colors"
-                    data-testid="button-add-note"
+              <div className="flex gap-2 mb-2">
+                <input
+                  type="text"
+                  value={newNoteText}
+                  onChange={(e) => setNewNoteText(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && addNote()}
+                  placeholder="Quick note..."
+                  className="flex-1 bg-white/20 border border-white/30 rounded-lg px-2 py-1 text-xs text-black placeholder-black/40 focus:outline-none focus:ring-2 focus:ring-purple-300"
+                  data-testid="input-new-note"
+                />
+                <button
+                  onClick={addNote}
+                  className="bg-purple-400/50 hover:bg-purple-400/70 text-white rounded-lg px-2 py-1 transition-colors"
+                  data-testid="button-add-note"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
+              
+              <div className="flex flex-wrap gap-1 max-h-[40px] overflow-y-auto" style={{ scrollbarWidth: 'thin' }}>
+                {notes.map((note: Note) => (
+                  <motion.div
+                    key={note.id}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className={cn(
+                      "inline-flex items-center gap-1 bg-white/20 rounded-full px-2 py-0.5 text-[9px] group",
+                      note.done && "opacity-50"
+                    )}
                   >
-                    <Plus className="w-2.5 h-2.5" />
-                    <span>Add</span>
-                  </button>
-                </div>
+                    <button
+                      onClick={() => updateNoteMutation.mutate({ id: note.id, updates: { done: !note.done } })}
+                      className="flex-shrink-0"
+                    >
+                      <div className={cn(
+                        "w-2 h-2 rounded-full border",
+                        note.done ? "bg-green-400 border-green-400" : "border-white/50"
+                      )} />
+                    </button>
+                    <span className={cn("text-black", note.done && "line-through")}>{note.text}</span>
+                    <button
+                      onClick={() => deleteNoteMutation.mutate(note.id)}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <Trash2 className="w-2.5 h-2.5 text-red-300" />
+                    </button>
+                  </motion.div>
+                ))}
               </div>
             </div>
           </div>
+
+          <BottomMenu />
         </div>
-        
-        <BottomMenu />
       </div>
     </div>
   );
