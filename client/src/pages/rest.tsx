@@ -150,7 +150,7 @@ export default function Rest() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-4 flex-1 mb-16 overflow-hidden mt-1`}
+            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 flex-1 mb-14 overflow-hidden mt-1`}
           >
             <SeasonalParticles particleCount={8} />
 
