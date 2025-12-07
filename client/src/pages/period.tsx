@@ -148,12 +148,7 @@ export default function Period() {
             <p className="text-sm text-black/70">Tap a day to mark your flow</p>
           </div>
 
-          <div className="bg-white/95 rounded-2xl p-2 shadow-lg relative overflow-hidden">
-            <img
-              src="/images/fairy-rose.png"
-              alt="Fairy"
-              className="absolute bottom-0 right-0 w-28 opacity-25 pointer-events-none"
-            />
+          <div className="bg-white/95 rounded-2xl p-2.5 shadow-lg relative overflow-hidden" style={{ transform: 'scale(1.05)', transformOrigin: 'top center' }}>
             <div className="flex items-center justify-between mb-2 relative z-10">
               <button
                 onClick={prevMonth}
@@ -231,11 +226,16 @@ export default function Period() {
             </div>
           </div>
 
-          <div className="bg-white/95 rounded-2xl p-3 shadow-lg">
-            <h2 className="font-semibold text-[#9b436d] text-sm mb-2" data-testid="text-summary-title">
+          <div className="bg-white/95 rounded-2xl p-3 shadow-lg relative overflow-hidden">
+            <img
+              src="/images/fairy-rose.png"
+              alt="Fairy"
+              className="absolute bottom-0 right-0 w-24 opacity-25 pointer-events-none"
+            />
+            <h2 className="font-semibold text-[#9b436d] text-sm mb-2 relative z-10" data-testid="text-summary-title">
               Cycle Summary
             </h2>
-            <div className="flex flex-col gap-1.5 text-sm">
+            <div className="flex flex-col gap-1.5 text-sm relative z-10">
               <div className="flex justify-between text-black">
                 <span>Last period start:</span>
                 <span data-testid="text-last-start">{formatDate(cycleStats.lastStart)}</span>
