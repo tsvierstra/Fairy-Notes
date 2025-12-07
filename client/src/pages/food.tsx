@@ -101,9 +101,9 @@ export default function Food() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mb-3"
+            className="flex flex-col items-center mb-1"
           >
-            <div className="relative w-full mb-2 rounded-2xl overflow-hidden">
+            <div className="relative w-full mb-1 rounded-2xl overflow-hidden">
               <img 
                 src={forestArtwork} 
                 alt="Enchanted Forest" 

@@ -198,9 +198,9 @@ export default function Journal() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-4 mb-1"
+            className="flex flex-col items-center mb-1"
           >
-            <div className="relative w-full mb-2 rounded-2xl overflow-hidden">
+            <div className="relative w-full mb-1 rounded-2xl overflow-hidden">
               <img 
                 src={forestArtwork} 
                 alt="Enchanted Forest" 
