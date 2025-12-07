@@ -25,19 +25,19 @@ function SwipeableTaskRow({
   getPriorityColor: (p: Priority) => string;
 }) {
   const [isDeleting, setIsDeleting] = useState(false);
+  const [showActions, setShowActions] = useState(false);
   const x = useMotionValue(0);
-  const editOpacity = useTransform(x, [-120, -60], [1, 0]);
+  const buttonsOpacity = useTransform(x, [-80, -20], [1, 0]);
 
   const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (isDeleting) return;
-    if (info.offset.x < -100) {
-      setIsDeleting(true);
-      onDelete();
-    } else if (info.offset.x < -40) {
+    if (info.offset.x < -50) {
+      setShowActions(true);
+      x.set(-80);
+    } else {
+      setShowActions(false);
       x.set(0);
-      onEdit();
     }
-    x.set(0);
   };
 
   const handleDelete = () => {
@@ -49,38 +49,39 @@ function SwipeableTaskRow({
   return (
     <div className="relative overflow-hidden rounded-2xl">
       <motion.div
-        className="absolute right-0 top-0 bottom-0 flex items-center gap-2 px-3"
-        style={{ opacity: editOpacity }}
+        className="absolute right-0 top-0 bottom-0 flex items-center gap-2 px-3 bg-gradient-to-l from-purple-600/80 to-transparent"
+        style={{ opacity: buttonsOpacity }}
       >
         <button
           onClick={(e) => {
             e.stopPropagation();
+            setShowActions(false);
             x.set(0);
             onEdit();
           }}
-          className="bg-purple-400 rounded-full p-2 hover:bg-purple-500 transition-colors"
+          className="bg-purple-400 rounded-full p-2.5 hover:bg-purple-500 transition-colors shadow-lg"
         >
-          <Pencil className="w-3 h-3 text-white" />
+          <Pencil className="w-4 h-4 text-white" />
         </button>
         <button
           onClick={(e) => {
             e.stopPropagation();
             handleDelete();
           }}
-          className="bg-red-400 rounded-full p-2 hover:bg-red-500 transition-colors"
+          className="bg-red-400 rounded-full p-2.5 hover:bg-red-500 transition-colors shadow-lg"
           disabled={isDeleting}
         >
-          <Trash2 className="w-3 h-3 text-white" />
+          <Trash2 className="w-4 h-4 text-white" />
         </button>
       </motion.div>
 
       <motion.div
         drag="x"
-        dragConstraints={{ left: -100, right: 0 }}
-        dragElastic={0.5}
+        dragConstraints={{ left: -80, right: 0 }}
+        dragElastic={0.2}
         onDragEnd={handleDragEnd}
         style={{ x }}
-        className="group flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl p-3 transition-all cursor-grab active:cursor-grabbing"
+        className="relative z-10 group flex items-center gap-3 bg-white/10 border border-white/10 rounded-2xl p-3 transition-all cursor-grab active:cursor-grabbing"
       >
         <button
           onClick={onToggle}
