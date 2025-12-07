@@ -219,9 +219,9 @@ export default function Calendar() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-2 mb-2"
+            className="flex flex-col items-center mb-1"
           >
-            <div className="relative w-full mb-2 rounded-2xl overflow-hidden">
+            <div className="relative w-full mb-1 rounded-2xl overflow-hidden">
               <img 
                 src={forestArtwork} 
                 alt="Enchanted Forest" 
@@ -242,7 +242,7 @@ export default function Calendar() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative flex-1 ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-3 overflow-hidden mt-2`}
+            className={`relative flex-1 ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 overflow-hidden mt-1`}
           >
             <SeasonalParticles particleCount={8} />
           
