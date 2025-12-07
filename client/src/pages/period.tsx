@@ -135,12 +135,12 @@ export default function Period() {
         background: "radial-gradient(circle at top, #ffeaf5 0%, #ffd6e8 35%, #ffccdd 70%, #ffb9cf 100%)",
       }}
     >
-      <div className="relative w-full max-w-[390px] min-h-[720px] rounded-[32px] overflow-hidden shadow-2xl"
+      <div className="relative w-full max-w-[390px] min-h-[600px] rounded-[32px] overflow-hidden shadow-2xl flex flex-col"
         style={{
           background: "linear-gradient(180deg, #fff9fb 0%, #ffeaf3 40%, #ffe0ed 100%)",
         }}
       >
-        <div className="p-4 pb-24 flex flex-col gap-3">
+        <div className="p-4 pb-4 flex flex-col gap-3 flex-1">
           <div className="text-center">
             <h1 className="text-lg font-bold tracking-[0.15em] uppercase text-[#8b355b]" data-testid="text-title">
               Period Tracker
