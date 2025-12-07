@@ -209,7 +209,7 @@ export default function Weekly() {
 
           <h1 className="text-center text-lg font-bold text-black tracking-wide mb-2">Weekly Tasks</h1>
 
-          <div className="flex-1 bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 mb-14 overflow-hidden flex flex-col">
+          <div className="flex-1 bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 mb-14 mt-[15%] overflow-hidden flex flex-col">
             
             <div className="flex gap-1 mb-3 overflow-x-auto pb-1" style={{ scrollbarWidth: 'thin' }}>
               {weekDays.map((day, dayIdx) => (
