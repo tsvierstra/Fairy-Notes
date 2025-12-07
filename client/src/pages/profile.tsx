@@ -52,7 +52,6 @@ function setStoredSeason(season: Season): void {
 }
 
 export default function Profile() {
-  const { user, isLoading, isAuthenticated } = useAuth();
   const [selectedSeason, setSelectedSeason] = useState<Season>(() => getStoredSeason());
   const [selectedTheme] = useState(() => getStoredTheme("profile"));
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -60,6 +59,8 @@ export default function Profile() {
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
+  
+  const { user, isLoading, isAuthenticated } = useAuth();
 
   const currentTheme = getThemeById(selectedTheme);
   const currentSeason = SEASONAL_THEMES.find(s => s.id === selectedSeason) || SEASONAL_THEMES[0];
@@ -285,43 +286,66 @@ export default function Profile() {
           </button>
         </motion.div>
 
-        {isAuthenticated && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className={cn("rounded-2xl backdrop-blur-sm border border-white/30 overflow-hidden", currentTheme.cardBg)}
-          >
-            <button
-              onClick={handleLogout}
-              className="w-full flex items-center justify-between p-4 hover:bg-white/10 transition-colors border-b border-white/10"
-              data-testid="button-logout"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center">
-                  <LogOut className="w-5 h-5 text-orange-600" />
-                </div>
-                <p className="font-medium text-black">Sign Out</p>
-              </div>
-            </button>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className={cn("rounded-2xl backdrop-blur-sm border border-white/30 overflow-hidden", currentTheme.cardBg)}
+        >
+          <div className="p-4 border-b border-white/20">
+            <h3 className="font-semibold text-black flex items-center gap-2">
+              <User className="w-4 h-4" />
+              Account
+            </h3>
+          </div>
 
-            <button
-              onClick={() => setShowDeleteConfirm(true)}
-              className="w-full flex items-center justify-between p-4 hover:bg-red-500/10 transition-colors"
-              data-testid="button-delete-account"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
-                  <Trash2 className="w-5 h-5 text-red-600" />
+          {isAuthenticated ? (
+            <>
+              <button
+                onClick={handleLogout}
+                className="w-full flex items-center justify-between p-4 hover:bg-white/10 transition-colors border-b border-white/10"
+                data-testid="button-logout"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center">
+                    <LogOut className="w-5 h-5 text-orange-600" />
+                  </div>
+                  <p className="font-medium text-black">Sign Out</p>
                 </div>
-                <div className="text-left">
-                  <p className="font-medium text-red-600">Delete Account</p>
-                  <p className="text-sm text-black/60">Permanently remove your data</p>
+              </button>
+
+              <button
+                onClick={() => setShowDeleteConfirm(true)}
+                className="w-full flex items-center justify-between p-4 hover:bg-red-500/10 transition-colors"
+                data-testid="button-delete-account"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                    <Trash2 className="w-5 h-5 text-red-600" />
+                  </div>
+                  <div className="text-left">
+                    <p className="font-medium text-red-600">Delete Account</p>
+                    <p className="text-sm text-black/60">Permanently remove your data</p>
+                  </div>
                 </div>
-              </div>
-            </button>
-          </motion.div>
-        )}
+              </button>
+            </>
+          ) : (
+            <div className="p-4 text-center">
+              <p className="text-sm text-black/60 mb-3">Sign in to manage your account</p>
+              <button
+                onClick={handleLogin}
+                className={cn(
+                  "px-5 py-2 rounded-full font-medium transition-all shadow-md text-sm",
+                  `bg-gradient-to-r ${currentTheme.buttonGradient} ${currentTheme.buttonText}`
+                )}
+                data-testid="button-login-account"
+              >
+                Sign In
+              </button>
+            </div>
+          )}
+        </motion.div>
       </div>
 
       {showHelpModal && (
