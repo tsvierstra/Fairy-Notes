@@ -230,8 +230,8 @@ export default function Calendar() {
               <img 
                 src="/images/fairy-rose.png" 
                 alt="Fairy" 
-                className="absolute bottom-2 right-4 w-16 h-auto pointer-events-none drop-shadow-lg"
-                style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}
+                className="absolute bottom-[15%] left-[5%] w-16 h-auto pointer-events-none drop-shadow-lg"
+                style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))', transform: 'scaleX(-1)' }}
               />
             </div>
           </motion.div>
