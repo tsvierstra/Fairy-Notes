@@ -73,7 +73,7 @@ function SwipeableHabitRow({
         )}
       >
         <div className="flex items-center pr-2 min-w-0">
-          <span className="text-sm text-[#4a3b5f] truncate">{habit.name}</span>
+          <span className="text-base text-[#4a3b5f] truncate">{habit.name}</span>
         </div>
 
         <div className="grid grid-cols-7 gap-1">
@@ -271,13 +271,13 @@ export default function Habits() {
 
           <div className="flex-1 bg-[#ede4f7] rounded-2xl shadow-inner overflow-hidden flex flex-col mb-2">
             <div className="flex items-baseline justify-between px-4 py-3 border-b border-purple-200/50">
-              <span className="font-semibold text-[#4a3b5f]">Your Habits</span>
-              <span className="text-xs text-[#4a3b5f]/70">This Week</span>
+              <span className="font-semibold text-base text-[#4a3b5f]">Your Habits</span>
+              <span className="text-sm text-[#4a3b5f]/70">This Week</span>
             </div>
 
-            <div className="grid grid-cols-[1fr_1.6fr] items-center px-3 py-2 text-xs uppercase tracking-wider text-[#4a3b5f]/60">
+            <div className="grid grid-cols-[1fr_1.6fr] items-center px-3 py-2 text-sm uppercase tracking-wider text-[#4a3b5f]/60">
               <span>Habit</span>
-              <div className="grid grid-cols-7 gap-1 text-[10px]">
+              <div className="grid grid-cols-7 gap-1 text-xs">
                 {DAY_LABELS.map((label, i) => (
                   <span 
                     key={i} 
@@ -316,13 +316,13 @@ export default function Habits() {
               </AnimatePresence>
 
               {customHabits.length === 0 && (
-                <div className="text-center text-[#4a3b5f]/50 text-sm py-8">
+                <div className="text-center text-[#4a3b5f]/50 text-base py-8">
                   No habits yet. Add one above!
                 </div>
               )}
             </div>
 
-            <p className="text-center text-xs text-[#4a3b5f]/70 py-2 border-t border-purple-200/50">
+            <p className="text-center text-sm text-[#4a3b5f]/70 py-2 border-t border-purple-200/50">
               🌟 Tap a star to complete • Swipe left to edit
             </p>
           </div>
