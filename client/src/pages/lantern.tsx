@@ -148,7 +148,7 @@ export default function Lantern() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.5 }}
-            className="relative w-full bg-[#1a1f3a]/70 backdrop-blur-md border border-purple-800/40 rounded-2xl p-4 flex flex-col items-center flex-1 overflow-hidden"
+            className="relative w-full rounded-2xl p-4 flex flex-col items-center flex-1 overflow-hidden"
           >
             <h2 className="text-purple-200 text-xs font-bold uppercase tracking-widest mb-3">Make a Wish</h2>
 
