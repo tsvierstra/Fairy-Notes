@@ -148,8 +148,13 @@ export default function Period() {
             <p className="text-sm text-black/70">Tap a day to mark your flow</p>
           </div>
 
-          <div className="bg-white/95 rounded-2xl p-3 shadow-lg">
-            <div className="flex items-center justify-between mb-2">
+          <div className="bg-white/95 rounded-2xl p-3 shadow-lg relative overflow-hidden">
+            <img
+              src="/images/fairy-rose.png"
+              alt="Fairy"
+              className="absolute bottom-0 right-0 w-28 opacity-25 pointer-events-none"
+            />
+            <div className="flex items-center justify-between mb-2 relative z-10">
               <button
                 onClick={prevMonth}
                 className="bg-[#ffd2e6] text-[#6e3855] px-3 py-1 rounded-full text-sm"
@@ -246,13 +251,6 @@ export default function Period() {
             </div>
           </div>
         </div>
-
-        <img
-          src="/images/fairy-rose.png"
-          alt="Fairy"
-          className="absolute bottom-12 left-0 w-36 opacity-95 pointer-events-none"
-          style={{ filter: "drop-shadow(0px 4px 8px rgba(0,0,0,0.25))" }}
-        />
 
         <BottomMenu />
       </div>
