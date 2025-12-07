@@ -26,13 +26,18 @@ function FloatingLantern({ wish }: { wish: Wish; index?: number }) {
       className="pointer-events-none"
     >
       <div className="relative w-[100px] h-[130px]">
+        <motion.div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-amber-500/30 rounded-full blur-2xl"
+          animate={{ opacity: [0.3, 0.6, 0.3], scale: [0.9, 1.1, 0.9] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
         <img 
           src={floatingLanternImage} 
           alt="Floating Lantern" 
-          className="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(255,165,0,0.6)]"
+          className="relative z-10 w-full h-full object-contain drop-shadow-[0_0_40px_rgba(255,165,0,0.7)]"
         />
         
-        <div className="absolute inset-0 flex items-center justify-center px-3 pt-3 pb-5">
+        <div className="absolute inset-0 z-20 flex items-center justify-center px-3 pt-3 pb-5">
           <div className="w-[65%] max-h-[50%] overflow-hidden flex items-center justify-center">
             <p 
               className="text-center font-medium break-words"
@@ -52,12 +57,6 @@ function FloatingLantern({ wish }: { wish: Wish; index?: number }) {
             </p>
           </div>
         </div>
-        
-        <motion.div
-          className="absolute -top-6 left-1/2 -translate-x-1/2 w-20 h-20 bg-amber-400/25 rounded-full blur-xl"
-          animate={{ opacity: [0.2, 0.5, 0.2] }}
-          transition={{ duration: 2.5, repeat: Infinity }}
-        />
       </div>
     </motion.div>
   );
