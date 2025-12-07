@@ -1,6 +1,16 @@
 import { motion } from "framer-motion";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { getCurrentSeason, type Season } from "@/lib/seasonal";
+
+function getStoredSeason(): Season {
+  if (typeof window !== 'undefined') {
+    const stored = localStorage.getItem('seasonal-theme');
+    if (stored && ['spring', 'summer', 'autumn', 'winter'].includes(stored)) {
+      return stored as Season;
+    }
+  }
+  return getCurrentSeason();
+}
 
 interface Particle {
   id: number;
@@ -193,7 +203,18 @@ export default function SeasonalParticles({
   season: overrideSeason,
   variant = "light"
 }: SeasonalParticlesProps) {
-  const season = overrideSeason || getCurrentSeason();
+  const [userSeason, setUserSeason] = useState<Season>(() => getStoredSeason());
+  
+  useEffect(() => {
+    const handleSeasonChange = (e: CustomEvent<Season>) => {
+      setUserSeason(e.detail);
+    };
+    
+    window.addEventListener('seasonChange', handleSeasonChange as EventListener);
+    return () => window.removeEventListener('seasonChange', handleSeasonChange as EventListener);
+  }, []);
+  
+  const season = overrideSeason || userSeason;
   const particles = useMemo(() => generateParticles(particleCount), [particleCount]);
 
   return (
