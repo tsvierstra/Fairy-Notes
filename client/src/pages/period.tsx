@@ -209,7 +209,7 @@ export default function Period() {
         background: "radial-gradient(circle at top, #ffeaf5 0%, #ffd6e8 35%, #ffccdd 70%, #ffb9cf 100%)",
       }}
     >
-      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] rounded-[32px] overflow-hidden shadow-2xl flex flex-col"
+      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] rounded-[40px] shadow-2xl border-[8px] border-[#f7a5c1] ring-1 ring-white/20 overflow-hidden flex flex-col"
         style={{
           background: "linear-gradient(180deg, #fff9fb 0%, #ffeaf3 40%, #ffe0ed 100%)",
         }}
