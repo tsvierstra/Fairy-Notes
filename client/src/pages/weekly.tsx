@@ -20,16 +20,25 @@ function SwipeableTaskRow({
   onEdit: () => void;
   onDelete: () => void;
 }) {
+  const [isDeleting, setIsDeleting] = useState(false);
   const x = useMotionValue(0);
   const editOpacity = useTransform(x, [-120, -60], [1, 0]);
-  const deleteOpacity = useTransform(x, [-120, -60], [1, 0]);
 
   const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (isDeleting) return;
     if (info.offset.x < -100) {
+      setIsDeleting(true);
       onDelete();
     } else if (info.offset.x < -40) {
       onEdit();
     }
+    x.set(0);
+  };
+
+  const handleDelete = () => {
+    if (isDeleting) return;
+    setIsDeleting(true);
+    onDelete();
   };
 
   return (
@@ -51,10 +60,11 @@ function SwipeableTaskRow({
         <button
           onClick={(e) => {
             e.stopPropagation();
-            onDelete();
+            handleDelete();
           }}
           className="bg-red-400 rounded-full p-2 hover:bg-red-500 transition-colors"
           data-testid={`button-delete-task-${task.id}`}
+          disabled={isDeleting}
         >
           <Trash2 className="w-3 h-3 text-white" />
         </button>
