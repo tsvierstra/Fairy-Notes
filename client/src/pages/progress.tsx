@@ -1,10 +1,12 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Share2, Download, Sparkles, Heart, Star, CheckCircle2, Book, Utensils, Flame, Wand2 } from "lucide-react";
+import { Share2, Sparkles, Heart, Star, CheckCircle2, Book, Utensils, Flame, Wand2, Palette } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import FairyCustomizer from "@/components/FairyCustomizer";
 import unicornImage from "@assets/F0FD6B55-6314-4446-AAF4-1DF3CCECC541_1765073021687.png";
+import type { FairyCustomization } from "@shared/schema";
 
 interface ProgressReport {
   completedTasks: number;
@@ -31,6 +33,16 @@ const moodEmojis: Record<string, string> = {
 
 export default function Progress() {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
+
+  const { data: customization } = useQuery<FairyCustomization>({
+    queryKey: ["fairy-customization", "progress"],
+    queryFn: async () => {
+      const res = await fetch("/api/fairy-customizations/progress");
+      if (!res.ok) throw new Error("Failed to fetch customization");
+      return res.json();
+    },
+  });
 
   const { data: report, isLoading } = useQuery<ProgressReport>({
     queryKey: ["progress-report"],
@@ -129,18 +141,44 @@ export default function Progress() {
 
         <div className="relative z-10 flex flex-col items-center p-4 h-full overflow-y-auto pb-24">
           
+          <button
+            onClick={() => setIsCustomizerOpen(true)}
+            className="absolute top-4 right-4 z-20 p-2 bg-white/30 backdrop-blur-sm rounded-full hover:bg-white/50 transition-colors"
+            data-testid="button-customize-progress"
+          >
+            <Palette className="w-5 h-5 text-purple-600" />
+          </button>
+          
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-2 mb-4"
           >
             <div className="relative w-[88px] h-[88px] mb-2">
-              <div className="absolute inset-0 rounded-full blur-2xl opacity-40 bg-purple-300" />
+              <div 
+                className="absolute inset-0 rounded-full blur-2xl opacity-40"
+                style={{ backgroundColor: customization?.glowColor || "#ede9fe" }}
+              />
               <motion.div
-                className="absolute inset-4 rounded-full opacity-40 bg-pink-400"
+                className="absolute inset-4 rounded-full opacity-40"
+                style={{ backgroundColor: customization?.dressColor || "#a855f7" }}
                 animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               />
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-1.5 h-1.5 rounded-full"
+                  style={{
+                    backgroundColor: customization?.wingColor || "#c4b5fd",
+                    top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 52}%`,
+                    left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 52}%`,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                  animate={{ scale: [0.5, 1, 0.5], opacity: [0.3, 1, 0.3] }}
+                  transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.15 }}
+                />
+              ))}
               <img
                 src={unicornImage}
                 alt="Unicorn"
@@ -251,6 +289,12 @@ export default function Progress() {
         </div>
 
         <BottomMenu />
+        
+        <FairyCustomizer
+          isOpen={isCustomizerOpen}
+          onClose={() => setIsCustomizerOpen(false)}
+          page="progress"
+        />
       </div>
     </div>
   );
