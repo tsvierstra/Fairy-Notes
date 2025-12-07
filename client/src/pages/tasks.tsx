@@ -27,13 +27,13 @@ function SwipeableTaskRow({
   const [isDeleting, setIsDeleting] = useState(false);
   const [showActions, setShowActions] = useState(false);
   const x = useMotionValue(0);
-  const buttonsOpacity = useTransform(x, [-80, -20], [1, 0]);
+  const buttonsOpacity = useTransform(x, [-60, -10], [1, 0]);
 
   const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (isDeleting) return;
-    if (info.offset.x < -50) {
+    if (info.offset.x < -30) {
       setShowActions(true);
-      x.set(-80);
+      x.set(-60);
     } else {
       setShowActions(false);
       x.set(0);
@@ -49,7 +49,7 @@ function SwipeableTaskRow({
   return (
     <div className="relative overflow-hidden rounded-2xl">
       <motion.div
-        className="absolute right-0 top-0 bottom-0 flex items-center gap-2 px-3 bg-gradient-to-l from-purple-600/80 to-transparent"
+        className="absolute right-0 top-0 bottom-0 flex items-center gap-1.5 px-2"
         style={{ opacity: buttonsOpacity }}
       >
         <button
@@ -59,29 +59,30 @@ function SwipeableTaskRow({
             x.set(0);
             onEdit();
           }}
-          className="bg-purple-400 rounded-full p-2.5 hover:bg-purple-500 transition-colors shadow-lg"
+          className="bg-purple-400 rounded-full p-1.5 hover:bg-purple-500 transition-colors shadow-md"
         >
-          <Pencil className="w-4 h-4 text-white" />
+          <Pencil className="w-3 h-3 text-white" />
         </button>
         <button
           onClick={(e) => {
             e.stopPropagation();
             handleDelete();
           }}
-          className="bg-red-400 rounded-full p-2.5 hover:bg-red-500 transition-colors shadow-lg"
+          className="bg-red-400 rounded-full p-1.5 hover:bg-red-500 transition-colors shadow-md"
           disabled={isDeleting}
         >
-          <Trash2 className="w-4 h-4 text-white" />
+          <Trash2 className="w-3 h-3 text-white" />
         </button>
       </motion.div>
 
       <motion.div
         drag="x"
-        dragConstraints={{ left: -80, right: 0 }}
-        dragElastic={0.2}
+        dragConstraints={{ left: -60, right: 0 }}
+        dragElastic={0.3}
+        dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}
         onDragEnd={handleDragEnd}
         style={{ x }}
-        className="relative z-10 group flex items-center gap-3 bg-white/10 border border-white/10 rounded-2xl p-3 transition-all cursor-grab active:cursor-grabbing"
+        className="relative z-10 group flex items-center gap-3 bg-white/10 border border-white/10 rounded-2xl p-3 cursor-grab active:cursor-grabbing"
       >
         <button
           onClick={onToggle}
