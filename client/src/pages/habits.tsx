@@ -68,7 +68,7 @@ function SwipeableHabitRow({
         onDragEnd={handleDragEnd}
         style={{ x }}
         className={cn(
-          "grid grid-cols-[1fr_1.6fr] items-center py-2.5 px-3 rounded-lg cursor-grab active:cursor-grabbing",
+          "grid grid-cols-[1fr_1.6fr] items-center py-2.5 pl-3 pr-5 rounded-lg cursor-grab active:cursor-grabbing",
           "bg-[#f0e6fa]"
         )}
       >
@@ -76,7 +76,7 @@ function SwipeableHabitRow({
           <span className="text-base text-[#4a3b5f] truncate">{habit.name}</span>
         </div>
 
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid grid-cols-7">
           {weekDays.map((day, dayIdx) => {
             const completed = isHabitCompleted(habit.name, day);
             return (
@@ -275,9 +275,9 @@ export default function Habits() {
               <span className="text-sm text-[#4a3b5f]/70">This Week</span>
             </div>
 
-            <div className="grid grid-cols-[1fr_1.6fr] items-center px-3 py-2 text-sm uppercase tracking-wider text-[#4a3b5f]/60">
+            <div className="grid grid-cols-[1fr_1.6fr] items-center pl-5 pr-7 py-2 text-sm uppercase tracking-wider text-[#4a3b5f]/60">
               <span>Habit</span>
-              <div className="grid grid-cols-7 gap-1 text-xs">
+              <div className="grid grid-cols-7 text-xs">
                 {DAY_LABELS.map((label, i) => (
                   <span 
                     key={i} 
