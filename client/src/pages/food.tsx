@@ -93,8 +93,6 @@ export default function Food() {
       </div>
 
       <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#e8f5e9] to-[#c8e6c9] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#81c784] ring-1 ring-white/20 flex flex-col">
-        
-        <SeasonalParticles particleCount={10} />
 
         <div className="relative z-10 flex flex-col p-4 h-full">
           
@@ -109,6 +107,7 @@ export default function Food() {
                 alt="Enchanted Forest" 
                 className="w-full h-auto object-contain"
               />
+              <SeasonalParticles particleCount={12} />
               <img 
                 src="/images/fairy-orange.png" 
                 alt="Fairy" 

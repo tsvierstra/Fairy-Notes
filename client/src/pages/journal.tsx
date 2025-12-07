@@ -206,6 +206,7 @@ export default function Journal() {
                 alt="Enchanted Forest" 
                 className="w-full h-auto object-contain"
               />
+              <SeasonalParticles particleCount={12} />
               <img 
                 src="/images/fairy-pink.png" 
                 alt="Fairy" 
@@ -235,8 +236,6 @@ export default function Journal() {
             transition={{ delay: 0.2 }}
             className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-2 h-[75%] overflow-hidden mt-2`}
           >
-            <SeasonalParticles particleCount={8} variant="dark" />
-            
             <div className="flex justify-between items-baseline">
               <h2 className="text-black text-xs font-bold uppercase tracking-widest">Today's Journal</h2>
               <span className="text-black/70 text-xs">{formatDate(new Date())}</span>

@@ -82,6 +82,7 @@ export default function Tips() {
                 alt="Enchanted Forest" 
                 className="w-full h-auto object-contain"
               />
+              <SeasonalParticles particleCount={12} />
               <img 
                 src="/images/fairy-yellow.png" 
                 alt="Fairy" 
@@ -111,8 +112,6 @@ export default function Tips() {
             transition={{ delay: 0.2 }}
             className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/30 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mb-16 overflow-hidden mt-4`}
           >
-            <SeasonalParticles particleCount={8} />
-            
             <h2 className="text-black text-xs font-bold uppercase tracking-widest mb-3">Today's Tip</h2>
 
             <div className="w-full flex-1 flex items-center justify-center mb-4">

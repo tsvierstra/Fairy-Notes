@@ -135,6 +135,7 @@ export default function Rest() {
                 alt="Enchanted Forest" 
                 className="w-full h-auto object-contain"
               />
+              <SeasonalParticles particleCount={12} />
               <img 
                 src="/images/fairy-teal.png" 
                 alt="Fairy" 
@@ -158,8 +159,6 @@ export default function Rest() {
             transition={{ delay: 0.2 }}
             className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 pb-6 flex flex-col gap-3 flex-1 mb-14 overflow-y-auto mt-1`}
           >
-            <SeasonalParticles particleCount={8} />
-
             <div className={`${currentTheme.accentBg} rounded-xl p-3 flex items-center gap-3`}>
               <Moon className="w-5 h-5 text-purple-200 flex-shrink-0" />
               <div className="flex-1 flex flex-col gap-1.5">

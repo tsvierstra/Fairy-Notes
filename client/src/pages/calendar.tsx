@@ -227,6 +227,7 @@ export default function Calendar() {
                 alt="Enchanted Forest" 
                 className="w-full h-auto object-contain"
               />
+              <SeasonalParticles particleCount={12} />
               <img 
                 src="/images/fairy-blue.png" 
                 alt="Fairy" 
@@ -250,8 +251,6 @@ export default function Calendar() {
             transition={{ delay: 0.2 }}
             className={`relative flex-1 ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 overflow-hidden mt-1`}
           >
-            <SeasonalParticles particleCount={8} />
-          
             <div className="flex items-center justify-between">
               <button
                 onClick={handlePrevWeek}

@@ -85,6 +85,7 @@ export default function Home() {
                 alt="Enchanted Forest" 
                 className="w-full h-auto object-contain"
               />
+              <SeasonalParticles particleCount={12} />
               <img 
                 src="/images/fairy-rose.png" 
                 alt="Fairy" 
@@ -114,8 +115,6 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mt-4 mb-16 overflow-hidden`}
           >
-            <SeasonalParticles particleCount={8} />
-            
             <h2 className="text-black text-xs font-bold uppercase tracking-widest mb-3">Today's Peace</h2>
 
             <div className="w-full min-h-[100px] flex items-center justify-center mb-4">
