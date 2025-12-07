@@ -83,7 +83,7 @@ export default function Tips() {
                 className="w-full h-auto object-contain"
               />
               <img 
-                src="/images/fairy-rose.png" 
+                src="/images/fairy-yellow.png" 
                 alt="Fairy" 
                 className="absolute bottom-[10%] right-[20%] w-16 h-auto pointer-events-none drop-shadow-lg"
                 style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))', transform: 'scaleX(-1)' }}
