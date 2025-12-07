@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { Share2, Sparkles, Heart, Star, CheckCircle2, Book, Utensils, Flame, Wand2, Palette } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Share2, Sparkles, Heart, Star, CheckCircle2, Book, Utensils, Flame, Wand2, Palette, Paintbrush } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
@@ -31,9 +31,61 @@ const moodEmojis: Record<string, string> = {
   frustrated: "😤",
 };
 
+const CARD_THEMES = [
+  {
+    id: "rainbow",
+    name: "Rainbow",
+    colors: ["bg-emerald-500", "bg-amber-500", "bg-pink-500", "bg-purple-500", "bg-teal-500", "bg-rose-500"],
+    preview: ["#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#14b8a6", "#f43f5e"]
+  },
+  {
+    id: "lavender",
+    name: "Lavender",
+    colors: ["bg-purple-400", "bg-violet-500", "bg-fuchsia-400", "bg-purple-500", "bg-indigo-400", "bg-pink-400"],
+    preview: ["#a78bfa", "#8b5cf6", "#e879f9", "#a855f7", "#818cf8", "#f472b6"]
+  },
+  {
+    id: "ocean",
+    name: "Ocean",
+    colors: ["bg-cyan-500", "bg-blue-500", "bg-sky-400", "bg-teal-500", "bg-indigo-400", "bg-blue-400"],
+    preview: ["#06b6d4", "#3b82f6", "#38bdf8", "#14b8a6", "#818cf8", "#60a5fa"]
+  },
+  {
+    id: "sunset",
+    name: "Sunset",
+    colors: ["bg-orange-500", "bg-amber-500", "bg-rose-400", "bg-red-400", "bg-pink-500", "bg-yellow-500"],
+    preview: ["#f97316", "#f59e0b", "#fb7185", "#f87171", "#ec4899", "#eab308"]
+  },
+  {
+    id: "forest",
+    name: "Forest",
+    colors: ["bg-green-500", "bg-emerald-500", "bg-lime-500", "bg-teal-500", "bg-green-600", "bg-emerald-400"],
+    preview: ["#22c55e", "#10b981", "#84cc16", "#14b8a6", "#16a34a", "#34d399"]
+  },
+  {
+    id: "berry",
+    name: "Berry",
+    colors: ["bg-fuchsia-500", "bg-pink-500", "bg-rose-500", "bg-purple-500", "bg-violet-500", "bg-pink-400"],
+    preview: ["#d946ef", "#ec4899", "#f43f5e", "#a855f7", "#8b5cf6", "#f472b6"]
+  }
+];
+
 export default function Progress() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
+  const [isCardColorPickerOpen, setIsCardColorPickerOpen] = useState(false);
+  const [selectedTheme, setSelectedTheme] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('progress-card-theme') || 'rainbow';
+    }
+    return 'rainbow';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('progress-card-theme', selectedTheme);
+  }, [selectedTheme]);
+
+  const currentTheme = CARD_THEMES.find(t => t.id === selectedTheme) || CARD_THEMES[0];
 
   const { data: customization } = useQuery<FairyCustomization>({
     queryKey: ["fairy-customization", "progress"],
@@ -81,7 +133,6 @@ export default function Progress() {
         await navigator.clipboard.writeText(shareText);
         alert("Progress copied to clipboard!");
       } else {
-        // Fallback for older browsers
         const textArea = document.createElement("textarea");
         textArea.value = shareText;
         textArea.style.position = "fixed";
@@ -97,13 +148,13 @@ export default function Progress() {
     }
   };
 
-  const StatCard = ({ icon: Icon, label, value, color }: { icon: any; label: string; value: string | number; color: string }) => (
+  const StatCard = ({ icon: Icon, label, value, colorIndex }: { icon: any; label: string; value: string | number; colorIndex: number }) => (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       className="bg-white/20 backdrop-blur-sm rounded-2xl p-3 flex flex-col items-center gap-1"
     >
-      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${color}`}>
+      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${currentTheme.colors[colorIndex]}`}>
         <Icon className="w-5 h-5 text-white" />
       </div>
       <span className="text-2xl font-bold text-black">{value}</span>
@@ -182,7 +233,7 @@ export default function Progress() {
                 src={unicornImage}
                 alt="Unicorn"
                 className="relative z-10 w-full h-full object-contain drop-shadow-lg"
-                style={{ transform: 'scaleX(-1)' }}
+                style={{ transform: 'scaleX(-1) scale(1.1)' }}
               />
             </div>
             <h1 
@@ -227,24 +278,79 @@ export default function Progress() {
                 </motion.div>
               ) : null}
 
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs text-black/60 font-medium">Your Stats</span>
+                <button
+                  onClick={() => setIsCardColorPickerOpen(!isCardColorPickerOpen)}
+                  className="flex items-center gap-1 px-2 py-1 bg-white/30 rounded-full hover:bg-white/50 transition-colors"
+                  data-testid="button-card-colors"
+                >
+                  <Paintbrush className="w-3 h-3 text-purple-600" />
+                  <span className="text-xs text-purple-600 font-medium">Colors</span>
+                </button>
+              </div>
+
+              <AnimatePresence>
+                {isCardColorPickerOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="overflow-hidden mb-3"
+                  >
+                    <div className="bg-white/30 backdrop-blur-sm rounded-xl p-3">
+                      <p className="text-xs text-black/60 mb-2 text-center">Choose a color theme</p>
+                      <div className="grid grid-cols-3 gap-2">
+                        {CARD_THEMES.map((theme) => (
+                          <button
+                            key={theme.id}
+                            onClick={() => {
+                              setSelectedTheme(theme.id);
+                              setIsCardColorPickerOpen(false);
+                            }}
+                            className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-all ${
+                              selectedTheme === theme.id 
+                                ? 'bg-white/60 ring-2 ring-purple-400' 
+                                : 'bg-white/20 hover:bg-white/40'
+                            }`}
+                            data-testid={`button-theme-${theme.id}`}
+                          >
+                            <div className="flex gap-0.5">
+                              {theme.preview.slice(0, 3).map((color, i) => (
+                                <div
+                                  key={i}
+                                  className="w-3 h-3 rounded-full"
+                                  style={{ backgroundColor: color }}
+                                />
+                              ))}
+                            </div>
+                            <span className="text-[10px] text-black/70 font-medium">{theme.name}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               <div className="grid grid-cols-3 gap-3 mb-4">
                 <StatCard 
                   icon={CheckCircle2} 
                   label="Tasks Done" 
                   value={`${report?.completedTasks || 0}/${report?.totalTasks || 0}`}
-                  color="bg-emerald-500"
+                  colorIndex={0}
                 />
                 <StatCard 
                   icon={Star} 
                   label="Habits" 
                   value={report?.totalHabitCompletions || 0}
-                  color="bg-amber-500"
+                  colorIndex={1}
                 />
                 <StatCard 
                   icon={Book} 
                   label="Journal" 
                   value={report?.journalEntryCount || 0}
-                  color="bg-pink-500"
+                  colorIndex={2}
                 />
               </div>
 
@@ -253,19 +359,19 @@ export default function Progress() {
                   icon={Wand2} 
                   label="Wishes" 
                   value={report?.totalWishes || 0}
-                  color="bg-purple-500"
+                  colorIndex={3}
                 />
                 <StatCard 
                   icon={Utensils} 
                   label="Meals" 
                   value={report?.totalMealsLogged || 0}
-                  color="bg-teal-500"
+                  colorIndex={4}
                 />
                 <StatCard 
                   icon={Heart} 
                   label="Top Mood" 
                   value={report?.topMood ? (moodEmojis[report.topMood] || "💜") : "—"}
-                  color="bg-rose-500"
+                  colorIndex={5}
                 />
               </div>
 
