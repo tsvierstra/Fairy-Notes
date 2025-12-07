@@ -149,8 +149,8 @@ export default function Home() {
               data-testid="button-affirmation"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />
-              <Sparkles className={`w-4 h-4 mr-2 transition-transform duration-500 ${isButtonHovered ? 'rotate-12 scale-110' : ''}`} />
-              <span className="text-sm font-bold uppercase tracking-wide">Tap for Peace</span>
+              <Sparkles className={`w-5 h-5 mr-2 transition-transform duration-500 ${isButtonHovered ? 'rotate-12 scale-110' : ''}`} />
+              <span className="text-base font-bold uppercase tracking-wide">Tap for Peace</span>
             </motion.button>
           </motion.div>
         </div>
