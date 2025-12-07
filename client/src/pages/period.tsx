@@ -148,7 +148,7 @@ export default function Period() {
             <p className="text-sm text-black/70">Tap a day to mark your flow</p>
           </div>
 
-          <div className="bg-white/95 rounded-2xl p-3 shadow-lg relative overflow-hidden">
+          <div className="bg-white/95 rounded-2xl p-2 shadow-lg relative overflow-hidden">
             <img
               src="/images/fairy-rose.png"
               alt="Fairy"
@@ -182,7 +182,7 @@ export default function Period() {
 
             <div className="grid grid-cols-7 gap-1">
               {Array.from({ length: startDay }).map((_, i) => (
-                <div key={`empty-${i}`} className="h-9" />
+                <div key={`empty-${i}`} className="h-7" />
               ))}
               {Array.from({ length: daysInMonth }).map((_, i) => {
                 const day = i + 1;
@@ -193,7 +193,7 @@ export default function Period() {
                   <motion.button
                     key={day}
                     onClick={() => handleDayClick(day)}
-                    className="h-9 rounded-lg flex items-center justify-center relative hover:bg-[#ffe7f4] transition-colors"
+                    className="h-7 rounded-lg flex items-center justify-center relative hover:bg-[#ffe7f4] transition-colors"
                     whileTap={{ scale: 0.95 }}
                     data-testid={`button-day-${day}`}
                   >
