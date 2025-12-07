@@ -264,12 +264,6 @@ export default function Tasks() {
                 className="w-full h-auto object-contain"
               />
             </div>
-            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Tasks</h1>
-            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
-              <Sparkles className="w-3 h-3" />
-              A little help for your to-dos
-              <Sparkles className="w-3 h-3" />
-            </p>
           </motion.div>
 
           <CardColorPicker
@@ -277,13 +271,14 @@ export default function Tasks() {
             onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
             selectedTheme={selectedTheme}
             onSelectTheme={setSelectedTheme}
+            label=""
           />
 
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 min-h-0 mt-4`}
+            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 min-h-0 mt-1`}
           >
             <SeasonalParticles particleCount={8} variant="dark" />
             

@@ -220,6 +220,7 @@ export default function Journal() {
             onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
             selectedTheme={selectedTheme}
             onSelectTheme={setSelectedTheme}
+            label=""
           />
 
           <motion.div 

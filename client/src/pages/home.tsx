@@ -99,6 +99,7 @@ export default function Home() {
             onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
             selectedTheme={selectedTheme}
             onSelectTheme={setSelectedTheme}
+            label=""
           />
 
           <motion.div 

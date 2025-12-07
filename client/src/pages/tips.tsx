@@ -96,6 +96,7 @@ export default function Tips() {
             onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
             selectedTheme={selectedTheme}
             onSelectTheme={setSelectedTheme}
+            label=""
           />
 
           <motion.div 
