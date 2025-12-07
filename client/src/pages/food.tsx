@@ -95,14 +95,14 @@ export default function Food() {
   const isToday = format(currentDate, "yyyy-MM-dd") === format(new Date(), "yyyy-MM-dd");
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#fff5eb] to-[#ffd4a8] p-4 font-sans relative overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#e8f5e9] to-[#a5d6a7] p-4 font-sans relative overflow-hidden">
       
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-orange-300/30 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-amber-300/30 rounded-full blur-[120px]" />
+        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-green-300/30 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-emerald-300/30 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#ffe8d4] to-[#f5c08a] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#f0b878] ring-1 ring-white/20 flex flex-col">
+      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#e8f5e9] to-[#c8e6c9] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#81c784] ring-1 ring-white/20 flex flex-col">
         
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(12)].map((_, i) => (
@@ -130,11 +130,11 @@ export default function Food() {
             <div className="relative w-24 h-24 mb-1">
               <div 
                 className="absolute inset-0 rounded-full blur-2xl opacity-30"
-                style={{ backgroundColor: customization?.glowColor || "#fde68a" }}
+                style={{ backgroundColor: customization?.glowColor || "#a5d6a7" }}
               />
               <motion.div
                 className="absolute inset-6 rounded-full opacity-40"
-                style={{ backgroundColor: customization?.dressColor || "#f59e0b" }}
+                style={{ backgroundColor: customization?.dressColor || "#66bb6a" }}
                 animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               />
@@ -145,7 +145,7 @@ export default function Food() {
                   style={{
                     top: `${50 + Math.sin(i * (2 * Math.PI / 8)) * 48}%`,
                     left: `${50 + Math.cos(i * (2 * Math.PI / 8)) * 48}%`,
-                    backgroundColor: customization?.wingColor || "#fbbf24",
+                    backgroundColor: customization?.wingColor || "#81c784",
                     width: 6,
                     height: 6,
                     borderRadius: "50%",
@@ -172,7 +172,7 @@ export default function Food() {
                 className="absolute bottom-0 right-1 w-6 h-6 bg-white/90 rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-colors"
                 data-testid="button-customize-fairy-food"
               >
-                <Palette className="w-3 h-3 text-orange-600" />
+                <Palette className="w-3 h-3 text-green-600" />
               </button>
             </div>
             
@@ -197,7 +197,7 @@ export default function Food() {
             </button>
             <span className={cn(
               "text-sm font-bold min-w-[120px] text-center",
-              isToday ? "text-orange-700" : "text-black"
+              isToday ? "text-green-700" : "text-black"
             )}>
               {isToday ? "Today" : format(currentDate, "EEE, MMM d")}
             </span>
@@ -225,22 +225,22 @@ export default function Food() {
                 return (
                   <motion.div
                     key={meal.id}
-                    className="bg-[#fdf6e3] rounded-xl p-3 min-h-[140px] flex flex-col shadow-md border border-amber-200/50"
+                    className="bg-[#f1f8e9] rounded-xl p-3 min-h-[140px] flex flex-col shadow-md border border-green-200/50"
                     whileHover={{ scale: 1.02 }}
                     transition={{ duration: 0.2 }}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-1.5">
-                        <Icon className="w-4 h-4 text-amber-700" />
+                        <Icon className="w-4 h-4 text-green-700" />
                         <span className="font-semibold text-sm text-black">{meal.label}</span>
                       </div>
                       <motion.button
                         onClick={() => addFoodEntry(meal.id)}
                         whileTap={{ scale: 0.9 }}
-                        className="w-5 h-5 bg-amber-400/80 rounded-full flex items-center justify-center hover:bg-amber-500 transition-colors"
+                        className="w-5 h-5 bg-green-400/80 rounded-full flex items-center justify-center hover:bg-green-500 transition-colors"
                         data-testid={`button-add-${meal.id}`}
                       >
-                        <Plus className="w-3 h-3 text-amber-900" />
+                        <Plus className="w-3 h-3 text-green-900" />
                       </motion.button>
                     </div>
                     
@@ -253,7 +253,7 @@ export default function Food() {
                             key={entry.id}
                             className="flex items-start gap-1.5 group"
                           >
-                            <span className="text-amber-600 text-xs mt-0.5">•</span>
+                            <span className="text-green-600 text-xs mt-0.5">•</span>
                             <span className="text-xs text-black flex-1 leading-tight">{entry.foodName}</span>
                             <button
                               onClick={() => deleteFoodMutation.mutate(entry.id)}
