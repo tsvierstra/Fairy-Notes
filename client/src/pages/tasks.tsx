@@ -76,8 +76,8 @@ function SwipeableTaskRow({
 
       <motion.div
         drag="x"
-        dragConstraints={{ left: -120, right: 0 }}
-        dragElastic={0.1}
+        dragConstraints={{ left: -100, right: 0 }}
+        dragElastic={0.5}
         onDragEnd={handleDragEnd}
         style={{ x }}
         className="group flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl p-3 transition-all cursor-grab active:cursor-grabbing"
