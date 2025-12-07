@@ -4,9 +4,68 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import { Slider } from "@/components/ui/slider";
 import type { PeriodEntry } from "@shared/schema";
 
 type FlowType = "period" | "light" | "heavy" | null;
+
+function PainLevelTracker({ periodEntries, onSavePain }: { 
+  periodEntries: PeriodEntry[]; 
+  onSavePain: (date: string, painLevel: number | null) => void;
+}) {
+  const today = new Date().toISOString().split("T")[0];
+  const todayEntry = periodEntries.find(e => e.date === today);
+  const [painLevel, setPainLevel] = useState(todayEntry?.painLevel ?? 0);
+
+  const getPainLabel = (level: number) => {
+    if (level === 0) return "No pain";
+    if (level <= 2) return "Mild";
+    if (level <= 4) return "Moderate";
+    if (level <= 6) return "Uncomfortable";
+    if (level <= 8) return "Severe";
+    return "Intense";
+  };
+
+  const getPainColor = (level: number) => {
+    if (level === 0) return "#a8e6cf";
+    if (level <= 2) return "#dcedc1";
+    if (level <= 4) return "#ffd3b6";
+    if (level <= 6) return "#ffaaa5";
+    if (level <= 8) return "#ff8b94";
+    return "#c44569";
+  };
+
+  return (
+    <div className="bg-white/95 rounded-2xl p-3 shadow-lg mt-2">
+      <h2 className="font-semibold text-[#9b436d] text-sm mb-3" data-testid="text-pain-title">
+        Pain Level Today
+      </h2>
+      <div className="flex items-center gap-3">
+        <div 
+          className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md"
+          style={{ backgroundColor: getPainColor(painLevel) }}
+          data-testid="display-pain-level"
+        >
+          {painLevel}
+        </div>
+        <div className="flex-1">
+          <Slider
+            value={[painLevel]}
+            onValueChange={(val) => setPainLevel(val[0])}
+            onValueCommit={(val) => onSavePain(today, val[0] === 0 ? null : val[0])}
+            max={10}
+            step={1}
+            className="w-full"
+            data-testid="slider-pain-level"
+          />
+        </div>
+      </div>
+      <p className="text-xs text-black/60 mt-2 text-center" data-testid="text-pain-label">
+        {getPainLabel(painLevel)}
+      </p>
+    </div>
+  );
+}
 
 export default function Period() {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -17,7 +76,7 @@ export default function Period() {
   });
 
   const saveMutation = useMutation({
-    mutationFn: async ({ date, flowType }: { date: string; flowType: FlowType }) => {
+    mutationFn: async ({ date, flowType, painLevel }: { date: string; flowType: FlowType; painLevel?: number | null }) => {
       if (flowType === null) {
         await fetch(`/api/period/${date}`, { method: "DELETE" });
         return null;
@@ -25,7 +84,21 @@ export default function Period() {
       const res = await fetch("/api/period", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ date, flowType }),
+        body: JSON.stringify({ date, flowType, painLevel }),
+      });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/period"] });
+    },
+  });
+
+  const savePainMutation = useMutation({
+    mutationFn: async ({ date, painLevel }: { date: string; painLevel: number | null }) => {
+      const res = await fetch("/api/period/pain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date, painLevel }),
       });
       return res.json();
     },
@@ -253,6 +326,11 @@ export default function Period() {
               </div>
             </div>
           </div>
+
+          <PainLevelTracker 
+            periodEntries={periodEntries}
+            onSavePain={(date, painLevel) => savePainMutation.mutate({ date, painLevel })}
+          />
         </div>
 
         <BottomMenu />

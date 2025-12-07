@@ -51,6 +51,7 @@ export interface IStorage {
   getPeriodEntry(date: string): Promise<PeriodEntry | undefined>;
   savePeriodEntry(entry: InsertPeriodEntry): Promise<PeriodEntry>;
   deletePeriodEntry(date: string): Promise<boolean>;
+  savePainLevel(date: string, painLevel: number | null): Promise<PeriodEntry>;
   
   // Habit completion operations
   getHabitCompletions(): Promise<HabitCompletion[]>;
@@ -293,6 +294,24 @@ export class DatabaseStorage implements IStorage {
       .where(eq(periodEntries.date, date))
       .returning();
     return result.length > 0;
+  }
+
+  async savePainLevel(date: string, painLevel: number | null): Promise<PeriodEntry> {
+    const existing = await this.getPeriodEntry(date);
+    if (existing) {
+      const [result] = await db
+        .update(periodEntries)
+        .set({ painLevel })
+        .where(eq(periodEntries.date, date))
+        .returning();
+      return result;
+    } else {
+      const [result] = await db
+        .insert(periodEntries)
+        .values({ date, flowType: "period", painLevel })
+        .returning();
+      return result;
+    }
   }
 
   async getHabitCompletions(): Promise<HabitCompletion[]> {

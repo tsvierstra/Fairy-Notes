@@ -387,6 +387,22 @@ export async function registerRoutes(
     }
   });
 
+  // Save pain level for a date
+  app.post("/api/period/pain", async (req, res) => {
+    try {
+      const { date, painLevel } = req.body;
+      if (!date) {
+        res.status(400).json({ error: "Date is required" });
+        return;
+      }
+      const entry = await storage.savePainLevel(date, painLevel);
+      res.status(201).json(entry);
+    } catch (error) {
+      console.error("Error saving pain level:", error);
+      res.status(400).json({ error: "Failed to save pain level" });
+    }
+  });
+
   // Habit completion routes
   
   // Get all habit completions

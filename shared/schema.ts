@@ -121,6 +121,7 @@ export const periodEntries = pgTable("period_entries", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   date: text("date").notNull().unique(),
   flowType: text("flow_type", { enum: ["period", "light", "heavy"] }).notNull(),
+  painLevel: integer("pain_level"),
 });
 
 export const insertPeriodEntrySchema = createInsertSchema(periodEntries).omit({
