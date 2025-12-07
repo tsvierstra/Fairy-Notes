@@ -3,10 +3,12 @@ import { Link, useLocation } from "wouter";
 import { Sparkles, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Heart, MoreHorizontal, X, UtensilsCrossed, Star, CheckSquare, Share2, Moon, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function BottomMenu() {
   const [location] = useLocation();
   const [showMore, setShowMore] = useState(false);
+  const { isAuthenticated } = useAuth();
 
   const primaryItems = [
     { href: "/", icon: CalendarDays, label: "Calendar" },
@@ -16,7 +18,7 @@ export default function BottomMenu() {
     { href: "/tips", icon: Lightbulb, label: "Tips" },
   ];
 
-  const secondaryItems = [
+  const baseSecondaryItems = [
     { href: "/lantern", icon: Flame, label: "Wishes" },
     { href: "/wheel", icon: Disc, label: "Wheel" },
     { href: "/habits", icon: Star, label: "Habits" },
@@ -24,8 +26,11 @@ export default function BottomMenu() {
     { href: "/food", icon: UtensilsCrossed, label: "Food" },
     { href: "/rest", icon: Moon, label: "Rest" },
     { href: "/progress", icon: Share2, label: "Share" },
-    { href: "/profile", icon: User, label: "Profile" },
   ];
+
+  const secondaryItems = isAuthenticated 
+    ? [...baseSecondaryItems, { href: "/profile", icon: User, label: "Profile" }]
+    : baseSecondaryItems;
 
   const isSecondaryActive = secondaryItems.some(item => item.href === location);
 

@@ -66,9 +66,24 @@ export default function Profile() {
   const currentSeason = SEASONAL_THEMES.find(s => s.id === selectedSeason) || SEASONAL_THEMES[0];
 
   useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      window.location.href = "/api/login";
+    }
+  }, [isLoading, isAuthenticated]);
+
+  useEffect(() => {
     setStoredSeason(selectedSeason);
     window.dispatchEvent(new CustomEvent('seasonChange', { detail: selectedSeason }));
   }, [selectedSeason]);
+
+  if (isLoading || !isAuthenticated) {
+    return (
+      <div className="w-full min-h-[600px] h-[min(100svh,700px)] max-w-[390px] mx-auto flex flex-col items-center justify-center bg-gradient-to-b from-violet-300/50 to-violet-500/60">
+        <div className="w-10 h-10 border-4 border-violet-400 border-t-transparent rounded-full animate-spin" />
+        <p className="mt-4 text-black/70">Loading...</p>
+      </div>
+    );
+  }
 
   const handleSeasonChange = (seasonId: string) => {
     setSelectedSeason(seasonId as Season);
@@ -129,53 +144,30 @@ export default function Profile() {
           transition={{ delay: 0.1 }}
           className={cn("rounded-2xl p-4 mb-4 backdrop-blur-sm border border-white/30", currentTheme.cardBg)}
         >
-          {isLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <div className="w-8 h-8 border-3 border-violet-400 border-t-transparent rounded-full animate-spin" />
-            </div>
-          ) : isAuthenticated && user ? (
-            <div className="flex items-center gap-4">
-              {user.profileImageUrl ? (
-                <img
-                  src={user.profileImageUrl}
-                  alt="Profile"
-                  className="w-16 h-16 rounded-full border-2 border-white/50 shadow-lg"
-                  data-testid="img-profile"
-                />
-              ) : (
-                <div className="w-16 h-16 rounded-full bg-white/60 flex items-center justify-center border-2 border-white/50 shadow-lg">
-                  <User className="w-8 h-8 text-violet-600" />
-                </div>
-              )}
-              <div className="flex-1">
-                <h2 className="text-lg font-semibold text-black" data-testid="text-username">
-                  {user.firstName && user.lastName 
-                    ? `${user.firstName} ${user.lastName}` 
-                    : user.firstName || "Fairy Friend"}
-                </h2>
-                <p className="text-sm text-black/70" data-testid="text-email">
-                  {user.email || "No email provided"}
-                </p>
+          <div className="flex items-center gap-4">
+            {user?.profileImageUrl ? (
+              <img
+                src={user.profileImageUrl}
+                alt="Profile"
+                className="w-16 h-16 rounded-full border-2 border-white/50 shadow-lg"
+                data-testid="img-profile"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-full bg-white/60 flex items-center justify-center border-2 border-white/50 shadow-lg">
+                <User className="w-8 h-8 text-violet-600" />
               </div>
+            )}
+            <div className="flex-1">
+              <h2 className="text-lg font-semibold text-black" data-testid="text-username">
+                {user?.firstName && user?.lastName 
+                  ? `${user.firstName} ${user.lastName}` 
+                  : user?.firstName || "Fairy Friend"}
+              </h2>
+              <p className="text-sm text-black/70" data-testid="text-email">
+                {user?.email || "No email provided"}
+              </p>
             </div>
-          ) : (
-            <div className="text-center py-4">
-              <div className="w-20 h-20 rounded-full bg-white/60 flex items-center justify-center mx-auto mb-3 border-2 border-white/50 shadow-lg">
-                <User className="w-10 h-10 text-violet-600" />
-              </div>
-              <p className="text-black/70 mb-4">Sign in to save your data across devices</p>
-              <button
-                onClick={handleLogin}
-                className={cn(
-                  "px-6 py-2.5 rounded-full font-medium transition-all shadow-lg",
-                  `bg-gradient-to-r ${currentTheme.buttonGradient} ${currentTheme.buttonText}`
-                )}
-                data-testid="button-login"
-              >
-                Sign In with Replit
-              </button>
-            </div>
-          )}
+          </div>
         </motion.div>
 
         <motion.div
@@ -299,52 +291,34 @@ export default function Profile() {
             </h3>
           </div>
 
-          {isAuthenticated ? (
-            <>
-              <button
-                onClick={handleLogout}
-                className="w-full flex items-center justify-between p-4 hover:bg-white/10 transition-colors border-b border-white/10"
-                data-testid="button-logout"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center">
-                    <LogOut className="w-5 h-5 text-orange-600" />
-                  </div>
-                  <p className="font-medium text-black">Sign Out</p>
-                </div>
-              </button>
-
-              <button
-                onClick={() => setShowDeleteConfirm(true)}
-                className="w-full flex items-center justify-between p-4 hover:bg-red-500/10 transition-colors"
-                data-testid="button-delete-account"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
-                    <Trash2 className="w-5 h-5 text-red-600" />
-                  </div>
-                  <div className="text-left">
-                    <p className="font-medium text-red-600">Delete Account</p>
-                    <p className="text-sm text-black/60">Permanently remove your data</p>
-                  </div>
-                </div>
-              </button>
-            </>
-          ) : (
-            <div className="p-4 text-center">
-              <p className="text-sm text-black/60 mb-3">Sign in to manage your account</p>
-              <button
-                onClick={handleLogin}
-                className={cn(
-                  "px-5 py-2 rounded-full font-medium transition-all shadow-md text-sm",
-                  `bg-gradient-to-r ${currentTheme.buttonGradient} ${currentTheme.buttonText}`
-                )}
-                data-testid="button-login-account"
-              >
-                Sign In
-              </button>
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center justify-between p-4 hover:bg-white/10 transition-colors border-b border-white/10"
+            data-testid="button-logout"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center">
+                <LogOut className="w-5 h-5 text-orange-600" />
+              </div>
+              <p className="font-medium text-black">Sign Out</p>
             </div>
-          )}
+          </button>
+
+          <button
+            onClick={() => setShowDeleteConfirm(true)}
+            className="w-full flex items-center justify-between p-4 hover:bg-red-500/10 transition-colors"
+            data-testid="button-delete-account"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                <Trash2 className="w-5 h-5 text-red-600" />
+              </div>
+              <div className="text-left">
+                <p className="font-medium text-red-600">Delete Account</p>
+                <p className="text-sm text-black/60">Permanently remove your data</p>
+              </div>
+            </div>
+          </button>
         </motion.div>
       </div>
 
