@@ -209,8 +209,8 @@ export default function Journal() {
               <img 
                 src="/images/fairy-pink.png" 
                 alt="Fairy" 
-                className="absolute bottom-[10%] right-[20%] w-16 h-auto pointer-events-none drop-shadow-lg"
-                style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))', transform: 'scaleX(-1)' }}
+                className="absolute bottom-[10%] left-[10%] w-16 h-auto pointer-events-none drop-shadow-lg"
+                style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}
               />
             </div>
             <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Journal</h1>
