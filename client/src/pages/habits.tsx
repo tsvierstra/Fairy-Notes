@@ -1,17 +1,109 @@
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Pencil, Trash2, Star } from "lucide-react";
+import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from "framer-motion";
+import { Plus, Pencil } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format, startOfWeek, addDays, isSameDay } from "date-fns";
-import type { Habit, HabitCompletion } from "@shared/schema";
+import type { HabitCompletion } from "@shared/schema";
 
 const DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
 
 interface CustomHabit {
   id: string;
   name: string;
+}
+
+function SwipeableHabitRow({ 
+  habit, 
+  index, 
+  weekDays, 
+  isToday, 
+  isHabitCompleted, 
+  handleToggle, 
+  editHabit 
+}: {
+  habit: CustomHabit;
+  index: number;
+  weekDays: Date[];
+  isToday: (date: Date) => boolean;
+  isHabitCompleted: (habitName: string, date: Date) => boolean;
+  handleToggle: (habitName: string, date: Date) => void;
+  editHabit: (habit: CustomHabit) => void;
+}) {
+  const x = useMotionValue(0);
+  const editOpacity = useTransform(x, [-80, -40], [1, 0]);
+  const editScale = useTransform(x, [-80, -40], [1, 0.8]);
+
+  const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.x < -60) {
+      editHabit(habit);
+    }
+  };
+
+  return (
+    <div className="relative overflow-hidden rounded-lg">
+      <motion.div
+        className="absolute right-0 top-0 bottom-0 flex items-center justify-center px-4 bg-purple-400"
+        style={{ opacity: editOpacity, scale: editScale }}
+      >
+        <Pencil className="w-4 h-4 text-white" />
+      </motion.div>
+      
+      <motion.div
+        drag="x"
+        dragConstraints={{ left: -80, right: 0 }}
+        dragElastic={0.1}
+        onDragEnd={handleDragEnd}
+        style={{ x }}
+        className={cn(
+          "grid grid-cols-[1fr_1.6fr] items-center py-2.5 px-3 rounded-lg cursor-grab active:cursor-grabbing",
+          "bg-[#f0e6fa]"
+        )}
+      >
+        <div className="flex items-center pr-2 min-w-0">
+          <span className="text-sm text-[#4a3b5f] truncate">{habit.name}</span>
+        </div>
+
+        <div className="grid grid-cols-7 gap-0">
+          {weekDays.map((day, dayIdx) => {
+            const completed = isHabitCompleted(habit.name, day);
+            return (
+              <button
+                key={dayIdx}
+                onClick={() => handleToggle(habit.name, day)}
+                className="relative flex items-center justify-center h-7"
+                data-testid={`star-${habit.id}-${dayIdx}`}
+              >
+                <motion.span
+                  animate={completed ? { scale: [1, 1.3, 1] } : {}}
+                  transition={{ duration: 0.3 }}
+                  className={cn(
+                    "text-lg transition-all",
+                    completed 
+                      ? "text-amber-400 drop-shadow-[0_0_5px_rgba(246,177,63,0.7)]" 
+                      : "text-purple-300"
+                  )}
+                >
+                  {completed ? "★" : "☆"}
+                </motion.span>
+                {completed && (
+                  <motion.div
+                    initial={{ opacity: 1, scale: 0 }}
+                    animate={{ opacity: 0, scale: 2, y: -20 }}
+                    transition={{ duration: 0.5 }}
+                    className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                  >
+                    <span className="text-amber-300 text-xs">✨</span>
+                  </motion.div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </motion.div>
+    </div>
+  );
 }
 
 export default function Habits() {
@@ -76,19 +168,6 @@ export default function Habits() {
     },
   });
 
-  const deleteHabitMutation = useMutation({
-    mutationFn: async (id: string) => {
-      const res = await fetch(`/api/custom-habits/${id}`, {
-        method: "DELETE",
-      });
-      if (!res.ok) throw new Error("Failed to delete habit");
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/custom-habits"] });
-    },
-  });
-
   const toggleHabitMutation = useMutation({
     mutationFn: async ({ habitName, date }: { habitName: string; date: string }) => {
       const res = await fetch("/api/habit-completions/toggle", {
@@ -130,12 +209,6 @@ export default function Habits() {
     updateHabitMutation.mutate({ id: habit.id, name: trimmed });
   };
 
-  const deleteHabit = (habit: CustomHabit) => {
-    if (confirm(`Delete habit: "${habit.name}"?`)) {
-      deleteHabitMutation.mutate(habit.id);
-    }
-  };
-
   const isToday = (date: Date) => isSameDay(date, new Date());
 
   const todayFormatted = format(new Date(), "EEE, MMM d");
@@ -145,7 +218,7 @@ export default function Habits() {
       className="min-h-screen w-full flex items-center justify-center p-4 font-sans relative overflow-hidden"
       style={{ background: "linear-gradient(180deg, #ffe0f2 0%, #f3e7ff 50%, #f9f5ff 100%)" }}
     >
-      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-white rounded-[20px] shadow-[0_12px_30px_rgba(100,72,138,0.18)] overflow-hidden flex flex-col">
+      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-[#f8f4fc] rounded-[20px] shadow-[0_12px_30px_rgba(100,72,138,0.18)] overflow-hidden flex flex-col">
         
         <div className="relative z-10 flex flex-col p-4 h-full">
           
@@ -161,7 +234,7 @@ export default function Habits() {
               onChange={(e) => setNewHabitName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addHabit()}
               placeholder="+ Add a new habit..."
-              className="flex-1 rounded-full border-none px-4 py-2.5 text-sm bg-white/70 shadow-[0_0_0_1px_rgba(192,160,224,0.4)] outline-none focus:shadow-[0_0_0_2px_rgba(192,160,224,0.6)] placeholder:text-[#4a3b5f]/50"
+              className="flex-1 rounded-full border-none px-4 py-2.5 text-sm bg-white shadow-[0_0_0_1px_rgba(192,160,224,0.4)] outline-none focus:shadow-[0_0_0_2px_rgba(192,160,224,0.6)] placeholder:text-[#4a3b5f]/50"
               data-testid="input-new-habit"
             />
             <button
@@ -174,20 +247,20 @@ export default function Habits() {
             </button>
           </div>
 
-          <div className="flex-1 bg-white rounded-2xl shadow-inner overflow-hidden flex flex-col mb-14">
-            <div className="flex items-baseline justify-between px-4 py-3 border-b border-purple-100">
+          <div className="flex-1 bg-[#ede4f7] rounded-2xl shadow-inner overflow-hidden flex flex-col mb-14">
+            <div className="flex items-baseline justify-between px-4 py-3 border-b border-purple-200/50">
               <span className="font-semibold text-[#4a3b5f]">Your Habits</span>
               <span className="text-xs text-[#4a3b5f]/70">This Week</span>
             </div>
 
-            <div className="grid grid-cols-[1.4fr_1.8fr] items-center px-4 py-2 text-xs uppercase tracking-wider text-[#4a3b5f]/60">
+            <div className="grid grid-cols-[1fr_1.6fr] items-center px-3 py-2 text-xs uppercase tracking-wider text-[#4a3b5f]/60">
               <span>Habit</span>
-              <div className="flex justify-between text-[10px]">
+              <div className="grid grid-cols-7 gap-0 text-[10px]">
                 {DAY_LABELS.map((label, i) => (
                   <span 
                     key={i} 
                     className={cn(
-                      "w-6 text-center",
+                      "text-center",
                       isToday(weekDays[i]) && "text-purple-600 font-bold"
                     )}
                   >
@@ -197,75 +270,24 @@ export default function Habits() {
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-2" style={{ scrollbarWidth: 'thin' }}>
+            <div className="flex-1 overflow-y-auto px-2 space-y-1.5" style={{ scrollbarWidth: 'thin' }}>
               <AnimatePresence mode="popLayout">
                 {customHabits.map((habit, index) => (
                   <motion.div
                     key={habit.id}
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, x: -50 }}
-                    className={cn(
-                      "grid grid-cols-[1.4fr_1.8fr] items-center py-2 px-2 rounded-lg",
-                      index % 2 === 0 ? "bg-[#f8f3ff]/90" : "bg-[#fff9ff]/90"
-                    )}
+                    exit={{ opacity: 0, x: -100 }}
                   >
-                    <div className="flex items-center justify-between gap-1 pr-2">
-                      <span className="text-sm text-[#4a3b5f] truncate flex-1">{habit.name}</span>
-                      <div className="flex gap-1 flex-shrink-0">
-                        <button
-                          onClick={() => editHabit(habit)}
-                          className="px-1.5 py-0.5 rounded-full text-[10px] bg-purple-200/30 text-[#5a4575] hover:bg-purple-200/50 transition-colors"
-                          data-testid={`button-edit-habit-${habit.id}`}
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => deleteHabit(habit)}
-                          className="px-1.5 py-0.5 rounded-full text-[10px] bg-pink-200/40 text-[#7a3045] hover:bg-pink-200/60 transition-colors"
-                          data-testid={`button-delete-habit-${habit.id}`}
-                        >
-                          Del
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="flex justify-between">
-                      {weekDays.map((day, dayIdx) => {
-                        const completed = isHabitCompleted(habit.name, day);
-                        return (
-                          <button
-                            key={dayIdx}
-                            onClick={() => handleToggle(habit.name, day)}
-                            className="relative w-6 h-6 flex items-center justify-center"
-                            data-testid={`star-${habit.id}-${dayIdx}`}
-                          >
-                            <motion.span
-                              animate={completed ? { scale: [1, 1.3, 1] } : {}}
-                              transition={{ duration: 0.3 }}
-                              className={cn(
-                                "text-lg transition-all",
-                                completed 
-                                  ? "text-amber-400 drop-shadow-[0_0_5px_rgba(246,177,63,0.7)]" 
-                                  : "text-purple-300"
-                              )}
-                            >
-                              {completed ? "★" : "☆"}
-                            </motion.span>
-                            {completed && (
-                              <motion.div
-                                initial={{ opacity: 1, scale: 0 }}
-                                animate={{ opacity: 0, scale: 2, y: -20 }}
-                                transition={{ duration: 0.5 }}
-                                className="absolute inset-0 flex items-center justify-center pointer-events-none"
-                              >
-                                <span className="text-amber-300 text-xs">✨</span>
-                              </motion.div>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <SwipeableHabitRow
+                      habit={habit}
+                      index={index}
+                      weekDays={weekDays}
+                      isToday={isToday}
+                      isHabitCompleted={isHabitCompleted}
+                      handleToggle={handleToggle}
+                      editHabit={editHabit}
+                    />
                   </motion.div>
                 ))}
               </AnimatePresence>
@@ -277,8 +299,8 @@ export default function Habits() {
               )}
             </div>
 
-            <p className="text-center text-xs text-[#4a3b5f]/70 py-2 border-t border-purple-100">
-              🌟 Tap a star to mark your habit complete for that day.
+            <p className="text-center text-xs text-[#4a3b5f]/70 py-2 border-t border-purple-200/50">
+              🌟 Tap a star to complete • Swipe left to edit
             </p>
           </div>
 
