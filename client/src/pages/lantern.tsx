@@ -127,7 +127,7 @@ export default function Lantern() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-2 mb-2"
           >
-            <div className="relative w-[10rem] h-[10rem] mb-1">
+            <div className="relative w-[10.8rem] h-[10.8rem] mb-1">
               <img 
                 src={lanternFairyImage} 
                 alt="Lantern Fairy" 
