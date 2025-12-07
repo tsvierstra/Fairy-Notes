@@ -133,7 +133,7 @@ export default function Tips() {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />
               <Sparkles className="w-5 h-5 mr-2" />
-              <span className="text-lg font-bold uppercase tracking-wide">Tap for a New Tip</span>
+              <span className="text-sm font-bold uppercase tracking-wide">Tap for a New Tip</span>
             </motion.button>
           </motion.div>
         </div>
