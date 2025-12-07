@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Sun } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import CardColorPicker from "@/components/CardColorPicker";
+import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
 
 const tips = [
   "Take three slow, deep breaths and unclench your jaw. You don't have to hold everything at once.",
@@ -20,6 +22,14 @@ const tips = [
 
 export default function Tips() {
   const [currentTip, setCurrentTip] = useState(tips[0]);
+  const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("tips"));
+  const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    setStoredTheme("tips", selectedTheme);
+  }, [selectedTheme]);
+
+  const currentTheme = getThemeById(selectedTheme);
 
   const showNewTip = () => {
     const newTip = tips[Math.floor(Math.random() * tips.length)];
@@ -75,11 +85,18 @@ export default function Tips() {
             </p>
           </motion.div>
 
+          <CardColorPicker
+            isOpen={isColorPickerOpen}
+            onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
+            selectedTheme={selectedTheme}
+            onSelectTheme={setSelectedTheme}
+          />
+
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="relative w-full bg-[#d97706]/30 backdrop-blur-md border border-white/30 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mb-16 overflow-hidden"
+            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/30 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mb-16 overflow-hidden mt-4`}
           >
             <SeasonalParticles particleCount={8} />
             
@@ -104,7 +121,7 @@ export default function Tips() {
             <motion.button
               onClick={showNewTip}
               whileTap={{ scale: 0.95 }}
-              className="group relative w-full max-w-[280px] py-4 rounded-full bg-gradient-to-br from-yellow-100 to-amber-300 text-amber-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02]"
+              className={`group relative w-full max-w-[280px] py-4 rounded-full bg-gradient-to-br ${currentTheme.buttonGradient} ${currentTheme.buttonText} shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02]`}
               data-testid="button-new-tip"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />

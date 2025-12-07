@@ -1,9 +1,11 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Plus, Trash2, Pencil, Sparkles } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import CardColorPicker from "@/components/CardColorPicker";
+import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { CalendarEvent, InsertCalendarEvent } from "@shared/schema";
 import { cn } from "@/lib/utils";
@@ -61,6 +63,14 @@ export default function Calendar() {
   const [newEventTitle, setNewEventTitle] = useState("");
   const [newEventTime, setNewEventTime] = useState("");
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
+  const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("calendar"));
+  const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    setStoredTheme("calendar", selectedTheme);
+  }, [selectedTheme]);
+
+  const currentTheme = getThemeById(selectedTheme);
 
   const selectedDateKey = formatDateKey(
     selectedDate.getFullYear(),
@@ -220,11 +230,18 @@ export default function Calendar() {
             </p>
           </motion.div>
 
+          <CardColorPicker
+            isOpen={isColorPickerOpen}
+            onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
+            selectedTheme={selectedTheme}
+            onSelectTheme={setSelectedTheme}
+          />
+
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="relative flex-1 bg-[#22b8c9]/30 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-3 overflow-hidden"
+            className={`relative flex-1 ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-3 overflow-hidden mt-2`}
           >
             <SeasonalParticles particleCount={8} />
           

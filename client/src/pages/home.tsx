@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import CardColorPicker from "@/components/CardColorPicker";
+import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
 
 const affirmations = [
   "I choose peace today.",
@@ -20,6 +22,14 @@ const affirmations = [
 export default function Home() {
   const [currentAffirmation, setCurrentAffirmation] = useState<string | null>(null);
   const [isButtonHovered, setIsButtonHovered] = useState(false);
+  const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("affirmations"));
+  const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    setStoredTheme("affirmations", selectedTheme);
+  }, [selectedTheme]);
+
+  const currentTheme = getThemeById(selectedTheme);
 
   const showAffirmation = () => {
     let random = affirmations[Math.floor(Math.random() * affirmations.length)];
@@ -60,7 +70,7 @@ export default function Home() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-2 mb-2"
+            className="flex flex-col items-center mt-2 mb-2 w-full"
           >
             <div className="relative w-full h-24 mb-2 rounded-2xl overflow-hidden">
               <img 
@@ -78,11 +88,18 @@ export default function Home() {
             </p>
           </motion.div>
 
+          <CardColorPicker
+            isOpen={isColorPickerOpen}
+            onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
+            selectedTheme={selectedTheme}
+            onSelectTheme={setSelectedTheme}
+          />
+
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="relative w-full bg-[#00897b]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mt-4 mb-16 overflow-hidden"
+            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mt-4 mb-16 overflow-hidden`}
           >
             <SeasonalParticles particleCount={8} />
             
@@ -121,7 +138,7 @@ export default function Home() {
               onMouseEnter={() => setIsButtonHovered(true)}
               onMouseLeave={() => setIsButtonHovered(false)}
               whileTap={{ scale: 0.95 }}
-              className="group relative w-full max-w-[240px] py-3 rounded-full bg-gradient-to-br from-teal-100 to-teal-300 text-teal-900 shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02]"
+              className={`group relative w-full max-w-[240px] py-3 rounded-full bg-gradient-to-br ${currentTheme.buttonGradient} ${currentTheme.buttonText} shadow-lg flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02]`}
               data-testid="button-affirmation"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />

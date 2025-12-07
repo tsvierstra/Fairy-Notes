@@ -4,6 +4,8 @@ import { Save, Trash2, Sparkles, Moon } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import CardColorPicker from "@/components/CardColorPicker";
+import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { MoodEntry } from "@shared/schema";
 
@@ -37,6 +39,14 @@ export default function Journal() {
   const queryClient = useQueryClient();
   const todayDate = getTodayDate();
   const [content, setContent] = useState("");
+  const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("journal"));
+  const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    setStoredTheme("journal", selectedTheme);
+  }, [selectedTheme]);
+
+  const currentTheme = getThemeById(selectedTheme);
 
   const { data: moodEntry } = useQuery<MoodEntry & { mood: string | null }>({
     queryKey: ["mood", todayDate],
@@ -199,11 +209,18 @@ export default function Journal() {
             </p>
           </motion.div>
 
+          <CardColorPicker
+            isOpen={isColorPickerOpen}
+            onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
+            selectedTheme={selectedTheme}
+            onSelectTheme={setSelectedTheme}
+          />
+
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="relative bg-[#d85a8c]/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-2 h-[50%] overflow-hidden"
+            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col gap-3 mb-2 h-[50%] overflow-hidden mt-2`}
           >
             <SeasonalParticles particleCount={8} variant="dark" />
             

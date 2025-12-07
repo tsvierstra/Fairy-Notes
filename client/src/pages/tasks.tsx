@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from "framer-motion";
 import { Plus, Trash2, Check, Sparkles, Pencil } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import CardColorPicker from "@/components/CardColorPicker";
+import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Task, InsertTask } from "@shared/schema";
 
@@ -121,6 +123,14 @@ export default function Tasks() {
   const [priority, setPriority] = useState<Priority>("medium");
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [editTaskText, setEditTaskText] = useState("");
+  const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("tasks"));
+  const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+
+  useEffect(() => {
+    setStoredTheme("tasks", selectedTheme);
+  }, [selectedTheme]);
+
+  const currentTheme = getThemeById(selectedTheme);
 
   const { data: tasks = [], isLoading } = useQuery<Task[]>({
     queryKey: ["tasks"],
@@ -256,11 +266,18 @@ export default function Tasks() {
             </p>
           </motion.div>
 
+          <CardColorPicker
+            isOpen={isColorPickerOpen}
+            onToggle={() => setIsColorPickerOpen(!isColorPickerOpen)}
+            selectedTheme={selectedTheme}
+            onSelectTheme={setSelectedTheme}
+          />
+
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="relative w-full bg-[#4a2878]/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 min-h-0"
+            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-16 min-h-0 mt-4`}
           >
             <SeasonalParticles particleCount={8} variant="dark" />
             
