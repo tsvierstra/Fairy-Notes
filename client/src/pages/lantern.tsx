@@ -154,6 +154,8 @@ export default function Lantern() {
           <BackgroundLantern delay={0} startX={15} size={35} />
           <BackgroundLantern delay={4} startX={75} size={28} />
           <BackgroundLantern delay={8} startX={45} size={32} />
+          <BackgroundLantern delay={2} startX={85} size={25} />
+          <BackgroundLantern delay={6} startX={25} size={30} />
         </div>
 
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-20 flex items-center justify-center">
