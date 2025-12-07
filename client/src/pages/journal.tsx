@@ -200,13 +200,12 @@ export default function Journal() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-4 mb-1"
           >
-            <div className="relative w-full h-24 mb-2 rounded-2xl overflow-hidden">
+            <div className="relative w-full mb-2 rounded-2xl overflow-hidden">
               <img 
                 src={forestArtwork} 
                 alt="Enchanted Forest" 
-                className="w-full h-full object-cover"
+                className="w-full h-auto object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#fcdcec]/80 to-transparent" />
             </div>
             <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Journal</h1>
             <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">

@@ -103,13 +103,12 @@ export default function Food() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mb-3"
           >
-            <div className="relative w-full h-24 mb-2 rounded-2xl overflow-hidden">
+            <div className="relative w-full mb-2 rounded-2xl overflow-hidden">
               <img 
                 src={forestArtwork} 
                 alt="Enchanted Forest" 
-                className="w-full h-full object-cover"
+                className="w-full h-auto object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#e8f5e9]/80 to-transparent" />
             </div>
             
             <h1 className="text-lg font-bold text-black tracking-wider uppercase drop-shadow-sm flex items-center gap-2">
