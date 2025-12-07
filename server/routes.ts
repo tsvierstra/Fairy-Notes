@@ -601,5 +601,75 @@ export async function registerRoutes(
     }
   });
 
+  // Custom habit routes
+  
+  // Get all custom habits
+  app.get("/api/custom-habits", async (req, res) => {
+    try {
+      const habits = await storage.getCustomHabits();
+      res.json(habits);
+    } catch (error) {
+      console.error("Error fetching custom habits:", error);
+      res.status(500).json({ error: "Failed to fetch custom habits" });
+    }
+  });
+
+  // Create a custom habit
+  app.post("/api/custom-habits", async (req, res) => {
+    try {
+      const { name } = req.body;
+      if (!name || typeof name !== 'string') {
+        res.status(400).json({ error: "Name is required" });
+        return;
+      }
+      const habit = await storage.createCustomHabit(name);
+      res.status(201).json(habit);
+    } catch (error) {
+      console.error("Error creating custom habit:", error);
+      res.status(400).json({ error: "Invalid habit data" });
+    }
+  });
+
+  // Update a custom habit
+  app.patch("/api/custom-habits/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { name } = req.body;
+      if (!name || typeof name !== 'string') {
+        res.status(400).json({ error: "Name is required" });
+        return;
+      }
+      const habit = await storage.updateCustomHabit(id, name);
+      
+      if (!habit) {
+        res.status(404).json({ error: "Custom habit not found" });
+        return;
+      }
+      
+      res.json(habit);
+    } catch (error) {
+      console.error("Error updating custom habit:", error);
+      res.status(400).json({ error: "Failed to update custom habit" });
+    }
+  });
+
+  // Delete a custom habit
+  app.delete("/api/custom-habits/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const success = await storage.deleteCustomHabit(id);
+      
+      if (!success) {
+        res.status(404).json({ error: "Custom habit not found" });
+        return;
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting custom habit:", error);
+      res.status(500).json({ error: "Failed to delete custom habit" });
+    }
+  });
+
   return httpServer;
 }

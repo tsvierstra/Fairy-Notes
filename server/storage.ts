@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit, type PeriodEntry, type InsertPeriodEntry, type HabitCompletion, type InsertHabitCompletion, type WeeklyTask, type InsertWeeklyTask, type Note, type InsertNote, type FoodEntry, type InsertFoodEntry } from "@shared/schema";
+import { type User, type InsertUser, type Task, type InsertTask, type JournalEntry, type InsertJournalEntry, type CalendarEvent, type InsertCalendarEvent, type FairyCustomization, type InsertFairyCustomization, type MoodEntry, type InsertMoodEntry, type Wish, type InsertWish, type Habit, type InsertHabit, type PeriodEntry, type InsertPeriodEntry, type HabitCompletion, type InsertHabitCompletion, type WeeklyTask, type InsertWeeklyTask, type Note, type InsertNote, type FoodEntry, type InsertFoodEntry, type CustomHabit, type InsertCustomHabit } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -73,10 +73,16 @@ export interface IStorage {
   createFoodEntry(entry: InsertFoodEntry): Promise<FoodEntry>;
   updateFoodEntry(id: string, updates: Partial<InsertFoodEntry>): Promise<FoodEntry | undefined>;
   deleteFoodEntry(id: string): Promise<boolean>;
+  
+  // Custom habit operations
+  getCustomHabits(): Promise<CustomHabit[]>;
+  createCustomHabit(name: string): Promise<CustomHabit>;
+  updateCustomHabit(id: string, name: string): Promise<CustomHabit | undefined>;
+  deleteCustomHabit(id: string): Promise<boolean>;
 }
 
 // Reference: blueprint:javascript_database
-import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits, periodEntries, habitCompletions, weeklyTasks, notes, foodEntries } from "@shared/schema";
+import { users, tasks, journalEntries, calendarEvents, fairyCustomizations, moodEntries, wishes, habits, periodEntries, habitCompletions, weeklyTasks, notes, foodEntries, customHabits } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
 
@@ -390,6 +396,32 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(foodEntries)
       .where(eq(foodEntries.id, id))
+      .returning();
+    return result.length > 0;
+  }
+
+  async getCustomHabits(): Promise<CustomHabit[]> {
+    return db.select().from(customHabits);
+  }
+
+  async createCustomHabit(name: string): Promise<CustomHabit> {
+    const [result] = await db.insert(customHabits).values({ name }).returning();
+    return result;
+  }
+
+  async updateCustomHabit(id: string, name: string): Promise<CustomHabit | undefined> {
+    const [result] = await db
+      .update(customHabits)
+      .set({ name })
+      .where(eq(customHabits.id, id))
+      .returning();
+    return result || undefined;
+  }
+
+  async deleteCustomHabit(id: string): Promise<boolean> {
+    const result = await db
+      .delete(customHabits)
+      .where(eq(customHabits.id, id))
       .returning();
     return result.length > 0;
   }

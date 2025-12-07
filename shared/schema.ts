@@ -185,3 +185,15 @@ export const insertFoodEntrySchema = createInsertSchema(foodEntries).omit({
 
 export type InsertFoodEntry = z.infer<typeof insertFoodEntrySchema>;
 export type FoodEntry = typeof foodEntries.$inferSelect;
+
+export const customHabits = pgTable("custom_habits", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+});
+
+export const insertCustomHabitSchema = createInsertSchema(customHabits).omit({
+  id: true,
+});
+
+export type InsertCustomHabit = z.infer<typeof insertCustomHabitSchema>;
+export type CustomHabit = typeof customHabits.$inferSelect;

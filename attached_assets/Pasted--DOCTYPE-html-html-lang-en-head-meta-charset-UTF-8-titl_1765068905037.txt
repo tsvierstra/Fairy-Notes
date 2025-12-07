@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Habit Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Poppins", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffe0f2 0%, #f3e7ff 50%, #f9f5ff 100%);
+      color: #4a3b5f;
+    }
+
+    /* ---------- APP LAYOUT ---------- */
+    .app {
+      width: 100%;
+      max-width: 420px;
+      padding: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px 14px;
+      box-shadow: 0 12px 30px rgba(100, 72, 138, 0.18);
+      backdrop-filter: blur(10px);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* ---------- ADD HABIT BAR ---------- */
+    .add-habit-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .add-habit-input {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 0 1px rgba(192, 160, 224, 0.4);
+      outline: none;
+    }
+
+    .add-habit-input::placeholder {
+      color: rgba(74, 59, 95, 0.5);
+    }
+
+    .add-habit-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f7a4e3, #c18cff);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(193, 140, 255, 0.5);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .add-habit-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 10px rgba(193, 140, 255, 0.6);
+    }
+
+    /* ---------- HABITS CARD ---------- */
+    .habits-card {
+      margin-top: 4px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-header-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .card-header-subtitle {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* Day label row */
+    .habit-day-labels {
+      display: grid;
+      grid-template-columns: 1.4fr 1.8fr;
+      align-items: center;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.65;
+      margin-bottom: 4px;
+    }
+
+    .habit-day-labels-days {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+    }
+
+    /* Habit rows */
+    .habit-list {
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .habit-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1.8fr;
+      align-items: center;
+      padding: 8px 4px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .habit-row:nth-child(odd) {
+      background: rgba(248, 243, 255, 0.9);
+    }
+
+    .habit-row:nth-child(even) {
+      background: rgba(255, 249, 255, 0.9);
+    }
+
+    .habit-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding-right: 6px;
+    }
+
+    .habit-name-text {
+      font-size: 0.86rem;
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .habit-controls {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .habit-control-btn {
+      border: none;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      cursor: pointer;
+      background: rgba(211, 187, 255, 0.3);
+      color: #5a4575;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .habit-control-btn:active {
+      transform: translateY(1px);
+      background: rgba(193, 140, 255, 0.45);
+    }
+
+    .habit-control-btn.delete {
+      background: rgba(255, 190, 210, 0.4);
+      color: #7a3045;
+    }
+
+    .habit-control-btn.delete:active {
+      background: rgba(255, 157, 190, 0.7);
+    }
+
+    .habit-stars {
+      display: flex;
+      justify-content: space-between;
+      gap: 2px;
+    }
+
+    .star-btn {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      line-height: 1;
+      padding: 0;
+      transition: transform 0.09s ease, text-shadow 0.09s ease;
+      color: #c6aee7; /* Default outline star */
+      position: relative;
+      overflow: visible;
+    }
+
+    .star-btn.completed {
+      color: #f6b13f;
+      text-shadow: 0 0 5px rgba(246, 177, 63, 0.7);
+    }
+
+    .star-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* Sparkle pieces created on star tap */
+    .star-sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff7d6 0%, #ffd46a 40%, rgba(255, 212, 106, 0) 70%);
+      pointer-events: none;
+      animation: sparkle-burst 0.6s ease-out forwards;
+    }
+
+    @keyframes sparkle-burst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 1;
+      }
+      60% {
+        transform: translate(-50%, -80%) scale(1.1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -120%) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    /* Optional footer hint */
+    .footer-hint {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      text-align: center;
+      opacity: 0.75;
+    }
+
+    /* Small scrollbar styling */
+    .habit-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .habit-list::-webkit-scrollbar-thumb {
+      background-color: rgba(170, 143, 210, 0.7);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header>
+      <h1>Habit Tracker</h1>
+      <p id="todayText">Today</p>
+    </header>
+
+    <!-- ADD HABIT BAR -->
+    <div class="add-habit-bar">
+      <input
+        type="text"
+        class="add-habit-input"
+        id="habitInput"
+        placeholder="+ Add a new habit..."
+      />
+      <button class="add-habit-btn" id="addHabitBtn">Add</button>
+    </div>
+
+    <!-- HABITS CARD -->
+    <section class="card habits-card">
+      <div class="card-header">
+        <span class="card-header-title">Your Habits</span>
+        <span class="card-header-subtitle">This Week</span>
+      </div>
+
+      <!-- Day labels -->
+      <div class="habit-day-labels">
+        <span>Habit</span>
+        <div class="habit-day-labels-days">
+          <span>S</span>
+          <span>M</span>
+          <span>T</span>
+          <span>W</span>
+          <span>T</span>
+          <span>F</span>
+          <span>S</span>
+        </div>
+      </div>
+
+      <!-- Habit rows get injected here -->
+      <div class="habit-list" id="habitList"></div>
+
+      <p class="footer-hint">🌟 Tap a star to mark your habit complete for that day.</p>
+    </section>
+  </div>
+
+  <script>
+    // ---------------------------
+    // LOCAL STORAGE HELPERS
+    // ---------------------------
+    function saveHabits() {
+      localStorage.setItem("habitData", JSON.stringify(habits));
+    }
+
+    function loadHabits() {
+      const saved = localStorage.getItem("habitData");
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    // ---------------------------
+    // LOAD EXISTING HABITS OR DEFAULTS
+    // ---------------------------
+    let habits =
+      loadHabits() || [
+        {
+          name: "Drink 8 glasses of water",
+          days: [true, true, false, false, false, false, false],
+        },
+        {
+          name: "Move my body for 20 min",
+          days: [true, false, false, false, false, false, false],
+        },
+        {
+          name: "Nightly skincare routine",
+          days: [false, false, false, false, false, false, false],
+        },
+      ];
+
+    const habitListEl = document.getElementById("habitList");
+    const habitInputEl = document.getElementById("habitInput");
+    const addHabitBtn = document.getElementById("addHabitBtn");
+    const todayTextEl = document.getElementById("todayText");
+
+    // ---------------------------
+    // SET TODAY TEXT
+    // ---------------------------
+    function formatToday() {
+      const now = new Date();
+      const options = { weekday: "short", month: "short", day: "numeric" };
+      const formatted = now.toLocaleDateString(undefined, options);
+      todayTextEl.textContent = `Today • ${formatted}`;
+    }
+
+    // ---------------------------
+    // SPARKLE ANIMATION
+    // ---------------------------
+    function createSparklesForStar(btn) {
+      // Only sparkle when turning ON a star
+      for (let i = 0; i < 4; i++) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "star-sparkle";
+
+        // Random position around the center of the star
+        const offsetX = (Math.random() * 40 - 20); // -20% to 20%
+        const offsetY = (Math.random() * 20 - 10); // -10% to 10%
+
+        sparkle.style.left = 50 + offsetX + "%";
+        sparkle.style.top = 50 + offsetY + "%";
+
+        btn.appendChild(sparkle);
+
+        setTimeout(() => {
+          sparkle.remove();
+        }, 600);
+      }
+    }
+
+    // ---------------------------
+    // RENDER HABITS
+    // ---------------------------
+    function renderHabits() {
+      habitListEl.innerHTML = "";
+
+      habits.forEach((habit, habitIndex) => {
+        const row = document.createElement("div");
+        row.className = "habit-row";
+
+        // Left side: name + edit/delete controls
+        const nameDiv = document.createElement("div");
+        nameDiv.className = "habit-name";
+
+        const nameText = document.createElement("span");
+        nameText.className = "habit-name-text";
+        nameText.textContent = habit.name;
+
+        const controlsDiv = document.createElement("div");
+        controlsDiv.className = "habit-controls";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "habit-control-btn edit";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => {
+          const newName = prompt("Edit habit name:", habits[habitIndex].name);
+          if (newName === null) return; // cancel
+          const trimmed = newName.trim();
+          if (!trimmed) return;
+          habits[habitIndex].name = trimmed;
+          saveHabits();
+          renderHabits();
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "habit-control-btn delete";
+        deleteBtn.textContent = "Del";
+        deleteBtn.addEventListener("click", () => {
+          const confirmed = confirm(
+            `Delete habit:\n"${habits[habitIndex].name}"?`
+          );
+          if (!confirmed) return;
+          habits.splice(habitIndex, 1);
+          saveHabits();
+          renderHabits();
+        });
+
+        controlsDiv.appendChild(editBtn);
+        controlsDiv.appendChild(deleteBtn);
+
+        nameDiv.appendChild(nameText);
+        nameDiv.appendChild(controlsDiv);
+
+        // Right side: stars
+        const starsDiv = document.createElement("div");
+        starsDiv.className = "habit-stars";
+
+        habit.days.forEach((completed, dayIndex) => {
+          const btn = document.createElement("button");
+          btn.className = "star-btn";
+
+          if (completed) {
+            btn.classList.add("completed");
+            btn.textContent = "★";
+          } else {
+            btn.textContent = "☆";
+          }
+
+          btn.addEventListener("click", () => {
+            // Before toggle: check if we are turning it on
+            const willBeCompleted = !habits[habitIndex].days[dayIndex];
+
+            habits[habitIndex].days[dayIndex] = willBeCompleted;
+            saveHabits();
+
+            // Sparkles if turning ON the star
+            if (willBeCompleted) {
+              createSparklesForStar(btn);
+            }
+
+            renderHabits();
+          });
+
+          starsDiv.appendChild(btn);
+        });
+
+        row.appendChild(nameDiv);
+        row.appendChild(starsDiv);
+        habitListEl.appendChild(row);
+      });
+    }
+
+    // ---------------------------
+    // ADD NEW HABIT
+    // ---------------------------
+    function addHabit() {
+      const name = habitInputEl.value.trim();
+      if (!name) return;
+
+      habits.push({
+        name,
+        days: [false, false, false, false, false, false, false],
+      });
+
+      saveHabits();
+      habitInputEl.value = "";
+      renderHabits();
+
+      habitListEl.scrollTop = habitListEl.scrollHeight;
+    }
+
+    addHabitBtn.addEventListener("click", addHabit);
+    habitInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addHabit();
+    });
+
+    // ---------------------------
+    // INIT
+    // ---------------------------
+    formatToday();
+    renderHabits();
+  </script>
+</body>
+</html>
