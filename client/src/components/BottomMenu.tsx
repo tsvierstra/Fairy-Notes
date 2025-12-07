@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Sparkles, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Heart, MoreHorizontal, X, UtensilsCrossed, Star, CheckSquare, Share2, Moon, User } from "lucide-react";
+import { Sparkles, BookHeart, CalendarDays, Lightbulb, Flame, Disc, Heart, MoreHorizontal, X, UtensilsCrossed, Star, CheckSquare, Share2, Moon, User, LogIn } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
@@ -30,7 +30,7 @@ export default function BottomMenu() {
 
   const secondaryItems = isAuthenticated 
     ? [...baseSecondaryItems, { href: "/profile", icon: User, label: "Profile" }]
-    : baseSecondaryItems;
+    : [...baseSecondaryItems, { href: "/login", icon: LogIn, label: "Sign In" }];
 
   const isSecondaryActive = secondaryItems.some(item => item.href === location);
 
