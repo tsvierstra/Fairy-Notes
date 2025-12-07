@@ -36,13 +36,13 @@ function PainLevelTracker({ periodEntries, onSavePain }: {
   };
 
   return (
-    <div className="bg-white/95 rounded-2xl p-3 shadow-lg mt-2">
-      <h2 className="font-semibold text-[#9b436d] text-sm mb-3" data-testid="text-pain-title">
+    <div className="bg-white/95 rounded-2xl p-2.5 shadow-lg">
+      <h2 className="font-semibold text-[#9b436d] text-xs mb-2" data-testid="text-pain-title">
         Pain Level Today
       </h2>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         <div 
-          className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs shadow-md"
           style={{ backgroundColor: getPainColor(painLevel) }}
           data-testid="display-pain-level"
         >
@@ -59,10 +59,10 @@ function PainLevelTracker({ periodEntries, onSavePain }: {
             data-testid="slider-pain-level"
           />
         </div>
+        <span className="text-[10px] text-black/60 w-16 text-right" data-testid="text-pain-label">
+          {getPainLabel(painLevel)}
+        </span>
       </div>
-      <p className="text-xs text-black/60 mt-2 text-center" data-testid="text-pain-label">
-        {getPainLabel(painLevel)}
-      </p>
     </div>
   );
 }
@@ -215,15 +215,15 @@ export default function Period() {
         }}
       >
         <SeasonalParticles particleCount={10} />
-        <div className="p-4 pb-4 flex flex-col gap-3 flex-1 relative z-10">
+        <div className="p-3 pb-20 flex flex-col gap-2 flex-1 relative z-10 overflow-y-auto">
           <div className="text-center">
             <h1 className="text-lg font-bold tracking-[0.15em] uppercase text-[#8b355b]" data-testid="text-title">
               Period Tracker
             </h1>
-            <p className="text-sm text-black/70">Tap a day to mark your flow</p>
+            <p className="text-xs text-black/70">Tap a day to mark your flow</p>
           </div>
 
-          <div className="bg-white/95 rounded-2xl p-2.5 shadow-lg relative overflow-hidden mt-4" style={{ transform: 'scale(1.05)', transformOrigin: 'top center' }}>
+          <div className="bg-white/95 rounded-2xl p-2 shadow-lg relative overflow-hidden" style={{ transform: 'scale(1.02)', transformOrigin: 'top center' }}>
             <div className="flex items-center justify-between mb-2 relative z-10">
               <button
                 onClick={prevMonth}
@@ -301,17 +301,17 @@ export default function Period() {
             </div>
           </div>
 
-          <div className="bg-white/95 rounded-2xl p-3 shadow-lg relative overflow-hidden mt-2">
+          <div className="bg-white/95 rounded-2xl p-2.5 shadow-lg relative overflow-hidden">
             <img
               src="/images/fairy-rose.png"
               alt="Fairy"
-              className="absolute bottom-0 left-1/2 w-28 pointer-events-none"
+              className="absolute bottom-0 left-1/2 w-24 pointer-events-none"
               style={{ transform: 'translateX(-35%)', opacity: 0.35 }}
             />
-            <h2 className="font-semibold text-[#9b436d] text-sm mb-2 relative z-10" data-testid="text-summary-title">
+            <h2 className="font-semibold text-[#9b436d] text-xs mb-1.5 relative z-10" data-testid="text-summary-title">
               Cycle Summary
             </h2>
-            <div className="flex flex-col gap-1.5 text-sm relative z-10">
+            <div className="flex flex-col gap-1 text-xs relative z-10">
               <div className="flex justify-between text-black">
                 <span>Last period start:</span>
                 <span data-testid="text-last-start">{formatDate(cycleStats.lastStart)}</span>
