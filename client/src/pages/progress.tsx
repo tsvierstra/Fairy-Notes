@@ -58,13 +58,30 @@ export default function Progress() {
           title: "My Fairy Notes Progress",
           text: shareText,
         });
+        return;
       } catch (err) {
+        // User cancelled or share failed, try clipboard
+      }
+    }
+    
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(shareText);
         alert("Progress copied to clipboard!");
+      } else {
+        // Fallback for older browsers
+        const textArea = document.createElement("textarea");
+        textArea.value = shareText;
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        alert("Progress copied to clipboard!");
       }
-    } else {
-      await navigator.clipboard.writeText(shareText);
-      alert("Progress copied to clipboard!");
+    } catch (err) {
+      alert("Couldn't copy automatically. Here's your progress:\n\n" + shareText);
     }
   };
 
