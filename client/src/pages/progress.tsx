@@ -4,7 +4,7 @@ import { Share2, Download, Sparkles, Heart, Star, CheckCircle2, Book, Utensils, 
 import { useQuery } from "@tanstack/react-query";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
-import fairyImage from "@assets/FEBCA86C-5DFD-4467-99A8-A09260BDFC44_1764727971813.png";
+import unicornImage from "@assets/F0FD6B55-6314-4446-AAF4-1DF3CCECC541_1765073021687.png";
 
 interface ProgressReport {
   completedTasks: number;
@@ -142,8 +142,8 @@ export default function Progress() {
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               />
               <img
-                src={fairyImage}
-                alt="Fairy"
+                src={unicornImage}
+                alt="Unicorn"
                 className="relative z-10 w-full h-full object-contain drop-shadow-lg"
               />
             </div>
