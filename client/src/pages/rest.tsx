@@ -116,7 +116,7 @@ export default function Rest() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-indigo-300/40 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] min-h-[720px] h-[min(100svh,800px)] bg-gradient-to-b from-[#d9d0e8] to-[#8b6ba8] rounded-[40px] shadow-2xl border-[8px] border-[#b9a5d0] ring-1 ring-white/20 flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#d9d0e8] to-[#8b6ba8] rounded-[40px] shadow-2xl border-[8px] border-[#b9a5d0] ring-1 ring-white/20 flex flex-col overflow-hidden">
         
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(15)].map((_, i) => (
@@ -169,7 +169,7 @@ export default function Rest() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 pb-4 flex flex-col gap-2 flex-1 mb-14 mt-[20%]`}
+            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 pb-3 flex flex-col gap-2 flex-1 mb-14 mt-1`}
           >
             <div className={`${currentTheme.accentBg} rounded-xl p-3 flex items-center gap-3`}>
               <Moon className="w-5 h-5 text-purple-200 flex-shrink-0" />
