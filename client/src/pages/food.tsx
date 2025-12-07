@@ -127,7 +127,7 @@ export default function Food() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mb-3"
           >
-            <div className="relative w-24 h-24 mb-1">
+            <div className="relative w-[101px] h-[101px] mb-1">
               <div 
                 className="absolute inset-0 rounded-full blur-2xl opacity-30"
                 style={{ backgroundColor: customization?.glowColor || "#a5d6a7" }}
