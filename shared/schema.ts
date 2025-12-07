@@ -60,7 +60,7 @@ export type CalendarEvent = typeof calendarEvents.$inferSelect;
 
 export const fairyCustomizations = pgTable("fairy_customizations", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  page: text("page", { enum: ["affirmations", "tasks", "journal", "calendar", "tips", "lantern", "food"] }).notNull().unique(),
+  page: text("page", { enum: ["affirmations", "tasks", "journal", "calendar", "tips", "lantern", "food", "progress"] }).notNull().unique(),
   dressColor: text("dress_color").notNull().default("#8b5cf6"),
   wingColor: text("wing_color").notNull().default("#f0abfc"),
   wingStyle: text("wing_style", { enum: ["butterfly", "dragonfly", "sparkle"] }).notNull().default("butterfly"),

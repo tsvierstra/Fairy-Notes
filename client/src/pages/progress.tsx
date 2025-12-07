@@ -141,20 +141,19 @@ export default function Progress() {
 
         <div className="relative z-10 flex flex-col items-center p-4 h-full overflow-y-auto pb-24">
           
-          <button
-            onClick={() => setIsCustomizerOpen(true)}
-            className="absolute top-4 right-4 z-20 p-2 bg-white/30 backdrop-blur-sm rounded-full hover:bg-white/50 transition-colors"
-            data-testid="button-customize-progress"
-          >
-            <Palette className="w-5 h-5 text-purple-600" />
-          </button>
-          
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-2 mb-4"
           >
             <div className="relative w-[88px] h-[88px] mb-2">
+              <button
+                onClick={() => setIsCustomizerOpen(true)}
+                className="absolute -top-1 -right-8 z-20 p-1.5 bg-white/40 backdrop-blur-sm rounded-full hover:bg-white/60 transition-colors"
+                data-testid="button-customize-progress"
+              >
+                <Palette className="w-4 h-4 text-purple-600" />
+              </button>
               <div 
                 className="absolute inset-0 rounded-full blur-2xl opacity-40"
                 style={{ backgroundColor: customization?.glowColor || "#ede9fe" }}
