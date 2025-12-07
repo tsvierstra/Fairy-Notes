@@ -5,6 +5,7 @@ import fairyImage from "@assets/5D06855F-8293-4B44-96C4-97219B5C8468_17650741091
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import FairyCustomizer from "@/components/FairyCustomizer";
+import SeasonalParticles from "@/components/SeasonalParticles";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format, addDays, subDays } from "date-fns";
 import type { FairyCustomization, FoodEntry } from "@shared/schema";
@@ -104,21 +105,7 @@ export default function Food() {
 
       <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#e8f5e9] to-[#c8e6c9] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#81c784] ring-1 ring-white/20 flex flex-col">
         
-        <div className="absolute inset-0 pointer-events-none">
-          {[...Array(12)].map((_, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0.2, scale: 0.5 }}
-              animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.5, 1, 0.5] }}
-              transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_8px_white]"
-              style={{
-                top: `${Math.random() * 80 + 10}%`,
-                left: `${Math.random() * 80 + 10}%`,
-              }}
-            />
-          ))}
-        </div>
+        <SeasonalParticles particleCount={10} />
 
         <div className="relative z-10 flex flex-col p-4 h-full">
           

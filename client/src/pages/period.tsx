@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import BottomMenu from "@/components/BottomMenu";
+import SeasonalParticles from "@/components/SeasonalParticles";
 import type { PeriodEntry } from "@shared/schema";
 
 type FlowType = "period" | "light" | "heavy" | null;
@@ -140,7 +141,8 @@ export default function Period() {
           background: "linear-gradient(180deg, #fff9fb 0%, #ffeaf3 40%, #ffe0ed 100%)",
         }}
       >
-        <div className="p-4 pb-4 flex flex-col gap-3 flex-1">
+        <SeasonalParticles particleCount={10} />
+        <div className="p-4 pb-4 flex flex-col gap-3 flex-1 relative z-10">
           <div className="text-center">
             <h1 className="text-lg font-bold tracking-[0.15em] uppercase text-[#8b355b]" data-testid="text-title">
               Period Tracker

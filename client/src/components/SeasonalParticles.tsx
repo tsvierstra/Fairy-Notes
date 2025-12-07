@@ -17,7 +17,7 @@ function generateParticles(count: number): Particle[] {
     id: i,
     x: Math.random() * 100,
     y: Math.random() * -20 - 10,
-    size: Math.random() * 8 + 6,
+    size: (Math.random() * 8 + 6) * 1.05,
     delay: Math.random() * 5,
     duration: Math.random() * 8 + 8,
     rotation: Math.random() * 360,
