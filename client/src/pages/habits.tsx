@@ -256,7 +256,7 @@ export default function Habits() {
               onChange={(e) => setNewHabitName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addHabit()}
               placeholder="+ Add a new habit..."
-              className="flex-1 rounded-full border-none px-4 py-2.5 text-sm bg-white shadow-[0_0_0_1px_rgba(192,160,224,0.4)] outline-none focus:shadow-[0_0_0_2px_rgba(192,160,224,0.6)] placeholder:text-[#4a3b5f]/50"
+              className="flex-1 rounded-full border-none px-4 py-2.5 text-sm bg-white text-black shadow-[0_0_0_1px_rgba(192,160,224,0.4)] outline-none focus:shadow-[0_0_0_2px_rgba(192,160,224,0.6)] placeholder:text-[#4a3b5f]/50"
               data-testid="input-new-habit"
             />
             <button
