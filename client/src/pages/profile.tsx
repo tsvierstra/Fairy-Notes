@@ -1,27 +1,76 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { User, LogOut, Trash2, HelpCircle, Shield, Palette, ChevronRight, Settings } from "lucide-react";
+import { User, LogOut, Trash2, HelpCircle, Shield, ChevronRight, Settings, Leaf, Sun, CloudSnow, TreeDeciduous, X } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
-import { CARD_THEMES, getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
+import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
+import type { Season } from "@/lib/seasonal";
+
+const SEASONAL_THEMES = [
+  {
+    id: "spring",
+    name: "Spring",
+    icon: Leaf,
+    colors: ["#fce7f3", "#fbcfe8", "#f9a8d4"],
+    cardBg: "bg-gradient-to-br from-pink-400/40 to-rose-400/40",
+  },
+  {
+    id: "summer",
+    name: "Summer",
+    icon: Sun,
+    colors: ["#fef9c3", "#fde047", "#facc15"],
+    cardBg: "bg-gradient-to-br from-yellow-400/40 to-amber-400/40",
+  },
+  {
+    id: "autumn",
+    name: "Autumn",
+    icon: TreeDeciduous,
+    colors: ["#fed7aa", "#fdba74", "#fb923c"],
+    cardBg: "bg-gradient-to-br from-orange-400/40 to-amber-500/40",
+  },
+  {
+    id: "winter",
+    name: "Winter",
+    icon: CloudSnow,
+    colors: ["#e0f2fe", "#bae6fd", "#7dd3fc"],
+    cardBg: "bg-gradient-to-br from-sky-400/40 to-blue-400/40",
+  },
+];
+
+function getStoredSeason(): Season {
+  if (typeof window !== 'undefined') {
+    return (localStorage.getItem('seasonal-theme') as Season) || 'spring';
+  }
+  return 'spring';
+}
+
+function setStoredSeason(season: Season): void {
+  localStorage.setItem('seasonal-theme', season);
+}
 
 export default function Profile() {
   const { user, isLoading, isAuthenticated } = useAuth();
-  const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("profile"));
+  const [selectedSeason, setSelectedSeason] = useState<Season>(() => getStoredSeason());
+  const [selectedTheme] = useState(() => getStoredTheme("profile"));
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [showThemeSelector, setShowThemeSelector] = useState(false);
+  const [showSeasonSelector, setShowSeasonSelector] = useState(false);
+  const [showHelpModal, setShowHelpModal] = useState(false);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
 
   const currentTheme = getThemeById(selectedTheme);
+  const currentSeason = SEASONAL_THEMES.find(s => s.id === selectedSeason) || SEASONAL_THEMES[0];
 
-  const handleThemeChange = (themeId: string) => {
-    setSelectedTheme(themeId);
-    setStoredTheme("profile", themeId);
-    const allPages = ["calendar", "tasks", "journal", "tips", "food", "rest", "affirmations", "lantern", "wheel", "habits", "period", "progress"];
-    allPages.forEach(page => setStoredTheme(page, themeId));
+  useEffect(() => {
+    setStoredSeason(selectedSeason);
+    window.dispatchEvent(new CustomEvent('seasonChange', { detail: selectedSeason }));
+  }, [selectedSeason]);
+
+  const handleSeasonChange = (seasonId: string) => {
+    setSelectedSeason(seasonId as Season);
   };
 
   const handleLogin = () => {
@@ -135,54 +184,54 @@ export default function Profile() {
           className={cn("rounded-2xl backdrop-blur-sm border border-white/30 overflow-hidden mb-4", currentTheme.cardBg)}
         >
           <button
-            onClick={() => setShowThemeSelector(!showThemeSelector)}
+            onClick={() => setShowSeasonSelector(!showSeasonSelector)}
             className="w-full flex items-center justify-between p-4 hover:bg-white/10 transition-colors"
-            data-testid="button-theme-selector"
+            data-testid="button-season-selector"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center">
-                <Palette className="w-5 h-5 text-violet-600" />
+                <currentSeason.icon className="w-5 h-5 text-violet-600" />
               </div>
               <div className="text-left">
-                <p className="font-medium text-black">Color Theme</p>
-                <p className="text-sm text-black/60">{currentTheme.name}</p>
+                <p className="font-medium text-black">Seasonal Theme</p>
+                <p className="text-sm text-black/60">{currentSeason.name}</p>
               </div>
             </div>
-            <ChevronRight className={cn("w-5 h-5 text-black/50 transition-transform", showThemeSelector && "rotate-90")} />
+            <ChevronRight className={cn("w-5 h-5 text-black/50 transition-transform", showSeasonSelector && "rotate-90")} />
           </button>
           
-          {showThemeSelector && (
+          {showSeasonSelector && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               className="px-4 pb-4"
             >
-              <div className="grid grid-cols-3 gap-2">
-                {CARD_THEMES.map((theme) => (
-                  <button
-                    key={theme.id}
-                    onClick={() => handleThemeChange(theme.id)}
-                    className={cn(
-                      "flex flex-col items-center gap-2 p-3 rounded-xl transition-all",
-                      selectedTheme === theme.id
-                        ? "bg-white/60 ring-2 ring-violet-400"
-                        : "bg-white/30 hover:bg-white/40"
-                    )}
-                    data-testid={`button-theme-${theme.id}`}
-                  >
-                    <div className="flex gap-1">
-                      {theme.preview.map((color, i) => (
-                        <div
-                          key={i}
-                          className="w-4 h-4 rounded-full shadow-sm"
-                          style={{ backgroundColor: color }}
-                        />
-                      ))}
-                    </div>
-                    <span className="text-xs font-medium text-black">{theme.name}</span>
-                  </button>
-                ))}
+              <div className="grid grid-cols-2 gap-3">
+                {SEASONAL_THEMES.map((season) => {
+                  const Icon = season.icon;
+                  return (
+                    <button
+                      key={season.id}
+                      onClick={() => handleSeasonChange(season.id)}
+                      className={cn(
+                        "flex flex-col items-center gap-2 p-4 rounded-xl transition-all",
+                        selectedSeason === season.id
+                          ? "bg-white/60 ring-2 ring-violet-400"
+                          : "bg-white/30 hover:bg-white/40"
+                      )}
+                      data-testid={`button-season-${season.id}`}
+                    >
+                      <div 
+                        className="w-12 h-12 rounded-full flex items-center justify-center shadow-sm"
+                        style={{ background: `linear-gradient(135deg, ${season.colors[0]}, ${season.colors[2]})` }}
+                      >
+                        <Icon className="w-6 h-6 text-black/70" />
+                      </div>
+                      <span className="text-sm font-medium text-black">{season.name}</span>
+                    </button>
+                  );
+                })}
               </div>
             </motion.div>
           )}
@@ -202,6 +251,7 @@ export default function Profile() {
           </div>
 
           <button
+            onClick={() => setShowHelpModal(true)}
             className="w-full flex items-center justify-between p-4 hover:bg-white/10 transition-colors border-b border-white/10"
             data-testid="button-help"
           >
@@ -218,6 +268,7 @@ export default function Profile() {
           </button>
 
           <button
+            onClick={() => setShowPrivacyModal(true)}
             className="w-full flex items-center justify-between p-4 hover:bg-white/10 transition-colors"
             data-testid="button-privacy"
           >
@@ -272,6 +323,110 @@ export default function Profile() {
           </motion.div>
         )}
       </div>
+
+      {showHelpModal && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl max-h-[80vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-semibold text-black">Help & Support</h3>
+              <button onClick={() => setShowHelpModal(false)} className="p-1 hover:bg-gray-100 rounded-full">
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+            
+            <div className="space-y-4 text-black/80">
+              <div>
+                <h4 className="font-medium text-black mb-2">How do I use Fairy Notes?</h4>
+                <p className="text-sm">Navigate between pages using the bottom menu. Each page has unique features to help you plan, track, and reflect.</p>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-black mb-2">How do I track my habits?</h4>
+                <p className="text-sm">Go to the Habits page from the More menu. Tap on habits to mark them complete each day.</p>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-black mb-2">How do I change the seasonal theme?</h4>
+                <p className="text-sm">Tap on "Seasonal Theme" in your Profile to choose between Spring, Summer, Autumn, or Winter themes.</p>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-black mb-2">Is my data saved?</h4>
+                <p className="text-sm">Yes! Your data is automatically saved to the cloud. Sign in to sync across devices.</p>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-black mb-2">Need more help?</h4>
+                <p className="text-sm">Contact us at support@fairynotes.app for additional assistance.</p>
+              </div>
+            </div>
+            
+            <button
+              onClick={() => setShowHelpModal(false)}
+              className="w-full mt-6 py-3 rounded-xl bg-violet-500 text-white font-medium hover:bg-violet-600 transition-colors"
+              data-testid="button-close-help"
+            >
+              Got it!
+            </button>
+          </motion.div>
+        </div>
+      )}
+
+      {showPrivacyModal && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl max-h-[80vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-semibold text-black">Privacy Settings</h3>
+              <button onClick={() => setShowPrivacyModal(false)} className="p-1 hover:bg-gray-100 rounded-full">
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+            
+            <div className="space-y-4 text-black/80">
+              <div>
+                <h4 className="font-medium text-black mb-2">Your Data</h4>
+                <p className="text-sm">All your journal entries, tasks, and personal data are stored securely in our database. We never share your personal information with third parties.</p>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-black mb-2">Data Storage</h4>
+                <p className="text-sm">Your data is stored on secure servers and is only accessible to you when logged in.</p>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-black mb-2">Local Storage</h4>
+                <p className="text-sm">Some preferences like your seasonal theme are stored locally on your device for a faster experience.</p>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-black mb-2">Delete Your Data</h4>
+                <p className="text-sm">You can delete your account and all associated data at any time from your Profile settings.</p>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-black mb-2">Questions?</h4>
+                <p className="text-sm">For privacy concerns, contact privacy@fairynotes.app</p>
+              </div>
+            </div>
+            
+            <button
+              onClick={() => setShowPrivacyModal(false)}
+              className="w-full mt-6 py-3 rounded-xl bg-violet-500 text-white font-medium hover:bg-violet-600 transition-colors"
+              data-testid="button-close-privacy"
+            >
+              Close
+            </button>
+          </motion.div>
+        </div>
+      )}
 
       {showDeleteConfirm && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
