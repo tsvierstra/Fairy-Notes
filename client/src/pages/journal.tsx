@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Save, Trash2, Sparkles, Moon } from "lucide-react";
+import { Save, Trash2, Sparkles } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
@@ -298,36 +298,6 @@ export default function Journal() {
                 <Trash2 className="w-3 h-3" />
                 Clear
               </button>
-            </div>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="bg-[#d85a8c]/50 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-4"
-          >
-            <Moon className="w-6 h-6 text-pink-100 flex-shrink-0" />
-            <div className="flex-1 flex flex-col gap-2">
-              <div className="flex justify-between items-center">
-                <span className="text-xs font-semibold text-black uppercase tracking-wide">Sleep Quality</span>
-                <span className="text-sm font-bold text-pink-800 bg-white/60 px-2.5 py-1 rounded-full" data-testid="text-sleep-value">
-                  {moodEntry?.sleepQuality ?? 5}/10
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-pink-200">😴</span>
-                <input
-                  type="range"
-                  min="1"
-                  max="10"
-                  value={moodEntry?.sleepQuality ?? 5}
-                  onChange={(e) => handleSleepChange(parseInt(e.target.value))}
-                  className="flex-1 h-2.5 appearance-none bg-white/40 rounded-full cursor-pointer accent-pink-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gradient-to-br [&::-webkit-slider-thumb]:from-pink-200 [&::-webkit-slider-thumb]:to-pink-400 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white"
-                  data-testid="slider-sleep-quality"
-                />
-                <span className="text-sm text-pink-200">✨</span>
-              </div>
             </div>
           </motion.div>
         </div>
