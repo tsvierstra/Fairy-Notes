@@ -16,6 +16,7 @@ import Food from "@/pages/food";
 import Habits from "@/pages/habits";
 import Progress from "@/pages/progress";
 import Rest from "@/pages/rest";
+import Profile from "@/pages/profile";
 
 function Router() {
   return (
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/habits" component={Habits} />
       <Route path="/progress" component={Progress} />
       <Route path="/rest" component={Rest} />
+      <Route path="/profile" component={Profile} />
       <Route component={NotFound} />
     </Switch>
   );

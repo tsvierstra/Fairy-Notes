@@ -17,17 +17,18 @@ Lighter gradient colors at the top of each page (20% lighter).
 
 **Framework**: React with TypeScript running on Vite as the build tool and dev server.
 
-**Routing**: Uses Wouter for client-side routing. Ten main routes:
-- `/` - Home page with affirmations (teal theme)
+**Routing**: Uses Wouter for client-side routing. Eleven main routes:
+- `/` - Calendar events page (home, cyan theme)
 - `/tasks` - Bullet journal weekly spread (purple theme) with daily task columns, habit tracker grid, and notes
 - `/journal` - Journal entries page with mood/sleep tracking (pink theme)
-- `/calendar` - Calendar events page (cyan theme)
+- `/affirmations` - Daily affirmations (teal theme)
 - `/tips` - Self-help tips page (yellow theme)
 - `/lantern` - Floating lantern wishes page (amber theme)
 - `/wheel` - Spinning wheel for self-care tips
-- `/garden` - Animated garden growth tracker
 - `/period` - Period tracker page (rose pink theme)
 - `/food` - Food journal for meal tracking (amber theme)
+- `/rest` - Rest & Recharge with sleep quality, energy check-in, nap tracker
+- `/profile` - User profile with Replit Auth, color theme selector, account management
 
 **UI Component Library**: Shadcn UI with Radix UI primitives. Components follow the "new-york" style variant with neutral base colors and extensive use of Tailwind CSS with custom CSS variables for theming.
 
@@ -67,7 +68,8 @@ Lighter gradient colors at the top of each page (20% lighter).
 **Database**: Neon serverless PostgreSQL (WebSocket-based connection via `@neondatabase/serverless`).
 
 **Schema Design**:
-- `users` table: Basic user authentication structure (id, username, password)
+- `sessions` table: Session storage for Replit Auth (sid, sess jsonb, expire)
+- `users` table: User profile for Replit Auth (id, email, firstName, lastName, profileImageUrl, createdAt, updatedAt)
 - `tasks` table: Task management with fields for text, priority (low/medium/high enum), and completion status
 - `journalEntries` table: Journal entries with title, content, and mood
 - `calendarEvents` table: Calendar events with title, date, time, and color
