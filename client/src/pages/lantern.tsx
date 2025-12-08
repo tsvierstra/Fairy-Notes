@@ -169,7 +169,7 @@ export default function Lantern() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-2 mb-2"
+            className="flex flex-col items-center mt-2 mb-2 md:mt-[20%]"
           >
             <div className="relative w-[10.8rem] h-[10.8rem] mb-1">
               <img 
