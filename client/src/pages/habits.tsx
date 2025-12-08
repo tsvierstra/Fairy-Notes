@@ -247,24 +247,24 @@ export default function Habits() {
         
         <div className="relative z-10 flex flex-col p-4 pb-20 flex-1 overflow-y-auto">
           
-          <header className="text-center mb-4">
-            <h1 className="text-2xl font-semibold text-[#4a3b5f] tracking-wide">Habit Tracker</h1>
-            <p className="text-sm text-[#4a3b5f]/70">Today • {todayFormatted}</p>
+          <header className="text-center mb-2">
+            <h1 className="text-xl font-semibold text-[#4a3b5f] tracking-wide">Habit Tracker</h1>
+            <p className="text-xs text-[#4a3b5f]/70">Today • {todayFormatted}</p>
           </header>
 
-          <div className="flex gap-2 mb-4">
+          <div className="flex gap-2 mb-2">
             <input
               type="text"
               value={newHabitName}
               onChange={(e) => setNewHabitName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addHabit()}
               placeholder="+ Add a new habit..."
-              className="flex-1 rounded-full border-none px-5 py-4 text-base bg-white text-black shadow-[0_0_0_1px_rgba(192,160,224,0.4)] outline-none focus:shadow-[0_0_0_2px_rgba(192,160,224,0.6)] placeholder:text-[#4a3b5f]/50"
+              className="flex-1 rounded-full border-none px-4 py-3 text-sm bg-white text-black shadow-[0_0_0_1px_rgba(192,160,224,0.4)] outline-none focus:shadow-[0_0_0_2px_rgba(192,160,224,0.6)] placeholder:text-[#4a3b5f]/50"
               data-testid="input-new-habit"
             />
             <button
               onClick={addHabit}
-              className="rounded-full px-5 py-4 text-base font-semibold text-white whitespace-nowrap shadow-[0_5px_14px_rgba(193,140,255,0.5)] active:translate-y-[1px] active:shadow-[0_3px_10px_rgba(193,140,255,0.6)] transition-all"
+              className="rounded-full px-4 py-3 text-sm font-semibold text-white whitespace-nowrap shadow-[0_5px_14px_rgba(193,140,255,0.5)] active:translate-y-[1px] active:shadow-[0_3px_10px_rgba(193,140,255,0.6)] transition-all"
               style={{ background: "linear-gradient(135deg, #f7a4e3, #c18cff)" }}
               data-testid="button-add-habit"
             >
@@ -330,7 +330,7 @@ export default function Habits() {
             </p>
           </div>
 
-          <div className="flex items-center justify-center gap-2 py-2 mb-24">
+          <div className="flex items-center justify-center gap-2 py-1 mb-20">
             <Palette className="w-4 h-4 text-[#4a3b5f]/60" />
             <span className="text-xs text-[#4a3b5f]/60 mr-1">Star Color:</span>
             {STAR_COLORS.map((colorOption, idx) => (
