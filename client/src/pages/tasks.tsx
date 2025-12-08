@@ -280,6 +280,12 @@ export default function Tasks() {
                 style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))', transform: 'scaleX(-1)' }}
               />
             </div>
+            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Daily Tasks</h1>
+            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
+              <Sparkles className="w-3 h-3" />
+              Your magical to-do list
+              <Sparkles className="w-3 h-3" />
+            </p>
           </motion.div>
 
           <CardColorPicker
