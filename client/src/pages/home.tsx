@@ -56,7 +56,7 @@ export default function Home() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-cyan-300/40 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] min-h-screen h-screen bg-gradient-to-b from-[#d9f0ed] to-[#6dc4ba] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99d6d0] ring-1 ring-white/20 flex flex-col">
+      <div className="relative w-full max-w-[390px] min-h-[100svh] bg-gradient-to-b from-[#d9f0ed] to-[#6dc4ba] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99d6d0] ring-1 ring-white/20 flex flex-col">
         
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(15)].map((_, i) => (
@@ -74,7 +74,7 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col items-center p-4 h-full">
+        <div className="relative z-10 flex flex-col items-center p-4 pb-24 flex-1 overflow-y-auto">
           
           <motion.div 
             initial={{ opacity: 0, y: -20 }}

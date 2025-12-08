@@ -26,7 +26,7 @@ export default function Profile() {
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className="w-full min-h-screen h-screen max-w-[390px] mx-auto flex flex-col items-center justify-center bg-gradient-to-b from-violet-300/50 to-violet-500/60">
+      <div className="w-full min-h-[100svh] max-w-[390px] mx-auto flex flex-col items-center justify-center bg-gradient-to-b from-violet-300/50 to-violet-500/60">
         <div className="w-10 h-10 border-4 border-violet-400 border-t-transparent rounded-full animate-spin" />
         <p className="mt-4 text-black/70">Loading...</p>
       </div>
@@ -62,7 +62,7 @@ export default function Profile() {
   };
 
   return (
-    <div className="w-full min-h-screen h-screen max-w-[390px] mx-auto flex flex-col relative overflow-hidden bg-gradient-to-b from-violet-300/50 to-violet-500/60">
+    <div className="w-full min-h-[100svh] max-w-[390px] mx-auto flex flex-col relative overflow-hidden bg-gradient-to-b from-violet-300/50 to-violet-500/60">
       <div className="absolute inset-0 z-0">
         <img
           src={forestArtwork}

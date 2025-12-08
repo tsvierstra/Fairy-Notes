@@ -177,7 +177,7 @@ export default function Journal() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-rose-300/40 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] min-h-screen h-screen bg-gradient-to-b from-[#fcdcec] to-[#ed9dc2] rounded-[40px] shadow-2xl border-[8px] border-[#f7a5c1] ring-1 ring-white/20 flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-[390px] min-h-[100svh] bg-gradient-to-b from-[#fcdcec] to-[#ed9dc2] rounded-[40px] shadow-2xl border-[8px] border-[#f7a5c1] ring-1 ring-white/20 flex flex-col overflow-hidden">
         
         <div className="absolute inset-0 pointer-events-none z-0">
           {[...Array(15)].map((_, i) => (
@@ -195,7 +195,7 @@ export default function Journal() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col p-4 flex-1 overflow-y-auto">
+        <div className="relative z-10 flex flex-col p-4 pb-24 flex-1 overflow-y-auto">
           
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
