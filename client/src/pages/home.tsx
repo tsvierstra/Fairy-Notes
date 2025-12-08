@@ -122,7 +122,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mt-4 mb-16 overflow-hidden`}
+            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mt-4 mb-2 overflow-hidden`}
           >
             <h2 className="text-black text-xs font-bold uppercase tracking-widest mb-3">Today's Peace</h2>
 

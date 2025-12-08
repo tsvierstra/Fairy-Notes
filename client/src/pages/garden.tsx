@@ -173,7 +173,7 @@ export default function Garden() {
         
         <div className="flex-1" />
         
-        <div className="relative z-10 flex justify-around items-end px-4 pb-2 mb-16">
+        <div className="relative z-10 flex justify-around items-end px-4 pb-2 mb-2">
           {HABITS.map((habit, index) => (
             <div key={habit.id} className="flex flex-col items-center gap-1">
               <Flower level={getHabitLevel(habit.id)} index={index} />

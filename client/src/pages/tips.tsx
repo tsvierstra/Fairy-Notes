@@ -119,7 +119,7 @@ export default function Tips() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/30 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mb-16 overflow-hidden mt-4`}
+            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/30 rounded-2xl p-4 flex flex-col items-center justify-center flex-1 mb-2 overflow-hidden mt-4`}
           >
             <h2 className="text-black text-xs font-bold uppercase tracking-widest mb-3">Today's Tip</h2>
 
