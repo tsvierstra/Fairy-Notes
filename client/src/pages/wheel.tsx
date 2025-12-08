@@ -120,7 +120,7 @@ export default function Wheel() {
             disabled={isSpinning}
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
-            className="absolute bottom-[5%] md:bottom-[15%] right-4 md:right-8 z-20 cursor-pointer disabled:cursor-not-allowed"
+            className="absolute bottom-[5%] md:bottom-[5%] right-4 md:right-8 z-20 cursor-pointer disabled:cursor-not-allowed"
             data-testid="button-spin-wheel"
           >
             <motion.img
