@@ -64,14 +64,13 @@ export default function Wheel() {
         <div className="relative z-10 flex flex-col items-center h-full pt-6">
           
           <div className="text-center mb-4 md:mt-[15%]">
-            <div className="bg-black/50 backdrop-blur-sm rounded-2xl px-6 py-3 inline-block">
+            <div className="bg-[#fef9c3] backdrop-blur-sm rounded-2xl px-8 py-4 inline-block shadow-lg">
               <h1 
-                className="text-3xl font-bold"
+                className="text-3xl font-bold text-red-600"
                 style={{ 
-                  fontFamily: "'Caveat', 'Outfit', sans-serif",
-                  background: 'linear-gradient(135deg, #fecaca, #ef4444, #dc2626, #f87171)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
+                  fontFamily: "'Caveat', cursive",
+                  letterSpacing: '0.05em',
+                  lineHeight: '1.3',
                 }}
               >
                 Self-Care Wheel
