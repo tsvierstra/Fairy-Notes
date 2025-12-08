@@ -63,7 +63,7 @@ export default function Wheel() {
 
         <div className="relative z-10 flex flex-col items-center h-full pt-6">
           
-          <div className="text-center mb-4">
+          <div className="text-center mb-4 md:mt-[15%]">
             <div className="bg-black/50 backdrop-blur-sm rounded-2xl px-6 py-3 inline-block">
               <h1 
                 className="text-3xl font-bold"
@@ -110,12 +110,7 @@ export default function Wheel() {
               <img 
                 src={unicornImage}
                 alt="Unicorn"
-                className="absolute w-[122px] h-[122px] object-contain drop-shadow-lg"
-                style={{
-                  bottom: '-80px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                }}
+                className="absolute w-[122px] h-[122px] object-contain drop-shadow-lg -bottom-20 md:-bottom-32 left-1/2 -translate-x-1/2"
               />
             </div>
           </div>
@@ -125,7 +120,7 @@ export default function Wheel() {
             disabled={isSpinning}
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
-            className="absolute bottom-[5%] md:bottom-[25%] right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
+            className="absolute bottom-[5%] md:bottom-[15%] right-4 md:right-8 z-20 cursor-pointer disabled:cursor-not-allowed"
             data-testid="button-spin-wheel"
           >
             <motion.img
