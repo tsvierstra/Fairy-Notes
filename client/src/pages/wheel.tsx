@@ -82,7 +82,7 @@ export default function Wheel() {
             </p>
           </div>
 
-          <div className="flex-1 flex items-center justify-center w-full px-4 -mt-[20%]">
+          <div className="flex-1 flex items-center justify-center w-full px-4 mt-4">
             <div className="relative">
               <img 
                 src={pointerImage}
