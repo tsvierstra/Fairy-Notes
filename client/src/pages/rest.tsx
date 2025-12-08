@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Moon, Zap, Leaf } from "lucide-react";
+import { Moon, Zap, Leaf, Sparkles } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
@@ -136,7 +136,7 @@ export default function Rest() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col p-4 pb-20 flex-1 overflow-y-auto">
+        <div className="relative z-10 flex flex-col p-4 pb-2 flex-1 overflow-y-auto">
           
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
@@ -164,6 +164,12 @@ export default function Rest() {
                 style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))', transform: 'scaleX(-1)' }}
               />
             </div>
+            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Rest & Recharge</h1>
+            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
+              <Sparkles className="w-3 h-3" />
+              Nurture your energy
+              <Sparkles className="w-3 h-3" />
+            </p>
           </motion.div>
 
           <CardColorPicker
@@ -178,7 +184,7 @@ export default function Rest() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 pb-3 flex flex-col gap-2 flex-1 mb-14 mt-1`}
+            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 pb-3 flex flex-col gap-2 flex-1 mb-2 mt-1`}
           >
             <div className={`${currentTheme.accentBg} rounded-xl p-3 flex items-center gap-3`}>
               <Moon className="w-5 h-5 text-purple-200 flex-shrink-0" />
