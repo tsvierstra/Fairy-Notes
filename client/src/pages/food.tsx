@@ -96,7 +96,7 @@ export default function Food() {
 
       <div className="relative w-full max-w-[390px] min-h-[100svh] bg-gradient-to-b from-[#e8f5e9] to-[#c8e6c9] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#81c784] ring-1 ring-white/20 flex flex-col">
 
-        <div className="relative z-10 flex flex-col p-4 pb-20 flex-1 overflow-y-auto">
+        <div className="relative z-10 flex flex-col p-4 pb-2 flex-1 overflow-y-auto">
           
           <motion.div 
             initial={{ opacity: 0, y: -20 }}

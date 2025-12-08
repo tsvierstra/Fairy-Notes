@@ -300,7 +300,7 @@ export default function Tasks() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-14 min-h-0 mt-1`}
+            className={`relative w-full ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 flex flex-col gap-2 flex-1 mb-2 min-h-0 mt-1`}
           >
             <h2 className="text-black text-xs font-bold uppercase tracking-widest pl-1">Today's Magic</h2>
 
