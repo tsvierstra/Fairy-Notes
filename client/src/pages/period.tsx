@@ -301,7 +301,7 @@ export default function Period() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 mt-3">
+          <div className="flex flex-col gap-1 mt-2">
             <div className="bg-white/95 rounded-2xl p-3 shadow-lg relative overflow-hidden">
               <img
                 src="/images/fairy-rose.png"
