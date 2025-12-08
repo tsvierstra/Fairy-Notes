@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, Sparkles, ChevronLeft, ChevronRight, Coffee, Sun, Moon, Cookie, UtensilsCrossed } from "lucide-react";
+import { Plus, Trash2, Sparkles, ChevronLeft, ChevronRight, Coffee, Sun, Moon, Cookie, UtensilsCrossed, Leaf } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import SeasonCustomizer from "@/components/SeasonCustomizer";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format, addDays, subDays } from "date-fns";
 import type { FoodEntry } from "@shared/schema";
@@ -22,6 +23,7 @@ export default function Food() {
   const queryClient = useQueryClient();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedMealType, setSelectedMealType] = useState<MealType | null>(null);
+  const [isSeasonPickerOpen, setIsSeasonPickerOpen] = useState(false);
 
   const dateStr = format(currentDate, "yyyy-MM-dd");
 
@@ -102,6 +104,13 @@ export default function Food() {
             className="flex flex-col items-center mb-1"
           >
             <div className="relative w-full mb-1 rounded-2xl overflow-hidden">
+              <button
+                onClick={() => setIsSeasonPickerOpen(true)}
+                className="absolute top-2 right-2 z-30 p-1.5 bg-white/40 backdrop-blur-sm rounded-full hover:bg-white/60 transition-colors"
+                data-testid="button-season-food"
+              >
+                <Leaf className="w-4 h-4 text-emerald-600" />
+              </button>
               <img 
                 src={forestArtwork} 
                 alt="Enchanted Forest" 
@@ -215,6 +224,11 @@ export default function Food() {
         
         <BottomMenu />
       </div>
+      
+      <SeasonCustomizer 
+        isOpen={isSeasonPickerOpen} 
+        onClose={() => setIsSeasonPickerOpen(false)} 
+      />
     </div>
   );
 }

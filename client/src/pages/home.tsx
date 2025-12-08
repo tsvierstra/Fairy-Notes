@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Leaf } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
+import SeasonCustomizer from "@/components/SeasonCustomizer";
 import CardColorPicker from "@/components/CardColorPicker";
 import { getStoredTheme, setStoredTheme, getThemeById, loadStoredTheme } from "@/lib/cardThemes";
 
@@ -24,6 +25,7 @@ export default function Home() {
   const [isButtonHovered, setIsButtonHovered] = useState(false);
   const [selectedTheme, setSelectedTheme] = useState(() => getStoredTheme("affirmations"));
   const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+  const [isSeasonPickerOpen, setIsSeasonPickerOpen] = useState(false);
 
   useEffect(() => {
     const stored = loadStoredTheme("affirmations");
@@ -80,6 +82,13 @@ export default function Home() {
             className="flex flex-col items-center mb-1 w-full"
           >
             <div className="relative w-full mb-1 rounded-2xl overflow-hidden">
+              <button
+                onClick={() => setIsSeasonPickerOpen(true)}
+                className="absolute top-2 right-2 z-30 p-1.5 bg-white/40 backdrop-blur-sm rounded-full hover:bg-white/60 transition-colors"
+                data-testid="button-season-home"
+              >
+                <Leaf className="w-4 h-4 text-emerald-600" />
+              </button>
               <img 
                 src={forestArtwork} 
                 alt="Enchanted Forest" 
@@ -162,6 +171,11 @@ export default function Home() {
 
         <BottomMenu />
       </div>
+      
+      <SeasonCustomizer 
+        isOpen={isSeasonPickerOpen} 
+        onClose={() => setIsSeasonPickerOpen(false)} 
+      />
     </div>
   );
 }
