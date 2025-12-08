@@ -272,7 +272,7 @@ export default function Habits() {
             </button>
           </div>
 
-          <div className="flex-1 bg-[#ede4f7] rounded-2xl shadow-inner overflow-hidden flex flex-col mb-2">
+          <div className="flex-1 bg-[#ede4f7] rounded-2xl shadow-inner overflow-hidden flex flex-col mb-2 min-h-[400px]">
             <div className="flex items-baseline justify-between px-4 py-3 border-b border-purple-200/50">
               <span className="font-semibold text-base text-[#4a3b5f]">Your Habits</span>
               <span className="text-sm text-[#4a3b5f]/70">This Week</span>
@@ -330,7 +330,7 @@ export default function Habits() {
             </p>
           </div>
 
-          <div className="flex items-center justify-center gap-2 py-2 mb-16">
+          <div className="flex items-center justify-center gap-2 py-2 mb-24">
             <Palette className="w-4 h-4 text-[#4a3b5f]/60" />
             <span className="text-xs text-[#4a3b5f]/60 mr-1">Star Color:</span>
             {STAR_COLORS.map((colorOption, idx) => (
