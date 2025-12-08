@@ -1,80 +1,28 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { User, LogOut, Trash2, HelpCircle, Shield, ChevronRight, Settings, Leaf, Sun, CloudSnow, TreeDeciduous, X } from "lucide-react";
+import { User, LogOut, Trash2, HelpCircle, Shield, ChevronRight, Settings, X } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
-import type { Season } from "@/lib/seasonal";
-
-const SEASONAL_THEMES = [
-  {
-    id: "spring",
-    name: "Spring",
-    icon: Leaf,
-    colors: ["#fce7f3", "#fbcfe8", "#f9a8d4"],
-    cardBg: "bg-gradient-to-br from-pink-400/40 to-rose-400/40",
-  },
-  {
-    id: "summer",
-    name: "Summer",
-    icon: Sun,
-    colors: ["#fef9c3", "#fde047", "#facc15"],
-    cardBg: "bg-gradient-to-br from-yellow-400/40 to-amber-400/40",
-  },
-  {
-    id: "autumn",
-    name: "Autumn",
-    icon: TreeDeciduous,
-    colors: ["#fed7aa", "#fdba74", "#fb923c"],
-    cardBg: "bg-gradient-to-br from-orange-400/40 to-amber-500/40",
-  },
-  {
-    id: "winter",
-    name: "Winter",
-    icon: CloudSnow,
-    colors: ["#e0f2fe", "#bae6fd", "#7dd3fc"],
-    cardBg: "bg-gradient-to-br from-sky-400/40 to-blue-400/40",
-  },
-];
-
-function getStoredSeason(): Season {
-  if (typeof window !== 'undefined') {
-    return (localStorage.getItem('seasonal-theme') as Season) || 'spring';
-  }
-  return 'spring';
-}
-
-function setStoredSeason(season: Season): void {
-  localStorage.setItem('seasonal-theme', season);
-}
-
 export default function Profile() {
-  const [selectedSeason, setSelectedSeason] = useState<Season>(() => getStoredSeason());
   const [selectedTheme] = useState(() => getStoredTheme("profile"));
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [showSeasonSelector, setShowSeasonSelector] = useState(false);
-  const [showHelpModal, setShowHelpModal] = useState(false);
+    const [showHelpModal, setShowHelpModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
   
   const { user, isLoading, isAuthenticated } = useAuth();
 
   const currentTheme = getThemeById(selectedTheme);
-  const currentSeason = SEASONAL_THEMES.find(s => s.id === selectedSeason) || SEASONAL_THEMES[0];
-
+  
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       window.location.href = "/api/login";
     }
   }, [isLoading, isAuthenticated]);
-
-  useEffect(() => {
-    setStoredSeason(selectedSeason);
-    window.dispatchEvent(new CustomEvent('seasonChange', { detail: selectedSeason }));
-  }, [selectedSeason]);
 
   if (isLoading || !isAuthenticated) {
     return (
@@ -85,10 +33,7 @@ export default function Profile() {
     );
   }
 
-  const handleSeasonChange = (seasonId: string) => {
-    setSelectedSeason(seasonId as Season);
-  };
-
+  
   const handleLogin = () => {
     window.location.href = "/api/login";
   };
@@ -168,66 +113,6 @@ export default function Profile() {
               </p>
             </div>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className={cn("rounded-2xl backdrop-blur-sm border border-white/30 overflow-hidden mb-4", currentTheme.cardBg)}
-        >
-          <button
-            onClick={() => setShowSeasonSelector(!showSeasonSelector)}
-            className="w-full flex items-center justify-between p-4 hover:bg-white/10 transition-colors"
-            data-testid="button-season-selector"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center">
-                <currentSeason.icon className="w-5 h-5 text-violet-600" />
-              </div>
-              <div className="text-left">
-                <p className="font-medium text-black">Seasonal Theme</p>
-                <p className="text-sm text-black/60">{currentSeason.name}</p>
-              </div>
-            </div>
-            <ChevronRight className={cn("w-5 h-5 text-black/50 transition-transform", showSeasonSelector && "rotate-90")} />
-          </button>
-          
-          {showSeasonSelector && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="px-4 pb-4"
-            >
-              <div className="grid grid-cols-2 gap-3">
-                {SEASONAL_THEMES.map((season) => {
-                  const Icon = season.icon;
-                  return (
-                    <button
-                      key={season.id}
-                      onClick={() => handleSeasonChange(season.id)}
-                      className={cn(
-                        "flex flex-col items-center gap-2 p-4 rounded-xl transition-all",
-                        selectedSeason === season.id
-                          ? "bg-white/60 ring-2 ring-violet-400"
-                          : "bg-white/30 hover:bg-white/40"
-                      )}
-                      data-testid={`button-season-${season.id}`}
-                    >
-                      <div 
-                        className="w-12 h-12 rounded-full flex items-center justify-center shadow-sm"
-                        style={{ background: `linear-gradient(135deg, ${season.colors[0]}, ${season.colors[2]})` }}
-                      >
-                        <Icon className="w-6 h-6 text-black/70" />
-                      </div>
-                      <span className="text-sm font-medium text-black">{season.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
         </motion.div>
 
         <motion.div
@@ -349,7 +234,7 @@ export default function Profile() {
               
               <div>
                 <h4 className="font-medium text-black mb-2">How do I change the seasonal theme?</h4>
-                <p className="text-sm">Tap on "Seasonal Theme" in your Profile to choose between Spring, Summer, Autumn, or Winter themes.</p>
+                <p className="text-sm">Tap the leaf icon on pages with forest artwork to choose between Spring, Summer, Autumn, or Winter themes.</p>
               </div>
               
               <div>
