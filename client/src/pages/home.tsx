@@ -74,7 +74,7 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col items-center p-4 pb-2 flex-1 overflow-y-auto">
+        <div className="relative z-10 flex flex-col items-center p-4 pb-2 md:pb-20 flex-1 overflow-y-auto">
           
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
