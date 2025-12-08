@@ -204,7 +204,7 @@ export default function Habits() {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Failed to delete habit");
-      return res.json();
+      return { success: true };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/custom-habits"] });
