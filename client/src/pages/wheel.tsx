@@ -69,7 +69,7 @@ export default function Wheel() {
                 className="text-3xl font-bold"
                 style={{ 
                   fontFamily: "'Caveat', 'Outfit', sans-serif",
-                  background: 'linear-gradient(135deg, #fef3c7, #fbbf24, #f59e0b, #fcd34d)',
+                  background: 'linear-gradient(135deg, #fecaca, #ef4444, #dc2626, #f87171)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                 }}
