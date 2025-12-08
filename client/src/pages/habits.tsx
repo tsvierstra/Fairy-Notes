@@ -330,7 +330,7 @@ export default function Habits() {
             </p>
           </div>
 
-          <div className="flex items-center justify-center gap-2 py-2 mb-10">
+          <div className="flex items-center justify-center gap-2 py-2 mb-16">
             <Palette className="w-4 h-4 text-[#4a3b5f]/60" />
             <span className="text-xs text-[#4a3b5f]/60 mr-1">Star Color:</span>
             {STAR_COLORS.map((colorOption, idx) => (
