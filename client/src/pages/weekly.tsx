@@ -281,7 +281,7 @@ export default function Weekly() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-pink-400/30 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#e6d5f5] to-[#a288c4] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b99bdb] ring-1 ring-white/20 flex flex-col">
+      <div className="relative w-full max-w-[390px] min-h-screen h-screen bg-gradient-to-b from-[#e6d5f5] to-[#a288c4] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#b99bdb] ring-1 ring-white/20 flex flex-col">
         
         <div className="relative z-10 flex flex-col p-3 h-full">
           

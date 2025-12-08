@@ -21,7 +21,7 @@ export default function Login() {
   };
 
   return (
-    <div className="w-full min-h-[600px] h-[min(100svh,700px)] max-w-[390px] mx-auto flex flex-col relative overflow-hidden bg-gradient-to-b from-violet-300/50 to-violet-500/60">
+    <div className="w-full min-h-screen h-screen max-w-[390px] mx-auto flex flex-col relative overflow-hidden bg-gradient-to-b from-violet-300/50 to-violet-500/60">
       <div className="absolute inset-0 z-0">
         <img
           src={forestArtwork}

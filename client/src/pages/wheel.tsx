@@ -52,7 +52,7 @@ export default function Wheel() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-[#8bc34a] to-[#4a7c31] p-4 font-sans relative overflow-hidden">
       
-      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#6b9b3a] ring-1 ring-white/20 flex flex-col">
+      <div className="relative w-full max-w-[390px] min-h-screen h-screen rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#6b9b3a] ring-1 ring-white/20 flex flex-col">
         
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"

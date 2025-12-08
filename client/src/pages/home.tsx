@@ -56,7 +56,7 @@ export default function Home() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-cyan-300/40 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#d9f0ed] to-[#6dc4ba] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99d6d0] ring-1 ring-white/20 flex flex-col">
+      <div className="relative w-full max-w-[390px] min-h-screen h-screen bg-gradient-to-b from-[#d9f0ed] to-[#6dc4ba] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#99d6d0] ring-1 ring-white/20 flex flex-col">
         
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(15)].map((_, i) => (

@@ -118,7 +118,7 @@ export default function Rest() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-indigo-300/40 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#d9d0e8] to-[#8b6ba8] rounded-[40px] shadow-2xl border-[8px] border-[#b9a5d0] ring-1 ring-white/20 flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-[390px] min-h-screen h-screen bg-gradient-to-b from-[#d9d0e8] to-[#8b6ba8] rounded-[40px] shadow-2xl border-[8px] border-[#b9a5d0] ring-1 ring-white/20 flex flex-col overflow-hidden">
         
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(15)].map((_, i) => (
