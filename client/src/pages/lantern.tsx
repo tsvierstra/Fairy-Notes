@@ -61,7 +61,7 @@ function FloatingLantern({ wish }: { wish: Wish; index?: number }) {
       }}
       className="pointer-events-none"
     >
-      <div className="relative w-[100px] h-[130px]">
+      <div className="relative w-[100px] h-[130px] md:w-[115px] md:h-[150px]">
         <motion.div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-amber-500/30 rounded-full blur-2xl"
           animate={{ opacity: [0.3, 0.6, 0.3], scale: [0.9, 1.1, 0.9] }}
@@ -171,14 +171,14 @@ export default function Lantern() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center mt-2 mb-2 md:mt-[20%]"
           >
-            <div className="relative w-[10.8rem] h-[10.8rem] mb-1">
+            <div className="relative w-[10.8rem] h-[10.8rem] md:w-[12.4rem] md:h-[12.4rem] mb-1">
               <img 
                 src={lanternFairyImage} 
                 alt="Lantern Fairy" 
                 className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
               />
             </div>
-            <p className="text-purple-200/90 text-xs font-medium flex items-center gap-1 mt-1 drop-shadow-md">
+            <p className="text-purple-200/90 text-xs md:text-sm font-medium flex items-center gap-1 mt-1 drop-shadow-md">
               <Flame className="w-3 h-3 text-amber-400" />
               Release your hopes to the sky
               <Flame className="w-3 h-3 text-amber-400" />
@@ -194,7 +194,7 @@ export default function Lantern() {
             transition={{ duration: 0.5 }}
             className="relative w-full rounded-2xl p-4 flex flex-col items-center flex-1 overflow-hidden"
           >
-            <h2 className="text-purple-200 text-xs font-bold uppercase tracking-widest mb-3">Make a Wish</h2>
+            <h2 className="text-purple-200 text-xs md:text-sm font-bold uppercase tracking-widest mb-3">Make a Wish</h2>
 
             <div className="w-full flex-1 flex flex-col">
               <div className="relative flex-1 mb-4">
