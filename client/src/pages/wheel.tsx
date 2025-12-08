@@ -64,20 +64,20 @@ export default function Wheel() {
         <div className="relative z-10 flex flex-col items-center h-full pt-6">
           
           <div className="text-center mb-4">
-            <h1 
-              className="text-3xl font-bold drop-shadow-lg"
-              style={{ 
-                fontFamily: "'Caveat', 'Outfit', sans-serif",
-                background: 'linear-gradient(135deg, #fef3c7, #fbbf24, #f59e0b, #fcd34d)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                textShadow: '0 2px 10px rgba(251, 191, 36, 0.5)',
-                filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
-              }}
-            >
-              Self-Care Wheel
-            </h1>
-            <p className="text-white text-sm mt-2 px-4 py-1.5 bg-black/40 backdrop-blur-sm rounded-full inline-block">
+            <div className="bg-black/50 backdrop-blur-sm rounded-2xl px-6 py-3 inline-block">
+              <h1 
+                className="text-3xl font-bold"
+                style={{ 
+                  fontFamily: "'Caveat', 'Outfit', sans-serif",
+                  background: 'linear-gradient(135deg, #fef3c7, #fbbf24, #f59e0b, #fcd34d)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                Self-Care Wheel
+              </h1>
+            </div>
+            <p className="text-white text-sm mt-12 px-4 py-1.5 bg-black/40 backdrop-blur-sm rounded-full inline-block">
               Tap the mushroom to spin!
             </p>
           </div>
@@ -125,7 +125,7 @@ export default function Wheel() {
             disabled={isSpinning}
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
-            className="absolute bottom-[11%] right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
+            className="absolute bottom-[5%] right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
             data-testid="button-spin-wheel"
           >
             <motion.img
