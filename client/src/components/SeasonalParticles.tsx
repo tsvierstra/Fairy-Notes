@@ -75,6 +75,47 @@ function CherryBlossom({ particle }: { particle: Particle }) {
   );
 }
 
+function SpringFlower({ particle }: { particle: Particle }) {
+  const flowerColors = ["#f472b6", "#a78bfa", "#60a5fa", "#fbbf24", "#fb7185"];
+  const color = flowerColors[particle.id % flowerColors.length];
+  
+  return (
+    <motion.div
+      key={particle.id}
+      className="absolute pointer-events-none"
+      style={{
+        left: `${particle.x}%`,
+        top: `${particle.y}%`,
+        width: particle.size * 1.3,
+        height: particle.size * 1.3,
+      }}
+      initial={{ y: 0, rotate: 0, opacity: 0, scale: 0.5 }}
+      animate={{
+        y: ["0vh", "110vh"],
+        x: [0, Math.sin(particle.id * 2) * 25, 0],
+        rotate: [0, 180, 360],
+        opacity: [0, 1, 1, 0],
+        scale: [0.5, 1, 0.8],
+      }}
+      transition={{
+        duration: particle.duration * 1.1,
+        delay: particle.delay + 0.5,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    >
+      <svg viewBox="0 0 24 24" className="w-full h-full">
+        <circle cx="12" cy="6" r="4" fill={color} opacity={0.8} />
+        <circle cx="6" cy="12" r="4" fill={color} opacity={0.8} />
+        <circle cx="18" cy="12" r="4" fill={color} opacity={0.8} />
+        <circle cx="8" cy="18" r="4" fill={color} opacity={0.8} />
+        <circle cx="16" cy="18" r="4" fill={color} opacity={0.8} />
+        <circle cx="12" cy="12" r="3" fill="#fef08a" />
+      </svg>
+    </motion.div>
+  );
+}
+
 function FallingLeaf({ particle }: { particle: Particle }) {
   const leafColors = ["#fb923c", "#f97316", "#ea580c", "#c2410c", "#fbbf24"];
   const color = leafColors[particle.id % leafColors.length];
@@ -192,6 +233,45 @@ function SunRay({ particle }: { particle: Particle }) {
   );
 }
 
+function BlueBird({ particle }: { particle: Particle }) {
+  const startY = 20 + (particle.id % 5) * 15;
+  
+  return (
+    <motion.div
+      key={particle.id}
+      className="absolute pointer-events-none"
+      style={{
+        left: "-10%",
+        top: `${startY}%`,
+        width: particle.size * 2,
+        height: particle.size * 2,
+      }}
+      initial={{ x: 0, opacity: 0 }}
+      animate={{
+        x: ["0vw", "120vw"],
+        y: [0, Math.sin(particle.id) * 30, Math.cos(particle.id) * 20, 0],
+        opacity: [0, 1, 1, 1, 0],
+      }}
+      transition={{
+        duration: particle.duration * 1.5,
+        delay: particle.delay * 2,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    >
+      <svg viewBox="0 0 32 24" className="w-full h-full">
+        <ellipse cx="16" cy="12" rx="10" ry="6" fill="#38bdf8" />
+        <circle cx="24" cy="10" r="4" fill="#38bdf8" />
+        <circle cx="26" cy="9" r="1.5" fill="#1e293b" />
+        <path d="M28 10L32 9L28 11Z" fill="#fbbf24" />
+        <path d="M6 12C6 12 2 8 0 10C2 12 6 12 6 12Z" fill="#0ea5e9" />
+        <path d="M6 12C6 12 2 16 0 14C2 12 6 12 6 12Z" fill="#0ea5e9" />
+        <ellipse cx="14" cy="16" rx="3" ry="2" fill="#7dd3fc" opacity={0.6} />
+      </svg>
+    </motion.div>
+  );
+}
+
 interface SeasonalParticlesProps {
   particleCount?: number;
   season?: Season;
@@ -222,13 +302,17 @@ export default function SeasonalParticles({
       {particles.map((particle) => {
         switch (season) {
           case "spring":
-            return <CherryBlossom key={particle.id} particle={particle} />;
+            return particle.id % 2 === 0 
+              ? <CherryBlossom key={particle.id} particle={particle} />
+              : <SpringFlower key={particle.id} particle={particle} />;
           case "autumn":
             return <FallingLeaf key={particle.id} particle={particle} />;
           case "winter":
             return <Snowflake key={particle.id} particle={particle} variant={variant} />;
           case "summer":
-            return <SunRay key={particle.id} particle={particle} />;
+            return particle.id % 3 === 0 
+              ? <BlueBird key={particle.id} particle={particle} />
+              : <SunRay key={particle.id} particle={particle} />;
           default:
             return null;
         }
