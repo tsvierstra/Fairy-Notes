@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Share2, Sparkles, Heart, Star, CheckCircle2, Book, Utensils, Flame, Wand2, Palette, Paintbrush } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import BottomMenu from "@/components/BottomMenu";
-import SeasonalParticles from "@/components/SeasonalParticles";
 import FairyCustomizer from "@/components/FairyCustomizer";
 import unicornImage from "@assets/F0FD6B55-6314-4446-AAF4-1DF3CCECC541_1765073021687.png";
 import type { FairyCustomization } from "@shared/schema";
@@ -171,8 +170,6 @@ export default function Progress() {
       </div>
 
       <div className="relative w-full max-w-[390px] min-h-[600px] h-[min(100svh,700px)] bg-gradient-to-b from-[#e8dff5] to-[#b8a5d8] rounded-[40px] shadow-2xl overflow-hidden border-[8px] border-[#d4c5eb] ring-1 ring-white/20 flex flex-col">
-        
-        <SeasonalParticles variant="light" />
         
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(12)].map((_, i) => (
