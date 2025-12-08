@@ -82,7 +82,7 @@ export default function Wheel() {
             </p>
           </div>
 
-          <div className="flex-1 flex items-center justify-center w-full px-4 mt-4">
+          <div className="flex-1 flex items-center justify-center w-full px-4 mt-4 md:mt-[40%]">
             <div className="relative">
               <img 
                 src={pointerImage}
@@ -125,7 +125,7 @@ export default function Wheel() {
             disabled={isSpinning}
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
-            className="absolute bottom-[5%] right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
+            className="absolute bottom-[5%] md:bottom-[25%] right-4 z-20 cursor-pointer disabled:cursor-not-allowed"
             data-testid="button-spin-wheel"
           >
             <motion.img
