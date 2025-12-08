@@ -215,7 +215,7 @@ export default function Period() {
         }}
       >
         <SeasonalParticles particleCount={10} />
-        <div className="p-4 pb-4 flex flex-col justify-between flex-1 relative z-10">
+        <div className="p-4 pb-1 flex flex-col justify-between flex-1 relative z-10">
           <div className="text-center mb-2">
             <h1 className="text-lg font-bold tracking-[0.15em] uppercase text-[#8b355b]" data-testid="text-title">
               Period Tracker
