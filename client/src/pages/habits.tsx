@@ -259,12 +259,12 @@ export default function Habits() {
               onChange={(e) => setNewHabitName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addHabit()}
               placeholder="+ Add a new habit..."
-              className="flex-1 rounded-full border-none px-4 py-2.5 text-sm bg-white text-black shadow-[0_0_0_1px_rgba(192,160,224,0.4)] outline-none focus:shadow-[0_0_0_2px_rgba(192,160,224,0.6)] placeholder:text-[#4a3b5f]/50"
+              className="flex-1 rounded-full border-none px-5 py-4 text-base bg-white text-black shadow-[0_0_0_1px_rgba(192,160,224,0.4)] outline-none focus:shadow-[0_0_0_2px_rgba(192,160,224,0.6)] placeholder:text-[#4a3b5f]/50"
               data-testid="input-new-habit"
             />
             <button
               onClick={addHabit}
-              className="rounded-full px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap shadow-[0_5px_14px_rgba(193,140,255,0.5)] active:translate-y-[1px] active:shadow-[0_3px_10px_rgba(193,140,255,0.6)] transition-all"
+              className="rounded-full px-5 py-4 text-base font-semibold text-white whitespace-nowrap shadow-[0_5px_14px_rgba(193,140,255,0.5)] active:translate-y-[1px] active:shadow-[0_3px_10px_rgba(193,140,255,0.6)] transition-all"
               style={{ background: "linear-gradient(135deg, #f7a4e3, #c18cff)" }}
               data-testid="button-add-habit"
             >
@@ -272,7 +272,7 @@ export default function Habits() {
             </button>
           </div>
 
-          <div className="flex-1 bg-[#ede4f7] rounded-2xl shadow-inner overflow-hidden flex flex-col mb-2 min-h-[400px]">
+          <div className="flex-1 bg-[#ede4f7] rounded-2xl shadow-inner overflow-hidden flex flex-col mb-2">
             <div className="flex items-baseline justify-between px-4 py-3 border-b border-purple-200/50">
               <span className="font-semibold text-base text-[#4a3b5f]">Your Habits</span>
               <span className="text-sm text-[#4a3b5f]/70">This Week</span>
