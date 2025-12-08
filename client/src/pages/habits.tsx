@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from "framer-motion";
-import { Plus, Pencil, Palette } from "lucide-react";
+import { Plus, Pencil, Palette, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
@@ -31,6 +31,7 @@ function SwipeableHabitRow({
   isHabitCompleted, 
   handleToggle, 
   editHabit,
+  deleteHabit,
   starColor,
   starShadow,
 }: {
@@ -40,33 +41,39 @@ function SwipeableHabitRow({
   isHabitCompleted: (habitName: string, date: Date) => boolean;
   handleToggle: (habitName: string, date: Date) => void;
   editHabit: (habit: CustomHabit) => void;
+  deleteHabit: (habit: CustomHabit) => void;
   starColor: string;
   starShadow: string;
 }) {
   const x = useMotionValue(0);
-  const editOpacity = useTransform(x, [-80, -40], [1, 0]);
-  const editScale = useTransform(x, [-80, -40], [1, 0.8]);
-
-  const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (info.offset.x < -60) {
-      editHabit(habit);
-    }
-  };
+  const buttonOpacity = useTransform(x, [-120, -60], [1, 0]);
+  const buttonScale = useTransform(x, [-120, -60], [1, 0.8]);
 
   return (
     <div className="relative overflow-hidden rounded-lg">
-      <motion.div
-        className="absolute right-0 top-0 bottom-0 flex items-center justify-center px-4 bg-purple-400"
-        style={{ opacity: editOpacity, scale: editScale }}
-      >
-        <Pencil className="w-4 h-4 text-white" />
-      </motion.div>
+      <div className="absolute right-0 top-0 bottom-0 flex items-center">
+        <motion.button
+          onClick={() => editHabit(habit)}
+          className="h-full px-4 bg-purple-400 flex items-center justify-center"
+          style={{ opacity: buttonOpacity, scale: buttonScale }}
+          data-testid={`button-edit-habit-${habit.id}`}
+        >
+          <Pencil className="w-4 h-4 text-white" />
+        </motion.button>
+        <motion.button
+          onClick={() => deleteHabit(habit)}
+          className="h-full px-4 bg-red-400 flex items-center justify-center"
+          style={{ opacity: buttonOpacity, scale: buttonScale }}
+          data-testid={`button-delete-habit-${habit.id}`}
+        >
+          <Trash2 className="w-4 h-4 text-white" />
+        </motion.button>
+      </div>
       
       <motion.div
         drag="x"
-        dragConstraints={{ left: -80, right: 0 }}
+        dragConstraints={{ left: -120, right: 0 }}
         dragElastic={0.1}
-        onDragEnd={handleDragEnd}
         style={{ x }}
         className={cn(
           "grid grid-cols-[1fr_1.6fr] items-center py-2.5 pl-3 pr-5 rounded-lg cursor-grab active:cursor-grabbing",
@@ -191,6 +198,19 @@ export default function Habits() {
     },
   });
 
+  const deleteHabitMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(`/api/custom-habits/${id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error("Failed to delete habit");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/custom-habits"] });
+    },
+  });
+
   const toggleHabitMutation = useMutation({
     mutationFn: async ({ habitName, date }: { habitName: string; date: string }) => {
       const res = await fetch("/api/habit-completions/toggle", {
@@ -230,6 +250,12 @@ export default function Habits() {
     const trimmed = newName.trim();
     if (!trimmed) return;
     updateHabitMutation.mutate({ id: habit.id, name: trimmed });
+  };
+
+  const deleteHabit = (habit: CustomHabit) => {
+    if (confirm(`Delete "${habit.name}"?`)) {
+      deleteHabitMutation.mutate(habit.id);
+    }
   };
 
   const isToday = (date: Date) => isSameDay(date, new Date());
@@ -311,6 +337,7 @@ export default function Habits() {
                       isHabitCompleted={isHabitCompleted}
                       handleToggle={handleToggle}
                       editHabit={editHabit}
+                      deleteHabit={deleteHabit}
                       starColor={starColor}
                       starShadow={starShadow}
                     />
@@ -326,7 +353,7 @@ export default function Habits() {
             </div>
 
             <p className="text-center text-sm text-[#4a3b5f]/70 py-2 border-t border-purple-200/50">
-              🌟 Tap a star to complete • Swipe left to edit
+              🌟 Tap a star to complete • Swipe left to edit/delete
             </p>
           </div>
 
