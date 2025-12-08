@@ -244,6 +244,12 @@ export default function Calendar() {
                 style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))', transform: 'scaleX(-1)' }}
               />
             </div>
+            <h1 className="text-xl font-bold text-black tracking-wider uppercase drop-shadow-sm">Week at a Glance</h1>
+            <p className="text-black/70 text-xs font-medium flex items-center gap-1 mt-1">
+              <Sparkles className="w-3 h-3" />
+              Plan your magical week
+              <Sparkles className="w-3 h-3" />
+            </p>
           </motion.div>
 
           <CardColorPicker
