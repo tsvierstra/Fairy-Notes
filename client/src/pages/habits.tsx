@@ -245,7 +245,7 @@ export default function Habits() {
         
         <SeasonalParticles particleCount={8} />
         
-        <div className="relative z-10 flex flex-col p-4 pb-24 flex-1 overflow-y-auto">
+        <div className="relative z-10 flex flex-col p-4 pb-20 flex-1 overflow-y-auto">
           
           <header className="text-center mb-4">
             <h1 className="text-2xl font-semibold text-[#4a3b5f] tracking-wide">Habit Tracker</h1>

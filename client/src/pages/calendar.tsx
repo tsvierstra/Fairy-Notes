@@ -216,7 +216,7 @@ export default function Calendar() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col p-3 pb-24 flex-1 overflow-y-auto">
+        <div className="relative z-10 flex flex-col p-3 pb-20 flex-1 overflow-y-auto">
 
           <motion.div 
             initial={{ opacity: 0, y: -20 }}

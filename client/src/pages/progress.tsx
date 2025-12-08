@@ -187,7 +187,7 @@ export default function Progress() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col items-center p-4 h-full overflow-y-auto pb-24">
+        <div className="relative z-10 flex flex-col items-center p-4 h-full overflow-y-auto pb-20">
           
           <motion.div 
             initial={{ opacity: 0, y: -20 }}

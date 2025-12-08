@@ -252,7 +252,7 @@ export default function Tasks() {
           ))}
         </div>
 
-        <div className="relative z-10 flex flex-col items-center p-4 pb-24 flex-1 overflow-y-auto">
+        <div className="relative z-10 flex flex-col items-center p-4 pb-20 flex-1 overflow-y-auto">
           
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
