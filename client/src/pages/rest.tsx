@@ -184,7 +184,7 @@ export default function Rest() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 pb-3 flex flex-col gap-2 flex-1 mb-2 mt-1`}
+            className={`relative ${currentTheme.cardBg} backdrop-blur-md border border-white/20 rounded-2xl p-3 pb-3 flex flex-col gap-2 md:gap-6 flex-1 mb-2 mt-1`}
           >
             <div className={`${currentTheme.accentBg} rounded-xl p-3 flex items-center gap-3`}>
               <Moon className="w-5 h-5 text-purple-200 flex-shrink-0" />
@@ -203,7 +203,7 @@ export default function Rest() {
                     max="10"
                     value={moodEntry?.sleepQuality ?? 5}
                     onChange={(e) => handleSleepChange(parseInt(e.target.value))}
-                    className="flex-1 h-3 appearance-none bg-white/70 rounded-full cursor-pointer shadow-inner [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gradient-to-br [&::-webkit-slider-thumb]:from-purple-300 [&::-webkit-slider-thumb]:to-purple-500 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white"
+                    className="flex-1 h-3 appearance-none bg-white/70 md:bg-gray-300 rounded-full cursor-pointer shadow-inner [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gradient-to-br [&::-webkit-slider-thumb]:from-purple-300 [&::-webkit-slider-thumb]:to-purple-500 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white"
                     data-testid="slider-sleep-quality"
                   />
                   <span className="text-sm">✨</span>
