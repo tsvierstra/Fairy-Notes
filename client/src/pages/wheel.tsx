@@ -77,7 +77,7 @@ export default function Wheel() {
                 Self-Care Wheel
               </h1>
             </div>
-            <p className="text-white text-sm mt-12 px-4 py-1.5 bg-black/40 backdrop-blur-sm rounded-full inline-block">
+            <p className="text-white text-sm mt-2 px-4 py-1.5 bg-black/40 backdrop-blur-sm rounded-full inline-block">
               Tap the mushroom to spin!
             </p>
           </div>
