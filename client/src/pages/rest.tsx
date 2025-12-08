@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Moon, Zap, Leaf, Sparkles } from "lucide-react";
-import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
+import forestArtwork from "@assets/ACF017BC-6AF6-4D2C-9CF9-A18800C25136_1765218290343.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import SeasonCustomizer from "@/components/SeasonCustomizer";
