@@ -178,7 +178,7 @@ export default function Progress() {
               initial={{ opacity: 0.2, scale: 0.5 }}
               animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.5, 1, 0.5] }}
               transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-1.5 h-1.5 bg-white rounded-full shadow-[0_0_8px_white]"
+              className="absolute w-1.5 h-1.5 md:w-2.5 md:h-2.5 bg-white rounded-full shadow-[0_0_8px_white]"
               style={{
                 top: `${Math.random() * 80 + 10}%`,
                 left: `${Math.random() * 80 + 10}%`,
@@ -192,9 +192,9 @@ export default function Progress() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center mt-2 mb-4"
+            className="flex flex-col items-center mt-2 mb-4 md:mt-[15%]"
           >
-            <div className="relative w-[88px] h-[88px] mb-2">
+            <div className="relative w-[88px] h-[88px] md:w-[120px] md:h-[120px] mb-2">
               <button
                 onClick={() => setIsCustomizerOpen(true)}
                 className="absolute -top-1 -right-8 z-20 p-1.5 bg-white/40 backdrop-blur-sm rounded-full hover:bg-white/60 transition-colors"
