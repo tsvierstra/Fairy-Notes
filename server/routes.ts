@@ -23,6 +23,24 @@ export async function registerRoutes(
     }
   });
 
+  // Update user profile
+  app.patch('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { firstName, lastName, profileImageUrl } = req.body;
+      const user = await storage.upsertUser({
+        id: userId,
+        firstName,
+        lastName,
+        profileImageUrl,
+      });
+      res.json(user);
+    } catch (error) {
+      console.error("Error updating user:", error);
+      res.status(500).json({ message: "Failed to update profile" });
+    }
+  });
+
   // Delete user account
   app.delete('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {

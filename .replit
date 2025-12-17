@@ -15,66 +15,6 @@ run = ["npm", "run", "start"]
 localPort = 5000
 externalPort = 80
 
-[[ports]]
-localPort = 32867
-externalPort = 9000
-
-[[ports]]
-localPort = 33505
-externalPort = 8080
-
-[[ports]]
-localPort = 35259
-externalPort = 3001
-
-[[ports]]
-localPort = 35339
-externalPort = 5173
-
-[[ports]]
-localPort = 36439
-externalPort = 8008
-
-[[ports]]
-localPort = 37563
-externalPort = 6000
-
-[[ports]]
-localPort = 40111
-externalPort = 8081
-
-[[ports]]
-localPort = 40847
-externalPort = 4200
-
-[[ports]]
-localPort = 40899
-externalPort = 3000
-
-[[ports]]
-localPort = 41959
-externalPort = 3002
-
-[[ports]]
-localPort = 42335
-externalPort = 3003
-
-[[ports]]
-localPort = 42425
-externalPort = 8099
-
-[[ports]]
-localPort = 42691
-externalPort = 6800
-
-[[ports]]
-localPort = 45093
-externalPort = 8000
-
-[[ports]]
-localPort = 46389
-externalPort = 5000
-
 [env]
 PORT = "5000"
 

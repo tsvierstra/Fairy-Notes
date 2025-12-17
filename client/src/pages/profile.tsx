@@ -1,18 +1,26 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { User, LogOut, Trash2, HelpCircle, Shield, ChevronRight, Settings, X } from "lucide-react";
+import { User, LogOut, Trash2, HelpCircle, Shield, ChevronRight, Settings, X, Pencil, Camera } from "lucide-react";
 import forestArtwork from "@assets/2B103BD4-58A4-4BA2-9E5F-740CA266A6AF_1765079765528.png";
 import BottomMenu from "@/components/BottomMenu";
 import SeasonalParticles from "@/components/SeasonalParticles";
 import { getStoredTheme, setStoredTheme, getThemeById } from "@/lib/cardThemes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 export default function Profile() {
+  const queryClient = useQueryClient();
   const [selectedTheme] = useState(() => getStoredTheme("profile"));
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-    const [showHelpModal, setShowHelpModal] = useState(false);
+  const [showHelpModal, setShowHelpModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
+  const [editFirstName, setEditFirstName] = useState("");
+  const [editLastName, setEditLastName] = useState("");
+  const [editProfileImage, setEditProfileImage] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   const { user, isLoading, isAuthenticated } = useAuth();
 
@@ -40,6 +48,48 @@ export default function Profile() {
 
   const handleLogout = () => {
     window.location.href = "/api/logout";
+  };
+
+  const updateProfileMutation = useMutation({
+    mutationFn: async (data: { firstName: string; lastName: string; profileImageUrl: string | null }) => {
+      const res = await fetch("/api/auth/user", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Failed to update profile");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setShowEditModal(false);
+    },
+  });
+
+  const openEditModal = () => {
+    setEditFirstName(user?.firstName || "");
+    setEditLastName(user?.lastName || "");
+    setEditProfileImage(user?.profileImageUrl || null);
+    setShowEditModal(true);
+  };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setEditProfileImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleSaveProfile = () => {
+    updateProfileMutation.mutate({
+      firstName: editFirstName,
+      lastName: editLastName,
+      profileImageUrl: editProfileImage,
+    });
   };
 
   const handleDeleteAccount = async () => {
@@ -94,7 +144,7 @@ export default function Profile() {
               <img
                 src={user.profileImageUrl}
                 alt="Profile"
-                className="w-16 h-16 rounded-full border-2 border-white/50 shadow-lg"
+                className="w-16 h-16 rounded-full border-2 border-white/50 shadow-lg object-cover"
                 data-testid="img-profile"
               />
             ) : (
@@ -112,6 +162,13 @@ export default function Profile() {
                 {user?.email || "No email provided"}
               </p>
             </div>
+            <button
+              onClick={openEditModal}
+              className="w-10 h-10 rounded-full bg-violet-500 flex items-center justify-center shadow-lg hover:bg-violet-600 transition-colors"
+              data-testid="button-edit-profile"
+            >
+              <Pencil className="w-4 h-4 text-white" />
+            </button>
           </div>
         </motion.div>
 
@@ -342,6 +399,97 @@ export default function Profile() {
                 data-testid="button-confirm-delete"
               >
                 {deletingAccount ? "Deleting..." : "Delete"}
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
+      {showEditModal && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-semibold text-black">Edit Profile</h3>
+              <button onClick={() => setShowEditModal(false)} className="p-1 hover:bg-gray-100 rounded-full">
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+
+            <div className="flex flex-col items-center mb-6">
+              <div className="relative">
+                {editProfileImage ? (
+                  <img
+                    src={editProfileImage}
+                    alt="Profile"
+                    className="w-24 h-24 rounded-full border-4 border-violet-200 shadow-lg object-cover"
+                  />
+                ) : (
+                  <div className="w-24 h-24 rounded-full bg-violet-100 flex items-center justify-center border-4 border-violet-200 shadow-lg">
+                    <User className="w-12 h-12 text-violet-400" />
+                  </div>
+                )}
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-violet-500 flex items-center justify-center shadow-lg hover:bg-violet-600 transition-colors"
+                  data-testid="button-change-photo"
+                >
+                  <Camera className="w-4 h-4 text-white" />
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                  className="hidden"
+                />
+              </div>
+              <p className="text-sm text-black/60 mt-2">Tap camera to change photo</p>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-black/70 mb-1">First Name</label>
+                <input
+                  type="text"
+                  value={editFirstName}
+                  onChange={(e) => setEditFirstName(e.target.value)}
+                  placeholder="Enter first name"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-violet-400 focus:outline-none text-black"
+                  data-testid="input-first-name"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-black/70 mb-1">Last Name</label>
+                <input
+                  type="text"
+                  value={editLastName}
+                  onChange={(e) => setEditLastName(e.target.value)}
+                  placeholder="Enter last name"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-violet-400 focus:outline-none text-black"
+                  data-testid="input-last-name"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-3 mt-6">
+              <button
+                onClick={() => setShowEditModal(false)}
+                className="flex-1 py-3 rounded-xl bg-gray-100 text-black font-medium hover:bg-gray-200 transition-colors"
+                data-testid="button-cancel-edit"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleSaveProfile}
+                disabled={updateProfileMutation.isPending}
+                className="flex-1 py-3 rounded-xl bg-violet-500 text-white font-medium hover:bg-violet-600 transition-colors disabled:opacity-50"
+                data-testid="button-save-profile"
+              >
+                {updateProfileMutation.isPending ? "Saving..." : "Save"}
               </button>
             </div>
           </motion.div>
