@@ -28,11 +28,19 @@ export async function registerRoutes(
     try {
       const userId = req.user.claims.sub;
       const { firstName, lastName, profileImageUrl } = req.body;
+      
+      // Get existing user first to preserve other fields
+      const existingUser = await storage.getUser(userId);
+      if (!existingUser) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
       const user = await storage.upsertUser({
+        ...existingUser,
         id: userId,
-        firstName,
-        lastName,
-        profileImageUrl,
+        firstName: firstName !== undefined ? firstName : existingUser.firstName,
+        lastName: lastName !== undefined ? lastName : existingUser.lastName,
+        profileImageUrl: profileImageUrl !== undefined ? profileImageUrl : existingUser.profileImageUrl,
       });
       res.json(user);
     } catch (error) {
